@@ -1,8 +1,33 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { z } from 'zod';
 import { loadInquiries, saveInquiry, updateInquiry, deleteInquiry } from '../../../lib/inquiries';
 import { sendInquiryNotifications, sendProspectAcknowledgement } from '../../../lib/notifications';
 import { sendMetaCapiEvent } from '../../../lib/metaCapi';
 import { requireAdmin } from '../../../lib/requireAdmin';
+
+const inquiryPostSchema = z.object({
+  name: z.string().min(1).max(200),
+  email: z.string().max(255).optional(),
+  phone: z.string().max(50).optional(),
+  budget: z.string().max(100).optional(),
+  message: z.string().max(5000).optional(),
+  growthObjective: z.string().max(200).optional(),
+  businessName: z.string().max(200).optional(),
+  website: z.string().max(500).optional(),
+  serviceHelp: z.string().max(200).optional(),
+  utmSource: z.string().max(200).optional(),
+  utmMedium: z.string().max(200).optional(),
+  utmCampaign: z.string().max(200).optional(),
+  utmContent: z.string().max(200).optional(),
+  utmTerm: z.string().max(200).optional(),
+  fbclid: z.string().max(500).optional(),
+  fbc: z.string().max(500).optional(),
+  fbp: z.string().max(500).optional(),
+  firstTouch: z.string().max(500).optional(),
+  latestTouch: z.string().max(500).optional(),
+  landingUrl: z.string().max(1000).optional(),
+  eventId: z.string().max(200).optional(),
+});
 
 function parseBudgetNumeric(budgetStr?: string): number {
   if (!budgetStr) return 50000;
@@ -19,7 +44,13 @@ function parseBudgetNumeric(budgetStr?: string): number {
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
+    const rawBody = await req.json().catch(() => null);
+    const parseResult = inquiryPostSchema.safeParse(rawBody);
+
+    if (!parseResult.success) {
+      return NextResponse.json({ error: 'Invalid inquiry data format.' }, { status: 400 });
+    }
+
     const {
       name,
       email,
@@ -42,7 +73,7 @@ export async function POST(req: NextRequest) {
       latestTouch,
       landingUrl,
       eventId,
-    } = body;
+    } = parseResult.data;
 
     const contactInput = String(email || phone || '').trim();
     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactInput);
