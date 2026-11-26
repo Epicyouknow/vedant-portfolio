@@ -55,14 +55,11 @@ export default function AdminCRMPage() {
   const [isTestingNotification, setIsTestingNotification] = useState(false);
   const [testResult, setTestResult] = useState<any>(null);
 
-  // Active admin pin (default 8520 for backend inquiry verification)
-  const activePin = '8520';
-
   // Fetch inquiries
   const fetchInquiries = async () => {
     setLoadingInquiries(true);
     try {
-      const res = await fetch(`/api/inquiries?pin=${activePin}`);
+      const res = await fetch('/api/inquiries');
       if (res.ok) {
         const list = await res.json();
         setInquiries(Array.isArray(list) ? list : []);
@@ -77,7 +74,7 @@ export default function AdminCRMPage() {
   // Fetch Notification Config
   const fetchNotificationStatus = async () => {
     try {
-      const res = await fetch(`/api/notifications/test?pin=${activePin}`);
+      const res = await fetch('/api/notifications/test');
       if (res.ok) {
         const data = await res.json();
         setChannelStatus(data.channels);
@@ -101,7 +98,6 @@ export default function AdminCRMPage() {
       const res = await fetch('/api/notifications/test', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pin: activePin })
       });
       const data = await res.json();
       setTestResult(data);
@@ -119,7 +115,6 @@ export default function AdminCRMPage() {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          'x-admin-pin': activePin
         },
         body: JSON.stringify({ id, status: newStatus })
       });
@@ -142,7 +137,6 @@ export default function AdminCRMPage() {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          'x-admin-pin': activePin
         },
         body: JSON.stringify({ id, starred: newStarred })
       });
@@ -163,7 +157,6 @@ export default function AdminCRMPage() {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          'x-admin-pin': activePin
         },
         body: JSON.stringify({ id, notes: tempNotes })
       });
@@ -184,14 +177,14 @@ export default function AdminCRMPage() {
     if (!confirm('Are you sure you want to permanently delete this inquiry?')) return;
 
     try {
-      const res = await fetch(`/api/inquiries?pin=${activePin}&id=${id}`, {
+      const res = await fetch(`/api/inquiries?id=${id}`, {
         method: 'DELETE'
       });
 
       if (res.ok) {
         setInquiries(prev => prev.filter(inq => inq.id !== id));
       } else {
-        const fallbackRes = await fetch(`/api/inquiries?pin=${activePin}&index=${index}`, {
+        const fallbackRes = await fetch(`/api/inquiries?index=${index}`, {
           method: 'DELETE'
         });
         if (fallbackRes.ok) {

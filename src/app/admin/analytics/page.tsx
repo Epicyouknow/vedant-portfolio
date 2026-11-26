@@ -43,11 +43,9 @@ export default function AdminAnalytics() {
   const [inquiries, setInquiries] = useState<any[]>([]);
   const [loadingInquiries, setLoadingInquiries] = useState(false);
 
-  const activePin = '8520';
-
   const fetchAnalytics = async () => {
     try {
-      const res = await fetch(`/api/analytics?pin=${activePin}`);
+      const res = await fetch('/api/analytics');
       if (res.ok) {
         const stats = await res.json();
         setData(stats);
@@ -62,7 +60,7 @@ export default function AdminAnalytics() {
   const fetchInquiries = async () => {
     setLoadingInquiries(true);
     try {
-      const res = await fetch(`/api/inquiries?pin=${activePin}`);
+      const res = await fetch('/api/inquiries');
       if (res.ok) {
         const list = await res.json();
         setInquiries(Array.isArray(list) ? list : []);
@@ -79,8 +77,8 @@ export default function AdminAnalytics() {
     try {
       const inq = inquiries[index];
       const deleteUrl = inq?.id 
-        ? `/api/inquiries?pin=${activePin}&id=${inq.id}`
-        : `/api/inquiries?pin=${activePin}&index=${index}`;
+        ? `/api/inquiries?id=${inq.id}`
+        : `/api/inquiries?index=${index}`;
       const res = await fetch(deleteUrl, {
         method: 'DELETE'
       });
