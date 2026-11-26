@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateMasterBlog } from '@/lib/geminiContentGenerator';
 import { requireAdmin } from '@/lib/requireAdmin';
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 import {
   getContentDraftsAsync,
   saveContentDraftsAsync,
@@ -18,6 +19,15 @@ export const dynamic = 'force-dynamic';
 export async function POST(req: NextRequest) {
   const auth = await requireAdmin(req);
   if (!auth.authorized) return auth.response;
+
+  const ip = getClientIp(req);
+  const limit = await checkRateLimit('ai_generate', ip);
+  if (!limit.success) {
+    return NextResponse.json(
+      { success: false, error: 'Too many AI generation requests. Please try again later.' },
+      { status: 429, headers: { 'Retry-After': String(Math.ceil((limit.reset - Date.now()) / 1000)) } }
+    );
+  }
 
   try {
     const body = await req.json();

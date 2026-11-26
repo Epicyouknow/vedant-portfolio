@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     }
 
     // Verify OTP
-    const verification = verifyOtp(cleanEmail, otp);
+    const verification = await verifyOtp(cleanEmail, otp);
     if (!verification.success) {
       return NextResponse.json({
         success: false,

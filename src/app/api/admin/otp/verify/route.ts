@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { verifyOtp, getRateLimit } from '@/lib/securityStore';
+import { verifyOtp } from '@/lib/securityStore';
 import { getAdminUserByEmail, createSessionToken, ADMIN_COOKIE_NAME } from '@/lib/adminAuth';
 import { recordAuditLog } from '@/lib/auditLog';
 import { sendAdminLoginNotification } from '@/lib/notifications';
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 
 const verifyOtpSchema = z.object({
   email: z.string().email().max(255),
@@ -25,12 +26,37 @@ export async function POST(request: Request) {
 
     const { email, code, rememberMe = false } = parseResult.data;
     const cleanEmail = email.trim().toLowerCase();
+    const ip = getClientIp(request);
 
-    const verification = verifyOtp(cleanEmail, code);
+    // Distributed rate limit on OTP verification attempts via @upstash/ratelimit
+    const ipLimit = await checkRateLimit('otp_verify', ip);
+    if (!ipLimit.success) {
+      return NextResponse.json(
+        { success: false, error: 'Too many verification attempts. Please try again later.' },
+        { status: 429, headers: { 'Retry-After': String(Math.ceil((ipLimit.reset - Date.now()) / 1000)) } }
+      );
+    }
+
+    const verification = await verifyOtp(cleanEmail, code);
 
     if (!verification.success) {
+      try {
+        recordAuditLog({
+          action: 'Failed OTP Verification',
+          category: 'access',
+          targetType: 'auth',
+          targetTitle: 'Admin Command Centre',
+          user: 'Unverified Admin',
+          userEmail: cleanEmail,
+          userRole: 'Viewer',
+          details: `Failed OTP verification attempt for ${cleanEmail} from ${ip}.`,
+        });
+      } catch (e) {
+        console.error('Audit logging error:', e);
+      }
+
       return NextResponse.json(
-        { success: false, error: 'Invalid or expired verification code.' },
+        { success: false, error: verification.error || 'Invalid or expired verification code.' },
         { status: 401 }
       );
     }
@@ -49,9 +75,6 @@ export async function POST(request: Request) {
     const sessionToken = await createSessionToken(user, durationHours);
 
     // Request metadata
-    const forwardedFor = request.headers.get('x-forwarded-for')?.split(',')[0].trim();
-    const realIp = request.headers.get('x-real-ip');
-    const ip = forwardedFor || realIp || '127.0.0.1';
     const city = request.headers.get('x-vercel-ip-city') || '';
     const country = request.headers.get('x-vercel-ip-country') || '';
     const location = [city, country].filter(Boolean).join(', ') || 'Local / Network';

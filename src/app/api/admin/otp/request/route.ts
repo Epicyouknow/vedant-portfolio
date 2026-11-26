@@ -1,19 +1,51 @@
 import { NextResponse } from 'next/server';
-import { generateOtp, getRateLimit, dispatchSecurityOtp } from '@/lib/securityStore';
+import { z } from 'zod';
+import { generateOtp, getRateLimitAsync, dispatchSecurityOtp } from '@/lib/securityStore';
 import { getAdminUserByEmail } from '@/lib/adminAuth';
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
+
+const otpRequestSchema = z.object({
+  email: z.string().email().max(255),
+});
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json().catch(() => ({}));
-    const rawEmail = body.email || 'contactvedantverse@gmail.com';
-    const email = rawEmail.trim().toLowerCase();
+    const rawBody = await request.json().catch(() => ({}));
+    const parseResult = otpRequestSchema.safeParse(rawBody);
+
+    if (!parseResult.success) {
+      return NextResponse.json(
+        { success: false, error: 'Invalid email format.' },
+        { status: 400 }
+      );
+    }
+
+    const email = parseResult.data.email.trim().toLowerCase();
+    const ip = getClientIp(request);
+
+    // Apply distributed rate limiting via @upstash/ratelimit
+    const ipLimit = await checkRateLimit('otp_request', ip);
+    if (!ipLimit.success) {
+      return NextResponse.json(
+        { success: false, error: 'Too many requests. Please try again later.' },
+        { status: 429, headers: { 'Retry-After': String(Math.ceil((ipLimit.reset - Date.now()) / 1000)) } }
+      );
+    }
+
+    const emailLimit = await checkRateLimit('otp_request', email);
+    if (!emailLimit.success) {
+      return NextResponse.json(
+        { success: false, error: 'Too many OTP requests. Please try again later.' },
+        { status: 429, headers: { 'Retry-After': String(Math.ceil((emailLimit.reset - Date.now()) / 1000)) } }
+      );
+    }
 
     // Check rate limit status
-    const rateLimit = getRateLimit(email);
+    const rateLimit = await getRateLimitAsync(email);
     if (rateLimit.isBlocked) {
       return NextResponse.json({
         success: false,
-        error: 'Account permanently blocked due to repeated security lockouts. Contact Super Administrator to unblock.',
+        error: 'Account access blocked due to excessive failed attempts.',
         rateLimit,
       }, { status: 423 });
     }
@@ -21,7 +53,7 @@ export async function POST(request: Request) {
     if (rateLimit.isLocked) {
       return NextResponse.json({
         success: false,
-        error: 'Account temporarily locked for 6 hours. Rate limit security policy active.',
+        error: 'Account temporarily locked. Please try again later.',
         rateLimit,
       }, { status: 429 });
     }
@@ -35,13 +67,10 @@ export async function POST(request: Request) {
       }, { status: 403 });
     }
 
-    // Generate real 4-digit numeric OTP
-    const otp = generateOtp(email);
+    // Generate real hashed 4-digit numeric OTP stored with short TTL in Redis
+    const otp = await generateOtp(email);
 
     // Extract request details
-    const forwardedFor = request.headers.get('x-forwarded-for')?.split(',')[0].trim();
-    const realIp = request.headers.get('x-real-ip');
-    const ip = forwardedFor || realIp || '127.0.0.1';
     const city = request.headers.get('x-vercel-ip-city') || '';
     const country = request.headers.get('x-vercel-ip-country') || '';
     const location = [city, country].filter(Boolean).join(', ') || 'Local / Network';

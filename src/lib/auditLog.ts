@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { redis } from './redis';
 
 export interface AuditLogEntry {
   id: string;
@@ -19,10 +20,14 @@ export interface AuditLogEntry {
 
 const auditLogFile = path.join(process.cwd(), 'activity-log.json');
 
+const isRedisConfigured = Boolean(
+  (process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL) &&
+  (process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN)
+);
+
 export function getAuditLogs(): AuditLogEntry[] {
   try {
     if (!fs.existsSync(auditLogFile)) {
-      // Seed default initial logs
       const initialLogs: AuditLogEntry[] = [
         {
           id: 'log-1',
@@ -60,19 +65,12 @@ export function getAuditLogs(): AuditLogEntry[] {
           timestamp: new Date(Date.now() - 1000 * 60 * 120).toISOString(),
           details: 'Authenticated via Command Centre security token.',
         },
-        {
-          id: 'log-4',
-          action: 'System Build & Static Regeneration',
-          category: 'system',
-          targetType: 'system',
-          user: 'System Bot',
-          userEmail: 'system@vedantverse.in',
-          userRole: 'System',
-          timestamp: new Date(Date.now() - 1000 * 60 * 180).toISOString(),
-          details: 'Turbopack build completed successfully with 57 static routes.',
-        },
       ];
-      fs.writeFileSync(auditLogFile, JSON.stringify(initialLogs, null, 2), 'utf8');
+      try {
+        fs.writeFileSync(auditLogFile, JSON.stringify(initialLogs, null, 2), 'utf8');
+      } catch {
+        // Read-only filesystem on Vercel
+      }
       return initialLogs;
     }
 
@@ -85,25 +83,46 @@ export function getAuditLogs(): AuditLogEntry[] {
   }
 }
 
+export async function getAuditLogsAsync(): Promise<AuditLogEntry[]> {
+  if (isRedisConfigured) {
+    try {
+      const items = await redis.lrange<string>('vedantverse:audit_logs', 0, 999);
+      if (items && items.length > 0) {
+        return items.map((item) => (typeof item === 'string' ? JSON.parse(item) : item));
+      }
+    } catch (err) {
+      console.error('Redis getAuditLogs error:', err);
+    }
+  }
+  return getAuditLogs();
+}
+
+/**
+ * Record an audit log entry. Never logs passwords, tokens, or OTP codes.
+ */
 export function recordAuditLog(entry: Omit<AuditLogEntry, 'id' | 'timestamp'>): AuditLogEntry {
-  const logs = getAuditLogs();
   const newLog: AuditLogEntry = {
     ...entry,
     id: `log-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
     timestamp: new Date().toISOString(),
   };
 
-  logs.unshift(newLog);
+  // Push to Redis if available
+  if (isRedisConfigured) {
+    redis.lpush('vedantverse:audit_logs', JSON.stringify(newLog))
+      .then(() => redis.ltrim('vedantverse:audit_logs', 0, 999))
+      .catch((err) => console.error('Redis recordAuditLog error:', err));
+  }
 
-  // Keep last 1,000 log records
-  const trimmed = logs.slice(0, 1000);
-
+  // Also update local file if possible
   try {
+    const logs = getAuditLogs();
+    logs.unshift(newLog);
+    const trimmed = logs.slice(0, 1000);
     fs.writeFileSync(auditLogFile, JSON.stringify(trimmed, null, 2), 'utf8');
   } catch (err) {
-    console.error('Error writing audit log:', err);
+    // Expected on Vercel read-only filesystem
   }
 
   return newLog;
 }
-

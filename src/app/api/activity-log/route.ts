@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAuditLogs, recordAuditLog } from '../../../lib/auditLog';
+import { getAuditLogsAsync, recordAuditLog } from '../../../lib/auditLog';
 import { requireAdmin } from '../../../lib/requireAdmin';
 
 export async function GET(req: NextRequest) {
@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
     const search = searchParams.get('search');
     const user = searchParams.get('user');
 
-    let logs = getAuditLogs();
+    let logs = await getAuditLogsAsync();
 
     if (category && category !== 'all') {
       logs = logs.filter((log) => log.category.toLowerCase() === category.toLowerCase());

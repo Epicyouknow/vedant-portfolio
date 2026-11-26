@@ -4,6 +4,7 @@ import { loadInquiries, saveInquiry, updateInquiry, deleteInquiry } from '../../
 import { sendInquiryNotifications, sendProspectAcknowledgement } from '../../../lib/notifications';
 import { sendMetaCapiEvent } from '../../../lib/metaCapi';
 import { requireAdmin } from '../../../lib/requireAdmin';
+import { checkRateLimit, getClientIp } from '../../../lib/rateLimit';
 
 const inquiryPostSchema = z.object({
   name: z.string().min(1).max(200),
@@ -44,6 +45,15 @@ function parseBudgetNumeric(budgetStr?: string): number {
 
 export async function POST(req: NextRequest) {
   try {
+    const ip = getClientIp(req);
+    const limit = await checkRateLimit('inquiry', ip);
+    if (!limit.success) {
+      return NextResponse.json(
+        { error: 'Too many inquiry submissions. Please wait before submitting again.' },
+        { status: 429, headers: { 'Retry-After': String(Math.ceil((limit.reset - Date.now()) / 1000)) } }
+      );
+    }
+
     const rawBody = await req.json().catch(() => null);
     const parseResult = inquiryPostSchema.safeParse(rawBody);
 

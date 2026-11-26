@@ -1,10 +1,9 @@
 import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/requireAdmin';
 import {
-  getRateLimit,
-  fastForwardLockout,
-  adminUnlock,
-  resetRateLimit,
+  getRateLimitAsync,
+  fastForwardLockoutAsync,
+  adminUnlockAsync,
   getMonitoredAccounts,
   RATE_LIMIT_TIERS,
 } from '@/lib/securityStore';
@@ -17,7 +16,7 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const email = (searchParams.get('email') || 'contactvedantverse@gmail.com').trim().toLowerCase();
 
-    const rateLimit = getRateLimit(email);
+    const rateLimit = await getRateLimitAsync(email);
     const monitoredAccounts = getMonitoredAccounts();
 
     return NextResponse.json({
@@ -44,11 +43,11 @@ export async function POST(request: Request) {
 
     let updated;
     if (action === 'simulate_pass') {
-      updated = fastForwardLockout(cleanEmail);
+      updated = await fastForwardLockoutAsync(cleanEmail);
     } else if (action === 'admin_unlock' || action === 'reset') {
-      updated = adminUnlock(cleanEmail);
+      updated = await adminUnlockAsync(cleanEmail);
     } else {
-      updated = getRateLimit(cleanEmail);
+      updated = await getRateLimitAsync(cleanEmail);
     }
 
     return NextResponse.json({
