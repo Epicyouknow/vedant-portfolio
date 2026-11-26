@@ -218,14 +218,25 @@ function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
         </span>
       </div>
 
-      {/* Hero image */}
+      {/* Hero image or video preview */}
       <div className="relative mx-3 rounded-xl overflow-hidden bg-[var(--bg-card-subtle)]" style={{ aspectRatio: '16/9' }}>
-        <img
-          src={study.image}
-          alt={`${study.client} campaign creative`}
-          className="w-full h-full object-cover object-center"
-          loading="lazy"
-        />
+        {Boolean(study.image && /\.(mp4|webm|mov|ogg)$/i.test(study.image)) ? (
+          <video
+            src={study.image.includes('%20') ? study.image : encodeURI(study.image)}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover object-center"
+          />
+        ) : (
+          <img
+            src={study.image}
+            alt={`${study.client} campaign creative`}
+            className="w-full h-full object-cover object-center"
+            loading="lazy"
+          />
+        )}
         <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
       </div>
 

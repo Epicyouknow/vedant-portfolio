@@ -41,77 +41,145 @@ function getSafeMediaUrl(url: string) {
   return url.includes('%20') ? url : encodeURI(url);
 }
 
+function isVideoUrl(url?: string | null) {
+  return Boolean(url && /\.(mp4|webm|mov|ogg)$/i.test(url));
+}
+
+function getPosterUrl(videoUrl: string) {
+  if (!videoUrl) return undefined;
+  if (videoUrl.includes('Concert Cura reel')) return '/CLIENT%20ADS%20ASSETS/Cura/concert-cura-poster.jpg';
+  if (videoUrl.includes('powerful video reel')) return '/CLIENT%20ADS%20ASSETS/Cura/powerful-video-poster.jpg';
+  if (videoUrl.includes('reel insta')) return '/CLIENT%20ADS%20ASSETS/Cura/reel-insta-poster.jpg';
+  if (videoUrl.includes('Life with Cura')) return '/CLIENT%20ADS%20ASSETS/Cura/life-with-cura-poster.jpg';
+  return undefined;
+}
+
 function SnapshotVideoPreview({ src, className }: { src: string; className?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const safeSrc = getSafeMediaUrl(src);
+  const poster = getPosterUrl(src);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
     video.muted = true;
     video.defaultMuted = true;
-    const play = () => {
+
+    const playVideo = () => {
+      video.muted = true;
       video.play().catch(() => {});
     };
-    play();
-    video.addEventListener('loadeddata', play);
+
+    if (video.readyState >= 2) {
+      playVideo();
+    } else {
+      video.addEventListener('loadeddata', playVideo, { once: true });
+      video.addEventListener('canplay', playVideo, { once: true });
+    }
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof window !== 'undefined' && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              video.muted = true;
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(video);
+    }
+
     return () => {
-      video.removeEventListener('loadeddata', play);
+      video.removeEventListener('loadeddata', playVideo);
+      video.removeEventListener('canplay', playVideo);
+      if (observer) observer.disconnect();
     };
   }, [src]);
 
   return (
     <video
-      ref={videoRef}
-      src={src}
+      ref={(el) => {
+        if (el) {
+          el.muted = true;
+          el.defaultMuted = true;
+        }
+        videoRef.current = el;
+      }}
       className={className}
       muted
       playsInline
       autoPlay
       loop
+      poster={poster}
       preload="auto"
       onLoadedMetadata={(e) => {
         e.currentTarget.muted = true;
         e.currentTarget.play().catch(() => {});
       }}
-    />
+    >
+      <source src={safeSrc} type="video/mp4" />
+      <source src={safeSrc} type="video/webm" />
+    </video>
   );
 }
 
 function SnapshotVideoLightbox({ src }: { src: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const safeSrc = getSafeMediaUrl(src);
+  const poster = getPosterUrl(src);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    // Unmute with sound on large view when user opens creative
-    video.muted = false;
-    video.defaultMuted = false;
-    video.volume = 1;
     video.currentTime = 0;
 
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        // Fallback: If browser autoplay policy strictly blocks unmuted audio without a second tap,
-        // fall back to muted so video is never frozen, allowing user to unmute via native controls.
+    const tryPlay = async () => {
+      try {
+        video.muted = false;
+        video.volume = 1;
+        await video.play();
+      } catch {
         video.muted = true;
-        video.play().catch(() => {});
-      });
+        try {
+          await video.play();
+        } catch {}
+      }
+    };
+
+    if (video.readyState >= 2) {
+      tryPlay();
+    } else {
+      video.addEventListener('canplay', tryPlay, { once: true });
+      video.addEventListener('loadeddata', tryPlay, { once: true });
     }
+
+    return () => {
+      video.removeEventListener('canplay', tryPlay);
+      video.removeEventListener('loadeddata', tryPlay);
+    };
   }, [src]);
 
   return (
     <video
       ref={videoRef}
-      key={src}
-      src={src}
+      key={safeSrc}
       controls
       autoPlay
       playsInline
+      poster={poster}
       preload="auto"
       className="max-w-full max-h-[72vh] object-contain rounded-2xl mx-auto shadow-2xl"
-    />
+    >
+      <source src={safeSrc} type="video/mp4" />
+      <source src={safeSrc} type="video/webm" />
+    </video>
   );
 }
 
@@ -653,7 +721,7 @@ export default function ClientCaseStudyView({ study, otherStudies }: ClientCaseS
                     className="surface-card rounded-2xl overflow-hidden cursor-pointer group hover:border-[var(--accent-red)] transition-all shadow-xs flex flex-col justify-between"
                   >
                     <div className="relative aspect-video bg-black overflow-hidden border-b border-[var(--border-subtle)]">
-                      {snap.image.toLowerCase().endsWith('.mp4') ? (
+                      {isVideoUrl(snap.image) ? (
                         <>
                           <SnapshotVideoPreview 
                             src={getSafeMediaUrl(snap.image)} 
@@ -673,7 +741,7 @@ export default function ClientCaseStudyView({ study, otherStudies }: ClientCaseS
                         />
                       )}
                       <div className="absolute top-3 left-3 px-2 py-0.5 bg-black/80 backdrop-blur-md text-[10px] text-white font-mono uppercase rounded flex items-center gap-1.5">
-                        {snap.image.toLowerCase().endsWith('.mp4') && (
+                        {isVideoUrl(snap.image) && (
                           <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-red)] animate-pulse" />
                         )}
                         <span>{snap.platform}</span>
@@ -1002,12 +1070,12 @@ export default function ClientCaseStudyView({ study, otherStudies }: ClientCaseS
               <div 
                 className={`overflow-auto max-h-[75vh] max-w-full rounded-2xl border border-neutral-800 shadow-2xl transition-transform duration-300 ${isZoomed ? 'scale-125 cursor-zoom-out' : 'cursor-zoom-in'}`} 
                 onClick={() => {
-                  if (!study.snapshots[lightboxIndex].image.toLowerCase().endsWith('.mp4')) {
+                  if (!isVideoUrl(study.snapshots[lightboxIndex].image)) {
                     setIsZoomed(!isZoomed);
                   }
                 }}
               >
-                {study.snapshots[lightboxIndex].image.toLowerCase().endsWith('.mp4') ? (
+                {isVideoUrl(study.snapshots[lightboxIndex].image) ? (
                   <SnapshotVideoLightbox 
                     src={getSafeMediaUrl(study.snapshots[lightboxIndex].image)} 
                   />

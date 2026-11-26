@@ -162,14 +162,25 @@ export default function CaseStudiesCatalogClient({ initialStudies }: Props) {
                   </p>
                 </div>
 
-                {/* Hero Creative Image */}
+                {/* Hero Creative Image or Video Preview */}
                 <div className="relative mx-5 rounded-xl overflow-hidden bg-[var(--bg-base)]" style={{ aspectRatio: '16/9' }}>
-                  <img
-                    src={hero}
-                    alt={study.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
+                  {hero && /\.(mp4|webm|mov|ogg)$/i.test(hero) ? (
+                    <video
+                      src={hero.includes('%20') ? hero : encodeURI(hero)}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <img
+                      src={hero ? (hero.includes('%20') ? hero : encodeURI(hero)) : ''}
+                      alt={study.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
                 </div>
 
