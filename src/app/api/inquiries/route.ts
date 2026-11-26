@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { loadInquiries, saveInquiry, updateInquiry, deleteInquiry } from '../../../lib/inquiries';
 import { sendInquiryNotifications, sendProspectAcknowledgement } from '../../../lib/notifications';
 import { sendMetaCapiEvent } from '../../../lib/metaCapi';
+import { requireAdmin } from '../../../lib/requireAdmin';
 
 function parseBudgetNumeric(budgetStr?: string): number {
   if (!budgetStr) return 50000;
@@ -195,13 +196,10 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  try {
-    const pin = req.nextUrl.searchParams.get('pin') || req.headers.get('x-admin-pin');
-    const expectedPin = process.env.ADMIN_PIN || '8520';
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
 
-    if (pin !== expectedPin) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+  try {
 
     const inquiries = await loadInquiries();
     
@@ -221,13 +219,10 @@ export async function GET(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  try {
-    const pin = req.nextUrl.searchParams.get('pin') || req.headers.get('x-admin-pin');
-    const expectedPin = process.env.ADMIN_PIN || '8520';
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
 
-    if (pin !== expectedPin) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+  try {
 
     const body = await req.json();
     const { id, status, notes, starred } = body;
@@ -254,13 +249,10 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  try {
-    const pin = req.nextUrl.searchParams.get('pin') || req.headers.get('x-admin-pin');
-    const expectedPin = process.env.ADMIN_PIN || '8520';
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
 
-    if (pin !== expectedPin) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+  try {
 
     const id = req.nextUrl.searchParams.get('id');
     const indexStr = req.nextUrl.searchParams.get('index');

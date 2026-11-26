@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAuditLogs, recordAuditLog } from '../../../lib/auditLog';
+import { requireAdmin } from '../../../lib/requireAdmin';
 
 export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   try {
     const { searchParams } = new URL(req.url);
     const category = searchParams.get('category');
@@ -35,6 +39,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   try {
     const body = await req.json();
     const { action, category, targetType, targetTitle, targetId, user, userEmail, userRole, details, beforeState, afterState } = body;

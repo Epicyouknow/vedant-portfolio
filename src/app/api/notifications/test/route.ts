@@ -1,16 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getNotificationChannelsStatus, sendInquiryNotifications } from '../../../../lib/notifications';
 import { Inquiry } from '../../../../lib/inquiries';
+import { requireAdmin } from '@/lib/requireAdmin';
 
 export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   try {
-    const pin = req.nextUrl.searchParams.get('pin') || req.headers.get('x-admin-pin');
-    const expectedPin = process.env.ADMIN_PIN || '8520';
-
-    if (pin !== expectedPin) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
     const channels = getNotificationChannelsStatus();
     return NextResponse.json({ success: true, channels });
   } catch (error) {
@@ -19,14 +16,10 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const pin = body.pin || req.headers.get('x-admin-pin');
-    const expectedPin = process.env.ADMIN_PIN || '8520';
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
 
-    if (pin !== expectedPin) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+  try {
 
     const sampleInquiry: Inquiry = {
       id: `test_${Date.now()}`,

@@ -79,6 +79,7 @@ export default function CaseStudiesManagerPage() {
 
   // Image Inspector modal
   const [zoomImage, setZoomImage] = useState<string | null>(null);
+  const isVideoMedia = (url?: string | null) => Boolean(url && /\.(mp4|webm|mov|ogg)$/i.test(url));
 
   const fetchStudies = () => {
     setLoading(true);
@@ -943,6 +944,143 @@ export default function CaseStudiesManagerPage() {
                       ))}
                     </div>
                   </div>
+
+                  {/* Campaign Creative Snapshots (Reels & Static Ads) */}
+                  <div className="pt-4 border-t border-[var(--line)]">
+                    <div className="flex items-center justify-between mb-3">
+                      <div>
+                        <label className="text-xs font-mono font-bold uppercase text-[var(--muted)] block">
+                          CAMPAIGN CREATIVE SNAPSHOTS &amp; REELS ({snapshots.length})
+                        </label>
+                        <p className="text-[11px] text-[var(--muted)]">
+                          High-converting video reels and creative assets showcased on the client case study page.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const newSnap: CampaignSnapshot = {
+                            id: `snap-${Date.now()}`,
+                            platform: 'Meta Ads',
+                            campaignName: 'New Ad Creative Reel',
+                            objective: 'Conversions',
+                            dateRange: 'Recent Campaign',
+                            image: '',
+                            caption: '',
+                            note: ''
+                          };
+                          setSnapshots([...snapshots, newSnap]);
+                        }}
+                        className="vv-button vv-button--secondary text-xs"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Add Snapshot</span>
+                      </button>
+                    </div>
+
+                    <div className="space-y-4">
+                      {snapshots.map((snap, idx) => (
+                        <div key={snap.id || idx} className="p-4 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-mono font-bold text-[var(--accent)]">
+                              Creative #{idx + 1}: {snap.campaignName || 'Untitled Creative'}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSnapshots(snapshots.filter((_, i) => i !== idx));
+                              }}
+                              className="text-xs text-rose-500 hover:text-rose-600 font-bold"
+                            >
+                              Remove
+                            </button>
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                              <label className="text-[10px] font-mono uppercase text-[var(--muted)] block mb-1">
+                                Creative Title / Campaign Variant
+                              </label>
+                              <input
+                                type="text"
+                                value={snap.campaignName}
+                                onChange={(e) => {
+                                  const updated = [...snapshots];
+                                  updated[idx] = { ...updated[idx], campaignName: e.target.value };
+                                  setSnapshots(updated);
+                                }}
+                                placeholder="Winner: Concert Trip UGC Reel"
+                                className="vv-input text-xs font-mono"
+                              />
+                            </div>
+                            <div>
+                              <label className="text-[10px] font-mono uppercase text-[var(--muted)] block mb-1">
+                                Creative Media Path / URL (Image or .mp4 Video)
+                              </label>
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="text"
+                                  value={snap.image}
+                                  onChange={(e) => {
+                                    const updated = [...snapshots];
+                                    updated[idx] = { ...updated[idx], image: e.target.value };
+                                    setSnapshots(updated);
+                                  }}
+                                  placeholder="/CLIENT ADS ASSETS/Cura/Concert Cura reel.mp4"
+                                  className="vv-input text-xs font-mono flex-1"
+                                />
+                                {snap.image && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setZoomImage(snap.image)}
+                                    className="vv-button vv-button--ghost text-xs shrink-0"
+                                    title="Preview Creative"
+                                  >
+                                    <Eye className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                              <label className="text-[10px] font-mono uppercase text-[var(--muted)] block mb-1">
+                                Performance Metrics &amp; Caption
+                              </label>
+                              <input
+                                type="text"
+                                value={snap.caption || ''}
+                                onChange={(e) => {
+                                  const updated = [...snapshots];
+                                  updated[idx] = { ...updated[idx], caption: e.target.value };
+                                  setSnapshots(updated);
+                                }}
+                                placeholder="Top Volume Creative: 32 Website Registrations (₹132.22 CPR)..."
+                                className="vv-input text-xs"
+                              />
+                            </div>
+                            <div>
+                              <label className="text-[10px] font-mono uppercase text-[var(--muted)] block mb-1">
+                                Tactical Context / Hook Note
+                              </label>
+                              <input
+                                type="text"
+                                value={snap.note || ''}
+                                onChange={(e) => {
+                                  const updated = [...snapshots];
+                                  updated[idx] = { ...updated[idx], note: e.target.value };
+                                  setSnapshots(updated);
+                                }}
+                                placeholder="Authentic UGC concert-trip narrative hooked high-intent travelers..."
+                                className="vv-input text-xs"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               )}
 
@@ -956,11 +1094,22 @@ export default function CaseStudiesManagerPage() {
                     </label>
                     <div className="flex flex-col sm:flex-row items-start gap-4">
                       <div
-                        className="relative w-full sm:w-64 rounded-xl overflow-hidden border border-[var(--line)] bg-[var(--surface-2)] aspect-video cursor-pointer group"
+                        className="relative w-full sm:w-64 rounded-xl overflow-hidden border border-[var(--line)] bg-[var(--surface-2)] aspect-video cursor-pointer group flex items-center justify-center"
                         onClick={() => setZoomImage(heroImage)}
                         title="Click to inspect 100% full resolution"
                       >
-                        <img src={heroImage} alt="Hero creative" className="w-full h-full object-cover" />
+                        {isVideoMedia(heroImage) ? (
+                          <video
+                            src={heroImage}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <img src={heroImage} alt="Hero creative" className="w-full h-full object-cover" />
+                        )}
                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-mono font-bold">
                           Inspect 100% Zoom 🔍
                         </div>
@@ -971,16 +1120,16 @@ export default function CaseStudiesManagerPage() {
                           type="text"
                           value={heroImage}
                           onChange={(e) => setHeroImage(e.target.value)}
-                          placeholder="/cs-assets/cutistic-hero.jpg or URL"
+                          placeholder="/cs-assets/cutistic-hero.jpg or video URL"
                           className="vv-input font-mono text-xs"
                         />
                         <div className="flex items-center gap-2">
-                          <label className="vv-button vv-button--secondary text-xs">
+                          <label className="vv-button vv-button--secondary text-xs cursor-pointer">
                             <Upload className="w-3.5 h-3.5" />
                             <span>Upload Hero Creative</span>
                             <input
                               type="file"
-                              accept="image/*"
+                              accept="image/*,video/*"
                               onChange={(e) => handleUploadImage(e, 'hero')}
                               className="hidden"
                             />
@@ -1025,6 +1174,143 @@ export default function CaseStudiesManagerPage() {
                           />
                         </label>
                       </div>
+                    </div>
+                  </div>
+
+                  {/* Campaign Creative Snapshots (Reels & Static Ads) */}
+                  <div className="pt-4 border-t border-[var(--line)]">
+                    <div className="flex items-center justify-between mb-3">
+                      <div>
+                        <label className="text-xs font-mono font-bold uppercase text-[var(--muted)] block">
+                          CAMPAIGN CREATIVE SNAPSHOTS &amp; REELS ({snapshots.length})
+                        </label>
+                        <p className="text-[11px] text-[var(--muted)]">
+                          High-converting video reels and creative assets showcased on the client case study page.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const newSnap: CampaignSnapshot = {
+                            id: `snap-${Date.now()}`,
+                            platform: 'Meta Ads',
+                            campaignName: 'New Ad Creative Reel',
+                            objective: 'Conversions',
+                            dateRange: 'Recent Campaign',
+                            image: '',
+                            caption: '',
+                            note: ''
+                          };
+                          setSnapshots([...snapshots, newSnap]);
+                        }}
+                        className="vv-button vv-button--secondary text-xs"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Add Snapshot</span>
+                      </button>
+                    </div>
+
+                    <div className="space-y-4">
+                      {snapshots.map((snap, idx) => (
+                        <div key={snap.id || idx} className="p-4 rounded-xl border border-[var(--line)] bg-[var(--surface-2)] space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-xs font-mono font-bold text-[var(--accent)]">
+                              Creative #{idx + 1}: {snap.campaignName || 'Untitled Creative'}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSnapshots(snapshots.filter((_, i) => i !== idx));
+                              }}
+                              className="text-xs text-rose-500 hover:text-rose-600 font-bold"
+                            >
+                              Remove
+                            </button>
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                              <label className="text-[10px] font-mono uppercase text-[var(--muted)] block mb-1">
+                                Creative Title / Campaign Variant
+                              </label>
+                              <input
+                                type="text"
+                                value={snap.campaignName}
+                                onChange={(e) => {
+                                  const updated = [...snapshots];
+                                  updated[idx] = { ...updated[idx], campaignName: e.target.value };
+                                  setSnapshots(updated);
+                                }}
+                                placeholder="Winner: Concert Trip UGC Reel"
+                                className="vv-input text-xs font-mono"
+                              />
+                            </div>
+                            <div>
+                              <label className="text-[10px] font-mono uppercase text-[var(--muted)] block mb-1">
+                                Creative Media Path / URL (Image or .mp4 Video)
+                              </label>
+                              <div className="flex items-center gap-2">
+                                <input
+                                  type="text"
+                                  value={snap.image}
+                                  onChange={(e) => {
+                                    const updated = [...snapshots];
+                                    updated[idx] = { ...updated[idx], image: e.target.value };
+                                    setSnapshots(updated);
+                                  }}
+                                  placeholder="/CLIENT ADS ASSETS/Cura/Concert Cura reel.mp4"
+                                  className="vv-input text-xs font-mono flex-1"
+                                />
+                                {snap.image && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setZoomImage(snap.image)}
+                                    className="vv-button vv-button--ghost text-xs shrink-0"
+                                    title="Preview Creative"
+                                  >
+                                    <Eye className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                              <label className="text-[10px] font-mono uppercase text-[var(--muted)] block mb-1">
+                                Performance Metrics &amp; Caption
+                              </label>
+                              <input
+                                type="text"
+                                value={snap.caption || ''}
+                                onChange={(e) => {
+                                  const updated = [...snapshots];
+                                  updated[idx] = { ...updated[idx], caption: e.target.value };
+                                  setSnapshots(updated);
+                                }}
+                                placeholder="Top Volume Creative: 32 Website Registrations (₹132.22 CPR)..."
+                                className="vv-input text-xs"
+                              />
+                            </div>
+                            <div>
+                              <label className="text-[10px] font-mono uppercase text-[var(--muted)] block mb-1">
+                                Tactical Context / Hook Note
+                              </label>
+                              <input
+                                type="text"
+                                value={snap.note || ''}
+                                onChange={(e) => {
+                                  const updated = [...snapshots];
+                                  updated[idx] = { ...updated[idx], note: e.target.value };
+                                  setSnapshots(updated);
+                                }}
+                                placeholder="Authentic UGC concert-trip narrative hooked high-intent travelers..."
+                                className="vv-input text-xs"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -1111,7 +1397,17 @@ export default function CaseStudiesManagerPage() {
               </button>
             </div>
             <div className="p-4 bg-black/90 flex items-center justify-center max-h-[80vh] overflow-auto">
-              <img src={zoomImage} alt="Full resolution" className="max-w-none w-auto max-h-[75vh] object-contain rounded-lg" />
+              {isVideoMedia(zoomImage) ? (
+                <video
+                  src={zoomImage!}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="max-w-none w-auto max-h-[75vh] object-contain rounded-lg"
+                />
+              ) : (
+                <img src={zoomImage!} alt="Full resolution" className="max-w-none w-auto max-h-[75vh] object-contain rounded-lg" />
+              )}
             </div>
           </div>
         </div>

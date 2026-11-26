@@ -22,11 +22,6 @@ const STATE_FILE = path.join(process.cwd(), 'security-state.json');
 // Memory caches
 const rateLimitCache: Record<string, RateLimitData> = {};
 const activeOtpCache: Record<string, ActiveOtp> = {};
-const passwordCache: Record<string, string> = {
-  'contactvedantverse@gmail.com': 'vedaarya.in#1',
-  'owner@vedantverse.in': 'vedaarya.in#1',
-  'partner@vedantverse.in': 'vedaarya.in#1',
-};
 
 // Load persistent state from disk
 function loadState() {
@@ -35,9 +30,6 @@ function loadState() {
       const data: SecurityStateFile = JSON.parse(fs.readFileSync(STATE_FILE, 'utf-8'));
       if (data.rateLimits) {
         Object.assign(rateLimitCache, data.rateLimits);
-      }
-      if (data.passwords) {
-        Object.assign(passwordCache, data.passwords);
       }
     }
   } catch (err) {
@@ -50,7 +42,7 @@ function saveState() {
   try {
     const data: SecurityStateFile = {
       rateLimits: rateLimitCache,
-      passwords: passwordCache,
+      passwords: {},
     };
     fs.writeFileSync(STATE_FILE, JSON.stringify(data, null, 2), 'utf-8');
   } catch (err) {
@@ -202,18 +194,6 @@ export function adminUnlock(rawEmail: string): RateLimitData {
   return resetRateLimit(rawEmail);
 }
 
-export function getUserPassword(rawEmail: string): string {
-  const key = rawEmail.trim().toLowerCase();
-  return passwordCache[key] || 'vedaarya.in#1';
-}
-
-export function setUserPassword(rawEmail: string, newPass: string): boolean {
-  const key = rawEmail.trim().toLowerCase();
-  passwordCache[key] = newPass;
-  saveState();
-  return true;
-}
-
 export function getMonitoredAccounts(): { email: string; name: string; rateLimit: RateLimitData }[] {
   const accounts = [
     { email: 'contactvedantverse@gmail.com', name: 'Vedant Tiwari (Owner Gmail)' },
@@ -326,7 +306,7 @@ export async function dispatchSecurityOtp(params: {
   let errorMsg = '';
 
   // 1. Send via Gmail Nodemailer SMTP
-  const gmailPass = (process.env.GMAIL_APP_PASSWORD || 'eczn hoar hjje tchx').replace(/\s+/g, '');
+  const gmailPass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
   const gmailUser = process.env.GMAIL_USER || targetEmail;
 
   try {
@@ -459,8 +439,8 @@ export async function dispatchSecurityOtp(params: {
   }
 
   // 2. Send via Telegram Bot (@Vedantversebot)
-  const token = process.env.TELEGRAM_BOT_TOKEN || '9022241215:AAEhme1UdTApl-aA1HpBEilmvKieQKeOwYo';
-  const chatId = process.env.TELEGRAM_CHAT_ID || '5849568396';
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
 
   if (token && chatId) {
     try {

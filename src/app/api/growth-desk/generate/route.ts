@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateMasterBlog } from '@/lib/geminiContentGenerator';
+import { requireAdmin } from '@/lib/requireAdmin';
 import {
   getContentDraftsAsync,
   saveContentDraftsAsync,
@@ -15,6 +16,9 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   try {
     const body = await req.json();
     const { prompt, topic, type = 'Research & Article', assignmentId } = body;

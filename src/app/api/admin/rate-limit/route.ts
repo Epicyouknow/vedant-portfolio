@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/requireAdmin';
 import {
   getRateLimit,
   fastForwardLockout,
@@ -9,6 +10,9 @@ import {
 } from '@/lib/securityStore';
 
 export async function GET(request: Request) {
+  const auth = await requireAdmin(request);
+  if (!auth.authorized) return auth.response;
+
   try {
     const { searchParams } = new URL(request.url);
     const email = (searchParams.get('email') || 'contactvedantverse@gmail.com').trim().toLowerCase();
@@ -30,6 +34,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const auth = await requireAdmin(request);
+  if (!auth.authorized) return auth.response;
+
   try {
     const body = await request.json().catch(() => ({}));
     const { action, email = 'contactvedantverse@gmail.com' } = body;

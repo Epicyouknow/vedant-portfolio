@@ -1,19 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sendMetaCapiEvent } from '@/lib/metaCapi';
+import { requireAdmin } from '@/lib/requireAdmin';
 
 /**
  * Diagnostic endpoint for verifying Meta Conversions API (CAPI) connectivity
  * and sending a Test Event to Meta Events Manager.
- * Protected by ADMIN_PIN.
+ * Protected by Admin Authentication.
  */
 export async function GET(req: NextRequest) {
-  try {
-    const pin = req.nextUrl.searchParams.get('pin') || req.headers.get('x-admin-pin');
-    const expectedPin = process.env.ADMIN_PIN || '8520';
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
 
-    if (pin !== expectedPin) {
-      return NextResponse.json({ error: 'Unauthorized. Provide valid pin parameter.' }, { status: 401 });
-    }
+  try {
 
     const pixelId = process.env.META_PIXEL_ID;
     const hasToken = Boolean(process.env.META_CAPI_ACCESS_TOKEN);

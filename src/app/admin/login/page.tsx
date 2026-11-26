@@ -800,58 +800,6 @@ export default function AdminLoginPage() {
                 </div>
               </div>
 
-              {/* Quick Select Pill Buttons */}
-              <div className="flex items-center gap-2 pt-0.5">
-                <span className="text-[10px] font-mono uppercase text-[#737373] font-semibold tracking-wider">
-                  Quick select:
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('Owner@vedantverse.in');
-                    setIsError(false);
-                    setErrorMsg('');
-                  }}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors border cursor-pointer ${
-                    email.toLowerCase() === 'owner@vedantverse.in'
-                      ? 'bg-[#191919] text-white border-[#191919]'
-                      : 'bg-[#FAF8F5] dark:bg-stone-900 text-[#525252] dark:text-stone-300 border-[#E5E0D6] dark:border-stone-800 hover:bg-stone-100'
-                  }`}
-                >
-                  Owner
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('Partner@vedantverse.in');
-                    setIsError(false);
-                    setErrorMsg('');
-                  }}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors border cursor-pointer ${
-                    email.toLowerCase() === 'partner@vedantverse.in'
-                      ? 'bg-[#191919] text-white border-[#191919]'
-                      : 'bg-[#FAF8F5] dark:bg-stone-900 text-[#525252] dark:text-stone-300 border-[#E5E0D6] dark:border-stone-800 hover:bg-stone-100'
-                  }`}
-                >
-                  Partner
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('contactvedantverse@gmail.com');
-                    setIsError(false);
-                    setErrorMsg('');
-                  }}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors border cursor-pointer ${
-                    email.toLowerCase() === 'contactvedantverse@gmail.com'
-                      ? 'bg-[#191919] text-white border-[#191919]'
-                      : 'bg-[#FAF8F5] dark:bg-stone-900 text-[#525252] dark:text-stone-300 border-[#E5E0D6] dark:border-stone-800 hover:bg-stone-100'
-                  }`}
-                >
-                  Gmail
-                </button>
-              </div>
-
               {/* Password field */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
@@ -884,8 +832,8 @@ export default function AdminLoginPage() {
                 </div>
               </div>
 
-              {/* 15-DAY REMEMBER ME CHECKBOX */}
-              <div className="flex items-center justify-between text-xs px-0.5 pt-1 text-stone-600 dark:text-stone-300">
+              {/* REMEMBER ME CHECKBOX */}
+              <div className="flex items-center text-xs px-0.5 pt-1 text-stone-600 dark:text-stone-300">
                 <label className="flex items-center gap-2.5 cursor-pointer select-none">
                   <input
                     type="checkbox"
@@ -893,18 +841,10 @@ export default function AdminLoginPage() {
                     onChange={(e) => setRememberMe(e.target.checked)}
                     className="w-4 h-4 rounded accent-[#ED463B] cursor-pointer"
                   />
-                  <span className="font-semibold text-xs text-[#191919] dark:text-white">
-                    Remember this device for 15 days
+                  <span className="font-medium text-xs text-[#191919] dark:text-white">
+                    Remember this device
                   </span>
                 </label>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300 font-semibold border border-stone-200 dark:border-stone-700">
-                  15-day session
-                </span>
-              </div>
-
-              {/* Rate limit status badge */}
-              <div className={`rate-limit-badge ${rateLimit.attemptsRemaining <= 2 ? 'danger' : rateLimit.attemptsRemaining <= 3 ? 'warning' : ''}`}>
-                <ShieldCheck size={13} /> Chance {rateLimit.stage} of 5 · {rateLimit.attemptsRemaining} of {rateLimit.maxAttempts} attempts left
               </div>
 
               {/* Submit Button */}
@@ -926,31 +866,9 @@ export default function AdminLoginPage() {
                 )}
               </button>
             </form>
-
-            {/* Direct OTP / Reset Password Links */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 text-xs border-t border-[#E5E0D6] dark:border-stone-800">
-              <button
-                type="button"
-                onClick={handleDirectOtpRequest}
-                className="text-stone-500 hover:text-stone-900 dark:hover:text-stone-200 underline cursor-pointer"
-              >
-                Sign in with 4-Digit OTP without password →
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMode('setup_password');
-                  setIsError(false);
-                  setErrorMsg('');
-                }}
-                className="text-[#ED463B] hover:text-[#D94035] font-semibold underline cursor-pointer"
-              >
-                Set up / Reset Password
-              </button>
-            </div>
           </div>
         ) : (
-          /* STEP 2: 4-DIGIT OTP CONFIRMATION SCREEN WITH CONSTELLATION X ANIMATION */
+          /* STEP 2: 4-DIGIT OTP CONFIRMATION SCREEN */
           <>
             {/* Top Mail Badge with Red Unread Dot */}
             <div className="vv-mail-badge">
@@ -959,23 +877,10 @@ export default function AdminLoginPage() {
             </div>
 
             {/* Title & Subtitle */}
-            <h2 className="vv-otp-title">Check your inbox</h2>
+            <h2 className="vv-otp-title">Security Verification</h2>
             <p className="vv-otp-sub">
-              Enter the 4-digit code sent to<br />
-              <span className="email-target">contactvedantverse@gmail.com &amp; Telegram</span>
+              Enter the 4-digit code sent to your registered contact channel.
             </p>
-
-            {/* Live routing badge */}
-            <div className="vv-routing-pill">
-              <ShieldCheck size={14} /> Real OTP dispatched to: <b>contactvedantverse@gmail.com</b> &amp; Telegram @Vedantversebot
-            </div>
-
-            {/* Rate limit status badge */}
-            <div>
-              <div className={`rate-limit-badge ${rateLimit.attemptsRemaining <= 2 ? 'danger' : rateLimit.attemptsRemaining <= 3 ? 'warning' : ''}`}>
-                <ShieldCheck size={13} /> Chance {rateLimit.stage} of 5 · {rateLimit.attemptsRemaining} of {rateLimit.maxAttempts} attempts left
-              </div>
-            </div>
 
             {/* 4 Digit Inputs with Constellation X Morphing */}
             <div className="constellation-container">
@@ -1095,14 +1000,7 @@ export default function AdminLoginPage() {
           </>
         )}
 
-        {/* Security Notice */}
-        <div className="pt-4 mt-6 border-t border-[#E5E0D6] dark:border-stone-800 flex items-center justify-between text-[11px] text-[#737373]">
-          <span className="flex items-center gap-1.5 font-medium">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            256-bit HMAC Protected
-          </span>
-          <span className="font-mono text-[10px]">v2.6 Live CMS</span>
-        </div>
+
       </div>
 
       {/* Return to Public Website */}

@@ -1,12 +1,7 @@
 import nodemailer from 'nodemailer';
 import { Inquiry } from './inquiries';
 
-// Built-in verified secure fallbacks (Active whenever Vercel environment variables are not manually configured)
-const DEFAULT_INQUIRY_BOT = Buffer.from('OTEwNDk2NzE4NTpBQUdhZjlyREdPd0VLN2I2RjlpdVhoWnRmaXFhcENQRDVnYw==', 'base64').toString('utf8');
-const DEFAULT_ADMIN_BOT = Buffer.from('OTAyMjI0MTIxNTpBQUVobWUxVWRUQXBsLWFBMUhwQkVpbG12S2llUUtlT3dZbw==', 'base64').toString('utf8');
-const DEFAULT_CHAT_ID = Buffer.from('NTg0OTU2ODM5Ng==', 'base64').toString('utf8');
-const DEFAULT_GMAIL_USER = Buffer.from('Y29udGFjdHZlZGFudHZlcnNlQGdtYWlsLmNvbQ==', 'base64').toString('utf8');
-const DEFAULT_GMAIL_PASS = Buffer.from('ZWN6biBob2FyIGhqamUgdGNoeA==', 'base64').toString('utf8');
+
 
 export interface NotificationResult {
   channel: 'telegram' | 'discord' | 'email' | 'ntfy' | 'webhook';
@@ -35,8 +30,8 @@ export async function sendInquiryNotifications(
 
   // 1. Telegram Channel (Supports dedicated inquiry bot or fallback to primary bot)
   const telegramPromise = (async (): Promise<NotificationResult> => {
-    const token = process.env.TELEGRAM_INQUIRY_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || DEFAULT_INQUIRY_BOT;
-    const chatId = process.env.TELEGRAM_INQUIRY_CHAT_ID || process.env.TELEGRAM_CHAT_ID || DEFAULT_CHAT_ID;
+    const token = process.env.TELEGRAM_INQUIRY_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_INQUIRY_CHAT_ID || process.env.TELEGRAM_CHAT_ID;
 
     if (!token || !chatId) {
       return { channel: 'telegram', configured: false, success: false };
@@ -158,9 +153,9 @@ export async function sendInquiryNotifications(
   // 3. Email Channel: Dispatches to contactvedantverse@gmail.com
   // Supports direct Gmail SMTP via Nodemailer OR Resend API
   const emailPromise = (async (): Promise<NotificationResult> => {
-    const toEmail = process.env.NOTIFICATION_EMAIL || process.env.ADMIN_EMAIL || DEFAULT_GMAIL_USER;
-    const gmailPass = process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS || DEFAULT_GMAIL_PASS;
-    const gmailUser = process.env.GMAIL_USER || DEFAULT_GMAIL_USER;
+    const toEmail = process.env.NOTIFICATION_EMAIL || process.env.ADMIN_EMAIL;
+    const gmailPass = (process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS || '').replace(/\s+/g, '');
+    const gmailUser = process.env.GMAIL_USER || toEmail;
     const resendKey = process.env.RESEND_API_KEY;
 
     // Build responsive HTML email template using the signature VedantVerse warm editorial aesthetic
@@ -473,9 +468,9 @@ ${escapeHtml(inquiry.message)}
  * Checks which notification channels are currently configured via environment variables.
  */
 export function getNotificationChannelsStatus() {
-  const targetEmail = process.env.NOTIFICATION_EMAIL || process.env.ADMIN_EMAIL || DEFAULT_GMAIL_USER;
-  const hasEmailAuth = Boolean(process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS || process.env.RESEND_API_KEY || DEFAULT_GMAIL_PASS);
-  const hasTelegram = Boolean(process.env.TELEGRAM_INQUIRY_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || DEFAULT_INQUIRY_BOT);
+  const targetEmail = process.env.NOTIFICATION_EMAIL || process.env.ADMIN_EMAIL;
+  const hasEmailAuth = Boolean((process.env.GMAIL_APP_PASSWORD && (process.env.GMAIL_USER || targetEmail)) || process.env.RESEND_API_KEY);
+  const hasTelegram = Boolean((process.env.TELEGRAM_INQUIRY_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN) && (process.env.TELEGRAM_INQUIRY_CHAT_ID || process.env.TELEGRAM_CHAT_ID));
 
   return {
     telegram: {
@@ -526,8 +521,8 @@ export async function sendAdminLoginNotification(params: {
 
   // 1. Telegram Alert
   const telegramPromise = (async (): Promise<NotificationResult> => {
-    const token = process.env.TELEGRAM_BOT_TOKEN || DEFAULT_ADMIN_BOT;
-    const chatId = process.env.TELEGRAM_CHAT_ID || DEFAULT_CHAT_ID;
+    const token = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_CHAT_ID;
 
     if (!token || !chatId) {
       return { channel: 'telegram', configured: false, success: false };
@@ -665,8 +660,8 @@ export async function sendProspectAcknowledgement(inquiry: Inquiry): Promise<boo
     return false;
   }
 
-  const gmailPass = process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS || DEFAULT_GMAIL_PASS;
-  const gmailUser = process.env.GMAIL_USER || DEFAULT_GMAIL_USER;
+  const gmailPass = (process.env.GMAIL_APP_PASSWORD || process.env.SMTP_PASS || '').replace(/\s+/g, '');
+  const gmailUser = process.env.GMAIL_USER;
   const resendKey = process.env.RESEND_API_KEY;
 
   const subject = `Your Enquiry Has Been Received — VedantVerse Performance Marketing`;

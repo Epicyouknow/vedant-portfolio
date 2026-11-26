@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { getAllCaseStudies, getCaseStudyBySlug, ensureCaseStudiesDirectory } from '../../../lib/caseStudyStorage';
 import { recordAuditLog } from '../../../lib/auditLog';
+import { requireAdmin } from '../../../lib/requireAdmin';
 
 const caseStudiesDir = path.join(process.cwd(), 'src/data/case-studies');
 
@@ -27,6 +28,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   try {
     ensureCaseStudiesDirectory();
     const body = await req.json();
@@ -62,6 +66,9 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   const { searchParams } = new URL(req.url);
   const slug = searchParams.get('slug');
 

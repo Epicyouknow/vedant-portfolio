@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { headers } from 'next/headers';
 import { logVisit, logEvent, parseUserAgent, parseReferrer, getAnalyticsStats } from '../../../lib/analyticsDb';
+import { requireAdmin } from '@/lib/requireAdmin';
 
 export async function POST(req: NextRequest) {
   try {
@@ -71,13 +72,10 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
-  try {
-    const pin = req.nextUrl.searchParams.get('pin') || req.headers.get('x-admin-pin');
-    const expectedPin = process.env.ADMIN_PIN || '8520';
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
 
-    if (pin !== expectedPin) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
+  try {
 
     const stats = await getAnalyticsStats();
     const kvConnected = !!(

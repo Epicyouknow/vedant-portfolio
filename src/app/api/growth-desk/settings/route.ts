@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAgentSettings, saveAgentSettings, AgentSettings } from '../../../../lib/growthDeskStorage';
 import { recordAuditLog } from '../../../../lib/auditLog';
+import { requireAdmin } from '../../../../lib/requireAdmin';
 
 export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   try {
     const settings = getAgentSettings();
     return NextResponse.json({ success: true, settings });
@@ -12,6 +16,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   try {
     const body = await req.json();
     const current = getAgentSettings();

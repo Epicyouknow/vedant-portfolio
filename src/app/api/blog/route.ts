@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 import { recordAuditLog } from '../../../lib/auditLog';
+import { requireAdmin } from '../../../lib/requireAdmin';
 
 const blogsDirectory = path.join(process.cwd(), 'src/data/blogs');
 
@@ -66,6 +67,9 @@ export async function GET(req: NextRequest) {
 
 // POST handler: write strategy files directly to local workspace
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   ensureBlogsDirectory();
 
   try {
@@ -112,6 +116,9 @@ export async function POST(req: NextRequest) {
 
 // DELETE handler: remove strategy files from local catalog
 export async function DELETE(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   ensureBlogsDirectory();
   const { searchParams } = new URL(req.url);
   const slug = searchParams.get('slug');
