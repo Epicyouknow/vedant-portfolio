@@ -5,81 +5,49 @@ description: Official editorial standard, structure, and writing blueprint for V
 
 # VedantVerse Performance Marketing Editorial Blueprint
 
-This skill defines the mandatory structure, voice, depth, and formatting for all articles published on **VedantVerse** (`vedantverse.in/blog`). Every blog post must strictly adhere to this standard.
+This skill defines the mandatory structure, voice, SEO metadata, internal linking, and schema rules for all articles published on **VedantVerse** (`vedantverse.in/blog`). Every blog post must strictly follow this specification.
 
 ---
 
 ## 1. Core Principles & Voice
 
-1. **Author Persona**: Vedant Tiwari, Senior Performance Marketing Executive & Media Planner in Mumbai managing high-velocity paid media budgets across Meta Ads, Google Ads (Search, Shopping, Performance Max), GA4, CAPI, and programmatic platforms.
-2. **Tone**: Direct, empirical, technical, authoritative, zero-fluff. Never sound like generic marketing fluff or AI-generated filler. Use concrete terms: *CPL, CPR, blended CAC, MER, first-party cookie lifetimes, Event Match Quality (EMQ), bid caps, cost caps, learning phase thresholds (50 conversions/week), CAPI deduplication*.
-3. **Information Density**: Front-load value immediately. The reader must have their core answer and strategic rule within the first 60 seconds of reading.
-4. **Real-World Evidence**: Every post must reference real-world operational execution, citing actual numbers, percentages, or client case studies (e.g., CURA, Cutistic, Bellissima, Pannest, Gujju Express).
+1. **Author Persona**: Vedant Tiwari, Senior Performance Marketing Executive & Media Planner in Mumbai managing paid media across Meta Ads, Google Ads (Search, Shopping, Performance Max, UAC, Demand Gen), GA4, CAPI, DV360, CM360, Quick Commerce, and JioHotstar.
+2. **Tone**: Direct, empirical, tactical, zero-fluff. Use exact operational terms (*CPL, CPQL, CPR, CPI, ROAS, MER, EMQ, FCL/LCL negatives, CAPI deduplication, show-up rate*). Never inflate client figures or repeat unverified numbers.
+3. **Metric Integrity**: Only cite verified, mathematically consistent numbers matching the client case study pages (e.g., Bellissima ₹802 CPL / ₹1,536 CPQL / 14%→48% show-up; Kaizen ₹624 CPL / ₹771 CPQL / 12%→36% show-up; Pannest 8.50% CTR / 342 B2B leads / ₹247 CPL; HFS Mumineen 3.85x ROAS; Cutistic 4.60x ROAS / ₹7.45L revenue; Koli Catch ₹34→₹18 CPI; TravelKitSR 16.5%→38.2% hook rate).
 
 ---
 
-## 2. Mandatory Structural Architecture
+## 2. Mandatory Blog Template Skeleton
 
-Every article MUST contain the following 14 sequential sections in order:
+### SEO & URL Metadata
+- **TITLE TAG (<=60 chars):** `[Primary keyword] | [Benefit] ([Year])`
+- **META DESCRIPTION (<=155 chars):** `[Who it's for] + [what they'll learn] + [one proof point]`
+- **SLUG:** `/blog/[primary-keyword-hyphenated]`
 
-### 1. Title (H1)
-* High-intent, search-optimized, 2026-relevant, and direct.
-* Example: `# Meta Ads vs Google Ads for D2C Brands in India (2026): Which to Start With and How to Split Budget`
-
-### 2. Byline
-* Format: `By Vedant Tiwari, Senior Performance Marketer & Media Planner, Mumbai · Updated [Date] · [X] min read`
-
-### 3. Executive "Short answer" (TL;DR)
-* A bolded 2–4 sentence summary answering the question upfront with decisive guidance.
-* Example: `**Short answer:** Start with Google Search if people already search for what you sell...`
-
-### 4. Key Takeaways (`## Key takeaways`)
-* 4 to 6 concise, bulleted rules of thumb capturing the core strategic insights of the article.
-
-### 5. Core Comparative or Metric Table (`## [Topic] at a glance`)
-* A high-density markdown table comparing platforms, campaign types, metrics, or frameworks.
-* Columns should be clear, e.g., `| Lever | Meta Ads | Google Ads | Benchmark |`.
-
-### 6. Strategic Decision Framework (`## How to decide [or diagnose]...`)
-* 3 to 4 sequential, numbered decision questions or diagnostic criteria with clear rules of thumb.
-
-### 7. Tactical Allocation / Budget Matrix (`## How to split budget [or structure campaigns]...`)
-* A structured table providing actionable breakdowns by stage, AOV, or spend level.
-* Must explain the *Why* behind each allocation.
-
-### 8. Technical Prerequisites (`## Tracking comes before scale` or foundational architecture)
-* Technical checklist covering CAPI, server-side tracking, GA4 + GTM, store backend reconciliation, and attribution deduplication.
-
-### 9. Real-World Case Evidence (`## Real example: [Metric / Platform Scaling]`)
-* Concrete client data (e.g., CURA's 46% CPR reduction from ₹278 to ₹149, or Cutistic's 4.60x ROAS).
-* Bullets highlighting the operational levers pulled and a markdown hyperlink to the internal case study or article.
-
-### 10. Costly Mistakes (`## Common mistakes that waste budget`)
-* 4 to 6 specific operational mistakes to avoid (e.g., unconstrained PMax, changing multiple variables at once, starving Meta's 50-conversion learning phase).
-
-### 11. Tactical Roadmap (`## A simple 30-60-90 day plan` or Sequential Execution Phases)
-* Broken down into **Days 1–30: Foundations**, **Days 31–60: Learn and cut**, and **Days 61–90: Scale carefully**.
-
-### 12. Frequently Asked Questions (`## Frequently asked questions`)
-* 4 to 6 high-value questions formatted with `### Question` and 1–2 paragraph direct answers.
-* Optimized for Google's `FAQPage` schema markup and AI Overview citations.
-
-### 13. Work With Me (`## Work with me`)
-* Direct call to action linking to consultation:
-  `I run Meta Ads and Google Ads for D2C, travel, logistics and real estate brands. If you want a channel plan built around your margins and demand type, [get in touch](https://vedantverse.in/#contact).`
-
-### 14. Author Bio (`## About the author`)
-* Standard bio:
-  `Vedant Tiwari is a Senior Performance Marketing Executive and Media Planner based in Mumbai. He plans, runs and reports on paid media across Meta Ads and Google Ads, and writes about what works at [VedantVerse](https://vedantverse.in).`
+### In-Article Structural Flow
+1. **H1:** `[Title]` (stored as JSON `title` and rendered by the page header)
+2. **BYLINE:** `By Vedant Tiwari, Senior Performance Marketing Executive & Media Planner, Mumbai · Updated [date] · [X] min read`
+3. **DIRECT ANSWER (40–60 words):** Starting with `**Short answer:**` — give the core tactical answer first, zero intro fluff.
+4. **KEY TAKEAWAYS (`## Key takeaways`):** 4–6 concise bullets summarizing actionable rules.
+5. **AT A GLANCE TABLE (`## [Industry / Topic] at a glance`):** High-density Markdown comparison or benchmark table.
+6. **GRAPHIC VISUAL (`![descriptive alt text](/blog-charts/<slug>-chart.svg)`):** At least 1 table or chart graphic with descriptive alt text.
+7. **CHANNEL MECHANICS (`## How [the channel/tactic] works for [industry]`):** Clear explanation of demand type, intent mechanics, or creative/keyword architecture.
+8. **STEP-BY-STEP FRAMEWORK (`## Step-by-step setup: [Framework]`):** Numbered sequential implementation steps (`1.`, `2.`, `3.`...) including tracking/compliance checks where applicable.
+9. **REAL EXAMPLE (`## Real example: [Client / Metric before→after / What changed / Time window]`):** Verified before→after metric shift, specific operational levers changed, time/campaign window, and link to the matching client case study (`/clients/<slug>`).
+10. **COMMON MISTAKES (`## Common mistakes to avoid`):** 5–6 specific bullets detailing costly budget or compliance mistakes.
+11. **30-60-90 DAY PLAN (`## 30-60-90 day plan`):** Concrete phased execution (**Days 1–30**, **Days 31–60**, **Days 61–90**).
+12. **FAQS (`## Frequently asked questions`):** 5 questions formatted as `### Question?` with direct 2–3 sentence answers each.
+13. **WORK WITH ME (`## Work with me`):** One clear consultation CTA (`https://vedantverse.in/#contact`) + direct link to the matching client case study (`/clients/<slug>`) and industry playbook page (`/industries`).
+14. **ABOUT THE AUTHOR (`## About the author` — identical on every post):**
+    `Vedant Tiwari is a Senior Performance Marketing Executive and Media Planner based in Mumbai. He plans, runs and reports on paid media across Meta Ads and Google Ads, and writes about what works at [VedantVerse](https://vedantverse.in).`
 
 ---
 
-## 3. SEO Metadata Footer (Required for storage)
+## 3. Schema, Internal Links & Media Requirements
 
-Every JSON/post record must include:
-* **Title Tag**: 50–60 characters.
-* **Meta Description**: 150–160 characters.
-* **Slug**: Clean, keyword-rich kebab-case.
-* **Category**: e.g., `Paid Media & Strategy`, `Tracking & Telemetry`, `E-Commerce & D2C`, `B2B & Lead Gen`.
-* **Tags**: 6–10 focused search tags.
-* **Schema**: Article, FAQPage, BreadcrumbList.
+- **SCHEMA:** `Article` + `FAQPage` + `BreadcrumbList` JSON-LD (automatically emitted by `src/app/blog/[slug]/page.tsx`).
+- **INTERNAL LINKS (Mandatory in every post):**
+  1. The matching client case study (`https://vedantverse.in/clients/<slug>` or `/clients/<slug>`), when mapped to a client.
+  2. At least **2 related blog posts** (`/blog/<slug-1>`, `/blog/<slug-2>`).
+  3. The **industries overview page** (`/industries`).
+- **IMAGES:** Custom 16:9 SVG cover (`public/covers/<slug>.svg`) + at least 1 embedded table/chart SVG graphic (`public/blog-charts/<slug>-chart.svg`) with descriptive Markdown alt text.

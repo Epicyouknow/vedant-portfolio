@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" width="1000" height="450">
+  <rect width="1000" height="450" rx="20" fill="#151514" />
+  <rect x="2" y="2" width="996" height="446" rx="18" fill="none" stroke="#2D2C29" stroke-width="1.5" />
+  <text x="80" y="52" fill="#ED463B" font-family="monospace" font-size="13" font-weight="700" letter-spacing="1.5">VEDANTVERSE CLIENT BENCHMARK CHART</text>
+  <text x="80" y="82" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="800">925 Silver D2C Jewellery Turnaround (HFS Mumineen)</text>
+  <line x1="80" y1="98" x2="920" y2="98" stroke="#2B2A27" stroke-width="1" />
+  
+  <g transform="translate(80, 120)">
+    <text x="0" y="0" fill="#F7F5F0" font-family="sans-serif" font-size="18" font-weight="700">Blended ROAS Progression</text>
+    <text x="840" y="0" fill="#ED463B" font-family="monospace" font-size="17" font-weight="700" text-anchor="end">1.85x → 3.85x (386 orders)</text>
+    <rect x="0" y="16" width="840" height="24" rx="12" fill="#22211F" />
+    <rect x="0" y="16" width="689" height="24" rx="12" fill="#ED463B" />
+  </g>
+
+  <g transform="translate(80, 215)">
+    <text x="0" y="0" fill="#F7F5F0" font-family="sans-serif" font-size="18" font-weight="700">Cost Per Purchase Reduction</text>
+    <text x="840" y="0" fill="#10B981" font-family="monospace" font-size="17" font-weight="700" text-anchor="end">₹640 → ₹307 CPA (-52%)</text>
+    <rect x="0" y="16" width="840" height="24" rx="12" fill="#22211F" />
+    <rect x="0" y="16" width="655" height="24" rx="12" fill="#10B981" />
+  </g>
+
+  <g transform="translate(80, 310)">
+    <text x="0" y="0" fill="#F7F5F0" font-family="sans-serif" font-size="18" font-weight="700">Meta Prospecting + Catalogue CTR</text>
+    <text x="840" y="0" fill="#F59E0B" font-family="monospace" font-size="17" font-weight="700" text-anchor="end">3.82% Link CTR</text>
+    <rect x="0" y="16" width="840" height="24" rx="12" fill="#22211F" />
+    <rect x="0" y="16" width="538" height="24" rx="12" fill="#F59E0B" />
+  </g>
+</svg>

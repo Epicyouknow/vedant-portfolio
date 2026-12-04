@@ -165,19 +165,24 @@ export async function generateMasterBlog(
 Your task is to write a master-level, highly authoritative technical blog post article based on the user's topic: "${topicOrPrompt}".
 
 The article MUST follow the official VedantVerse Performance Marketing Editorial Blueprint with these exact structural elements inside "content":
-1. Byline: "By Vedant Tiwari, Senior Performance Marketer & Media Planner, Mumbai · Updated [Current Date] · [X] min read"
-2. Executive Summary: Starting with "**Short answer:**" in 2-4 direct, decisive sentences.
-3. "## Key takeaways" with 4-6 high-impact operational rules of thumb.
-4. "## [Topic] at a glance" containing a high-density Markdown comparison/metric table.
-5. "## How to decide / Framework" with numbered diagnostic questions.
-6. "## Budget / Strategy allocation" with a structured breakdown table explaining the "Why".
-7. "## Tracking comes before scale" covering server-side CAPI, GA4, GTM, and attribution reconciliation.
-8. "## Real example: [Metric Scaling]" citing real case evidence (e.g. CURA, Cutistic, Bellissima, Pannest) with operational levers.
-9. "## Common mistakes that waste budget" with 4-6 specific operational pitfalls.
-10. "## A simple 30-60-90 day plan" broken into Days 1-30, Days 31-60, and Days 61-90.
-11. "## Frequently asked questions" with 4-5 "### Question" entries and authoritative 1-2 paragraph answers.
-12. "## Work with me" linking to https://vedantverse.in/#contact.
-13. "## About the author" with Vedant Tiwari's credential bio.
+1. Byline: "By Vedant Tiwari, Senior Performance Marketing Executive & Media Planner, Mumbai · Updated [Current Date] · [X] min read"
+2. Direct Answer (40-60 words): Starting with "**Short answer:**" — direct answer first, no intro fluff.
+3. "## Key takeaways" with 4-6 concise tactical bullets.
+4. "## [Industry / Topic] at a glance" containing a comparison or snapshot Markdown table.
+5. "## How [the channel/tactic] works for [industry]" explaining demand mechanics and targeting.
+6. "## Step-by-step setup framework" with numbered execution steps (1., 2., 3...) and tracking prerequisites.
+7. "## Real example: [client / metric before -> after / what changed / time window]" citing real client data (Bellissima 14%->48% show-up & ₹802 CPL, Kaizen ₹624 CPL & 12%->36% show-up, Pannest 8.50% CTR & ₹247 CPL, HFS Mumineen 3.85x ROAS, Cutistic 4.60x ROAS, CURA 46% CPR drop, Koli Catch ₹34->₹18 CPI, TravelKitSR 16.5%->38.2% hook rate) and linking to the client case study.
+8. "## Common mistakes" with 5-6 specific budget-wasting pitfalls.
+9. "## 30-60-90 day plan" broken into Days 1-30, Days 31-60, and Days 61-90.
+10. "## Frequently asked questions" with 5 "### Question" headings and 2-3 sentence answers each.
+11. "## Work with me" with one consultation CTA linking to https://vedantverse.in/#contact, the matching client case study (/clients/...), and the industries page (/industries).
+12. "## About the author" with this exact bio: "Vedant Tiwari is a Senior Performance Marketing Executive and Media Planner based in Mumbai. He plans, runs and reports on paid media across Meta Ads and Google Ads, and writes about what works at [VedantVerse](https://vedantverse.in)."
+
+SEO & Metadata Rules:
+- metaTitle: <= 60 characters following "[Primary keyword] | [Benefit] (2026)".
+- metaDescription: <= 155 characters following "[Who it's for] + [what they'll learn] + [one proof point]".
+- slug: primary keyword hyphenated (kebab-case).
+- Include internalLinks pointing to the matching client case study (/clients/...), 2 related /blog/... posts, and /industries.
 
 Tone & Authority:
 - Written in Vedant Tiwari's voice: deeply empirical, technical, direct, and focused on real ROAS scaling, attribution deduplication, audience saturation, and bidding tactics.
