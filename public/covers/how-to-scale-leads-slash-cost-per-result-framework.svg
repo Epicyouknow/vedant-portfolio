@@ -1,138 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
   <defs>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800;900&amp;family=Inter:wght@400;600;700;800&amp;display=swap');
-      text { font-family: 'DM Sans', 'Inter', -apple-system, sans-serif; }
-    </style>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#121211" />
+    <linearGradient id="bg-how-to-scale-leads-slash-cost-per-result-framework" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141413" />
       <stop offset="100%" stop-color="#0B0B0A" />
     </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <pattern id="grid-how-to-scale-leads-slash-cost-per-result-framework" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1" />
     </pattern>
   </defs>
 
-  <!-- Background Base -->
-  <rect width="1200" height="675" fill="url(#bgGrad)" />
-  <rect width="1200" height="675" fill="url(#grid)" />
+  <rect width="1200" height="675" fill="url(#bg-how-to-scale-leads-slash-cost-per-result-framework)" />
+  <rect width="1200" height="675" fill="url(#grid-how-to-scale-leads-slash-cost-per-result-framework)" />
+  <circle cx="1100" cy="80" r="300" fill="#ED463B" opacity="0.07" />
+  <rect x="44" y="44" width="1112" height="587" rx="28" fill="#161615" stroke="#2B2A27" stroke-width="1.5" />
 
-  <!-- Accent Edge Glow -->
-  <circle cx="1100" cy="80" r="320" fill="#ED463B" opacity="0.08" />
-  <circle cx="100" cy="600" r="280" fill="#10B981" opacity="0.06" />
+  <!-- LEFT COLUMN (strictly confined x=86..655, zero right-panel overlap) -->
+  <g transform="translate(86, 86)">
+    <!-- Category Eyebrow Pill -->
+    <rect x="0" y="0" width="319" height="30" rx="15" fill="#1F1D1B" stroke="#ED463B" stroke-width="1.2" />
+    <circle cx="16" cy="15" r="4" fill="#ED463B" />
+    <text x="30" y="19" fill="#ED463B" font-family="monospace" font-size="11.5" font-weight="800" letter-spacing="1.4">VEDANTVERSE • GROWTH FRAMEWORKS</text>
 
-  <!-- LEFT COLUMN: Brand, Category, Title & Author Metadata -->
-  <g transform="translate(70, 75)">
-    <!-- Brand Monogram & Label -->
-    <g>
-      <rect width="36" height="36" rx="10" fill="#191919" />
-      <text x="18" y="24" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">V</text>
-      <text x="48" y="23" fill="#F5F2EC" font-size="14" font-weight="800" letter-spacing="-0.3">VedantVerse</text>
-      <text x="145" y="23" fill="#8C887F" font-size="12" font-weight="500">· Growth Studio</text>
+    <!-- Editorial Title (Cleanly fits inside 560px left column with generous gutter) -->
+    <text x="0" y="98" fill="#FFFFFF" font-family="sans-serif" font-size="34" font-weight="800" letter-spacing="-0.5">Diagnostic Scaling:</text>
+    <text x="0" y="144" fill="#ED463B" font-family="sans-serif" font-size="34" font-weight="800" letter-spacing="-0.5">3x Leads &amp; -46% CPR</text>
+
+    <!-- Concise 2-Line Summary -->
+    <g transform="translate(0, 198)">
+      <text x="0" y="0" fill="#9E9B93" font-family="sans-serif" font-size="15" font-weight="500">48h ad set kill rules, 80/20 budget consolidation &amp; daily</text>
+      <text x="0" y="24" fill="#9E9B93" font-family="sans-serif" font-size="15" font-weight="500">3x3 Reel creative testing cadence.</text>
     </g>
 
-    <!-- Category Pill -->
-    <g transform="translate(0, 70)">
-      <rect width="183" height="26" rx="13" fill="#1C1B19" stroke="#ED463B" stroke-width="1.2" />
-      <circle cx="14" cy="13" r="3.5" fill="#ED463B" />
-      <text x="24" y="17" fill="#ED463B" font-family="monospace" font-size="10.5" font-weight="800" letter-spacing="1">GROWTH FRAMEWORKS</text>
+    <!-- Author Divider & Byline -->
+    <g transform="translate(0, 315)">
+      <line x1="0" y1="0" x2="545" y2="0" stroke="#2A2927" stroke-width="1" />
+      <circle cx="20" cy="36" r="18" fill="#2A2927" />
+      <text x="20" y="41" fill="#F5F2EC" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle">VT</text>
+      <text x="50" y="32" fill="#F5F2EC" font-family="sans-serif" font-size="14" font-weight="700">Vedant Tiwari</text>
+      <text x="50" y="49" fill="#8C887F" font-family="sans-serif" font-size="12" font-weight="500">Senior Performance Marketing Executive · Mumbai</text>
     </g>
 
-    <!-- Main Editorial Title -->
-    <g transform="translate(0, 150)">
-      
-        <text x="0" y="0" fill="#F5F2EC" font-size="34" font-weight="800" letter-spacing="-0.8">
-          How to 3x Lead Velocity While
-        </text>
-      
-        <text x="0" y="48" fill="#F5F2EC" font-size="34" font-weight="800" letter-spacing="-0.8">
-          Slashing Cost Per Result by 46%:
-        </text>
-      
-        <text x="0" y="96" fill="#F5F2EC" font-size="34" font-weight="800" letter-spacing="-0.8">
-          The Diagnostic Scaling Framework
-        </text>
-      
-    </g>
-
-    <!-- Subtitle / Meta Description Gist -->
-    <g transform="translate(0, 309)">
-      <text x="0" y="0" fill="#8C887F" font-size="15" font-weight="500" letter-spacing="-0.2">
-        Authoritative media planning architecture &amp; empirical conversion benchmarks.
-      </text>
-    </g>
-
-    <!-- Author & Reading Metadata Box -->
-    <g transform="translate(0, 445)">
-      <line x1="0" y1="0" x2="520" y2="0" stroke="#2A2927" stroke-width="1" />
-      
-      <!-- Author Pill -->
-      <g transform="translate(0, 20)">
-        <circle cx="18" cy="18" r="18" fill="#2A2927" />
-        <text x="18" y="23" fill="#F5F2EC" font-size="12" font-weight="800" text-anchor="middle">VT</text>
-        
-        <text x="46" y="15" fill="#F5F2EC" font-size="13" font-weight="700">Vedant Tiwari</text>
-        <text x="46" y="29" fill="#8C887F" font-size="11" font-weight="500">Senior Performance Marketing Executive</text>
-
-        <!-- Right Side Badge -->
-        <rect x="400" y="6" width="115" height="24" rx="6" fill="#1A1918" stroke="#2A2927" />
-        <text x="457" y="22" fill="#8C887F" font-family="monospace" font-size="10.5" font-weight="700" text-anchor="middle">16:9 HD HERO</text>
-      </g>
+    <!-- Full-Width Fitting URL Slug Pill -->
+    <g transform="translate(0, 412)">
+      <rect x="0" y="0" width="518" height="44" rx="12" fill="#10100F" stroke="#2E2D2A" stroke-width="1.2" />
+      <text x="18" y="27" fill="#E6E2D8" font-family="monospace" font-size="10.5" font-weight="700">vedantverse.in/blog/how-to-scale-leads-slash-cost-per-result-framework</text>
     </g>
   </g>
 
-  <!-- RIGHT COLUMN: Technical Archetype Schematic -->
-  
-      <g transform="translate(680, 110)">
-        <rect width="470" height="455" rx="20" fill="#1A1918" stroke="#2A2927" stroke-width="1.5" />
-        <rect x="0" y="0" width="470" height="48" rx="20" fill="#232220" />
-        <circle cx="28" cy="24" r="5" fill="#ED463B" />
-        <circle cx="44" cy="24" r="5" fill="#EAB308" />
-        <circle cx="60" cy="24" r="5" fill="#10B981" />
-        <text x="80" y="29" fill="#8C887F" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">DIAGNOSTIC SCALING &amp; CPR REDUCTION</text>
-        
-        <g transform="translate(30, 75)">
-          <text x="0" y="0" fill="#F5F2EC" font-family="sans-serif" font-size="12" font-weight="700">The 4-Pillar Capital Allocation Engine</text>
-          
-          <g transform="translate(0, 18)">
-            <rect x="0" y="0" width="125" height="90" rx="10" fill="#141413" stroke="#2A2927" />
-            <text x="14" y="24" fill="#ED463B" font-family="monospace" font-size="9" font-weight="700">KILL CRITERIA</text>
-            <text x="14" y="46" fill="#F5F2EC" font-family="sans-serif" font-size="13" font-weight="800">&gt;2.5x Median</text>
-            <text x="14" y="66" fill="#8C887F" font-family="monospace" font-size="10">48h Pruning</text>
+  <!-- RIGHT COLUMN METRIC PANEL (x=695..1115, width=420, height=490) -->
+  <g transform="translate(695, 92)">
+    <rect x="0" y="0" width="420" height="490" rx="22" fill="#111110" stroke="#2D2C29" stroke-width="1.5" />
+    <rect x="0" y="0" width="420" height="46" rx="22" fill="#1D1C1A" />
+    <rect x="0" y="24" width="420" height="22" fill="#1D1C1A" />
+    <circle cx="26" cy="23" r="5" fill="#ED463B" />
+    <circle cx="42" cy="23" r="5" fill="#EAB308" />
+    <circle cx="58" cy="23" r="5" fill="#10B981" />
+    <text x="78" y="27" fill="#8C887F" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.2">CAMPAIGN TELEMETRY</text>
 
-            <rect x="142" y="0" width="125" height="90" rx="10" fill="#141413" stroke="#10B981" stroke-width="1.5" />
-            <text x="156" y="24" fill="#10B981" font-family="monospace" font-size="9" font-weight="700">MIGRATION</text>
-            <text x="156" y="46" fill="#F5F2EC" font-family="sans-serif" font-size="13" font-weight="800">80/20 Rule</text>
-            <text x="156" y="66" fill="#10B981" font-family="monospace" font-size="10">Consolidate</text>
+    <!-- Top Highlight Metric Box -->
+    <g transform="translate(26, 70)">
+      <rect x="0" y="0" width="368" height="156" rx="16" fill="#171716" stroke="#ED463B" stroke-width="1.4" />
+      <text x="22" y="34" fill="#A9A69F" font-family="monospace" font-size="11.5" font-weight="700" letter-spacing="1.3">COST / RESULT DROP</text>
+      <text x="22" y="96" fill="#FFFFFF" font-family="sans-serif" font-size="46" font-weight="900" letter-spacing="-0.8">↓46%</text>
+      <text x="22" y="132" fill="#10B981" font-family="monospace" font-size="11.5" font-weight="700">+185% Lead Velocity Surge · 80/20 Rule</text>
+    </g>
 
-            <rect x="284" y="0" width="125" height="90" rx="10" fill="#141413" stroke="#2A2927" />
-            <text x="298" y="24" fill="#8C887F" font-family="monospace" font-size="9" font-weight="700">REEL MATRIX</text>
-            <text x="298" y="46" fill="#F5F2EC" font-family="sans-serif" font-size="13" font-weight="800">3x3 Cadence</text>
-            <text x="298" y="66" fill="#10B981" font-family="monospace" font-size="10">Daily Tests</text>
-          </g>
+    <!-- 3 Empirical Benchmark Bars -->
+    <g transform="translate(32, 266)">
+      
+        <g transform="translate(0, 0)">
+          <text x="0" y="0" fill="#A9A69F" font-family="sans-serif" font-size="11" font-weight="600">Verified Lead Velocity</text>
+          <text x="356" y="0" fill="#10B981" font-family="monospace" font-size="10.8" font-weight="700" text-anchor="end">+185% Surge</text>
+          <rect x="0" y="10" width="356" height="8" rx="4" fill="#232220" />
+          <rect x="0" y="10" width="328" height="8" rx="4" fill="#10B981" />
         </g>
 
-        <g transform="translate(30, 220)">
-          <rect x="0" y="0" width="410" height="135" rx="12" fill="#141413" stroke="#2A2927" />
-          <text x="20" y="28" fill="#F5F2EC" font-family="sans-serif" font-size="12" font-weight="700">Conversion Velocity &amp; Cost Compression</text>
-          
-          <g transform="translate(20, 48)">
-            <text x="0" y="0" fill="#8C887F" font-family="monospace" font-size="10">Verified Volume Acceleration Lift</text>
-            <text x="370" y="0" fill="#10B981" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">+185% Surge</text>
-            <rect x="0" y="8" width="370" height="6" rx="3" fill="#2A2927" />
-            <rect x="0" y="8" width="350" height="6" rx="3" fill="#10B981" />
-
-            <text x="0" y="36" fill="#8C887F" font-family="monospace" font-size="10">Cost Per Result Compression</text>
-            <text x="370" y="36" fill="#ED463B" font-family="monospace" font-size="10" font-weight="700" text-anchor="end">-46% Dropped</text>
-            <rect x="0" y="44" width="370" height="6" rx="3" fill="#2A2927" />
-            <rect x="0" y="44" width="330" height="6" rx="3" fill="#ED463B" />
-          </g>
+        <g transform="translate(0, 52)">
+          <text x="0" y="0" fill="#A9A69F" font-family="sans-serif" font-size="11" font-weight="600">Cost Per Result Cut</text>
+          <text x="356" y="0" fill="#ED463B" font-family="monospace" font-size="10.8" font-weight="700" text-anchor="end">-46% Dropped</text>
+          <rect x="0" y="10" width="356" height="8" rx="4" fill="#232220" />
+          <rect x="0" y="10" width="306" height="8" rx="4" fill="#ED463B" />
         </g>
 
-        <g transform="translate(30, 395)">
-          <text x="0" y="18" fill="#8C887F" font-family="monospace" font-size="10">Empirical Performance Architecture · Conversion Telemetry</text>
+        <g transform="translate(0, 104)">
+          <text x="0" y="0" fill="#A9A69F" font-family="sans-serif" font-size="11" font-weight="600">48h Bleeder Pruning</text>
+          <text x="356" y="0" fill="#F59E0B" font-family="monospace" font-size="10.8" font-weight="700" text-anchor="end">&gt;2.5x Median Cut</text>
+          <rect x="0" y="10" width="356" height="8" rx="4" fill="#232220" />
+          <rect x="0" y="10" width="278" height="8" rx="4" fill="#F59E0B" />
         </g>
-      </g>
-    
+    </g>
+
+    <line x1="26" y1="436" x2="394" y2="436" stroke="#252422" stroke-width="1" />
+    <text x="28" y="464" fill="#726F69" font-family="monospace" font-size="11" font-weight="600">2026 EMPIRICAL BENCHMARK • VEDANTVERSE</text>
+  </g>
 </svg>

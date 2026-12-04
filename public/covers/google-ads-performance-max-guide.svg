@@ -1,129 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
   <defs>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800;900&amp;family=Inter:wght@400;600;700;800&amp;display=swap');
-      text { font-family: 'DM Sans', 'Inter', -apple-system, sans-serif; }
-    </style>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#121211" />
+    <linearGradient id="bg-google-ads-performance-max-guide" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141413" />
       <stop offset="100%" stop-color="#0B0B0A" />
     </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <pattern id="grid-google-ads-performance-max-guide" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1" />
     </pattern>
   </defs>
 
-  <!-- Background Base -->
-  <rect width="1200" height="675" fill="url(#bgGrad)" />
-  <rect width="1200" height="675" fill="url(#grid)" />
+  <rect width="1200" height="675" fill="url(#bg-google-ads-performance-max-guide)" />
+  <rect width="1200" height="675" fill="url(#grid-google-ads-performance-max-guide)" />
+  <circle cx="1100" cy="80" r="300" fill="#ED463B" opacity="0.07" />
+  <rect x="44" y="44" width="1112" height="587" rx="28" fill="#161615" stroke="#2B2A27" stroke-width="1.5" />
 
-  <!-- Accent Edge Glow -->
-  <circle cx="1100" cy="80" r="320" fill="#ED463B" opacity="0.08" />
-  <circle cx="100" cy="600" r="280" fill="#10B981" opacity="0.06" />
+  <!-- LEFT COLUMN (strictly confined x=86..655, zero right-panel overlap) -->
+  <g transform="translate(86, 86)">
+    <!-- Category Eyebrow Pill -->
+    <rect x="0" y="0" width="345" height="30" rx="15" fill="#1F1D1B" stroke="#ED463B" stroke-width="1.2" />
+    <circle cx="16" cy="15" r="4" fill="#ED463B" />
+    <text x="30" y="19" fill="#ED463B" font-family="monospace" font-size="11.5" font-weight="800" letter-spacing="1.4">VEDANTVERSE • GOOGLE ADS ORIGINALS</text>
 
-  <!-- LEFT COLUMN: Brand, Category, Title & Author Metadata -->
-  <g transform="translate(70, 75)">
-    <!-- Brand Monogram & Label -->
-    <g>
-      <rect width="36" height="36" rx="10" fill="#191919" />
-      <text x="18" y="24" fill="#FFFFFF" font-size="16" font-weight="900" text-anchor="middle">V</text>
-      <text x="48" y="23" fill="#F5F2EC" font-size="14" font-weight="800" letter-spacing="-0.3">VedantVerse</text>
-      <text x="145" y="23" fill="#8C887F" font-size="12" font-weight="500">· Growth Studio</text>
+    <!-- Editorial Title (Cleanly fits inside 560px left column with generous gutter) -->
+    <text x="0" y="98" fill="#FFFFFF" font-family="sans-serif" font-size="34" font-weight="800" letter-spacing="-0.5">Google Ads Performance Max:</text>
+    <text x="0" y="144" fill="#ED463B" font-family="sans-serif" font-size="34" font-weight="800" letter-spacing="-0.5">Asset &amp; Margin Blueprint</text>
+
+    <!-- Concise 2-Line Summary -->
+    <g transform="translate(0, 198)">
+      <text x="0" y="0" fill="#9E9B93" font-family="sans-serif" font-size="15" font-weight="500">Structure Hero vs New Arrival asset groups, conversion</text>
+      <text x="0" y="24" fill="#9E9B93" font-family="sans-serif" font-size="15" font-weight="500">value rules &amp; brand exclusions.</text>
     </g>
 
-    <!-- Category Pill -->
-    <g transform="translate(0, 70)">
-      <rect width="210" height="26" rx="13" fill="#1C1B19" stroke="#ED463B" stroke-width="1.2" />
-      <circle cx="14" cy="13" r="3.5" fill="#ED463B" />
-      <text x="24" y="17" fill="#ED463B" font-family="monospace" font-size="10.5" font-weight="800" letter-spacing="1">GOOGLE ADS ORIGINALS</text>
+    <!-- Author Divider & Byline -->
+    <g transform="translate(0, 315)">
+      <line x1="0" y1="0" x2="545" y2="0" stroke="#2A2927" stroke-width="1" />
+      <circle cx="20" cy="36" r="18" fill="#2A2927" />
+      <text x="20" y="41" fill="#F5F2EC" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle">VT</text>
+      <text x="50" y="32" fill="#F5F2EC" font-family="sans-serif" font-size="14" font-weight="700">Vedant Tiwari</text>
+      <text x="50" y="49" fill="#8C887F" font-family="sans-serif" font-size="12" font-weight="500">Senior Performance Marketing Executive · Mumbai</text>
     </g>
 
-    <!-- Main Editorial Title -->
-    <g transform="translate(0, 150)">
-      
-        <text x="0" y="0" fill="#F5F2EC" font-size="34" font-weight="800" letter-spacing="-0.8">
-          Google Ads Performance Max Guide
-        </text>
-      
-    </g>
-
-    <!-- Subtitle / Meta Description Gist -->
-    <g transform="translate(0, 213)">
-      <text x="0" y="0" fill="#8C887F" font-size="15" font-weight="500" letter-spacing="-0.2">
-        Authoritative media planning architecture &amp; empirical conversion benchmarks.
-      </text>
-    </g>
-
-    <!-- Author & Reading Metadata Box -->
-    <g transform="translate(0, 445)">
-      <line x1="0" y1="0" x2="520" y2="0" stroke="#2A2927" stroke-width="1" />
-      
-      <!-- Author Pill -->
-      <g transform="translate(0, 20)">
-        <circle cx="18" cy="18" r="18" fill="#2A2927" />
-        <text x="18" y="23" fill="#F5F2EC" font-size="12" font-weight="800" text-anchor="middle">VT</text>
-        
-        <text x="46" y="15" fill="#F5F2EC" font-size="13" font-weight="700">Vedant Tiwari</text>
-        <text x="46" y="29" fill="#8C887F" font-size="11" font-weight="500">Senior Performance Marketing Executive</text>
-
-        <!-- Right Side Badge -->
-        <rect x="400" y="6" width="115" height="24" rx="6" fill="#1A1918" stroke="#2A2927" />
-        <text x="457" y="22" fill="#8C887F" font-family="monospace" font-size="10.5" font-weight="700" text-anchor="middle">16:9 HD HERO</text>
-      </g>
+    <!-- Full-Width Fitting URL Slug Pill -->
+    <g transform="translate(0, 412)">
+      <rect x="0" y="0" width="464" height="44" rx="12" fill="#10100F" stroke="#2E2D2A" stroke-width="1.2" />
+      <text x="18" y="27" fill="#E6E2D8" font-family="monospace" font-size="13" font-weight="700">vedantverse.in/blog/google-ads-performance-max-guide</text>
     </g>
   </g>
 
-  <!-- RIGHT COLUMN: Technical Archetype Schematic -->
-  
-      <g transform="translate(680, 110)">
-        <rect width="470" height="455" rx="20" fill="#1A1918" stroke="#2A2927" stroke-width="1.5" />
-        <rect x="0" y="0" width="470" height="48" rx="20" fill="#232220" />
-        <circle cx="28" cy="24" r="5" fill="#ED463B" />
-        <circle cx="44" cy="24" r="5" fill="#EAB308" />
-        <circle cx="60" cy="24" r="5" fill="#10B981" />
-        <text x="80" y="29" fill="#8C887F" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1">GOOGLE PERFORMANCE MAX ARCHITECTURE</text>
-        
-        <!-- Asset Groups Breakdown -->
-        <g transform="translate(30, 75)">
-          <rect x="0" y="0" width="410" height="110" rx="12" fill="#141413" stroke="#2A2927" />
-          <text x="18" y="26" fill="#F5F2EC" font-family="sans-serif" font-size="12" font-weight="700">Asset Group Value Segmentation</text>
-          
-          <g transform="translate(18, 44)">
-            <rect x="0" y="0" width="115" height="50" rx="6" fill="#1E1D1B" stroke="#2A2927" />
-            <text x="12" y="18" fill="#8C887F" font-family="monospace" font-size="8" font-weight="700">GROUP 1 (HERO)</text>
-            <text x="12" y="36" fill="#F5F2EC" font-family="sans-serif" font-size="12" font-weight="800">High Margin</text>
+  <!-- RIGHT COLUMN METRIC PANEL (x=695..1115, width=420, height=490) -->
+  <g transform="translate(695, 92)">
+    <rect x="0" y="0" width="420" height="490" rx="22" fill="#111110" stroke="#2D2C29" stroke-width="1.5" />
+    <rect x="0" y="0" width="420" height="46" rx="22" fill="#1D1C1A" />
+    <rect x="0" y="24" width="420" height="22" fill="#1D1C1A" />
+    <circle cx="26" cy="23" r="5" fill="#ED463B" />
+    <circle cx="42" cy="23" r="5" fill="#EAB308" />
+    <circle cx="58" cy="23" r="5" fill="#10B981" />
+    <text x="78" y="27" fill="#8C887F" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.2">CAMPAIGN TELEMETRY</text>
 
-            <rect x="128" y="0" width="115" height="50" rx="6" fill="#1E1D1B" stroke="#2A2927" />
-            <text x="140" y="18" fill="#8C887F" font-family="monospace" font-size="8" font-weight="700">GROUP 2</text>
-            <text x="140" y="36" fill="#F5F2EC" font-family="sans-serif" font-size="12" font-weight="800">New Arrivals</text>
+    <!-- Top Highlight Metric Box -->
+    <g transform="translate(26, 70)">
+      <rect x="0" y="0" width="368" height="156" rx="16" fill="#171716" stroke="#ED463B" stroke-width="1.4" />
+      <text x="22" y="34" fill="#A9A69F" font-family="monospace" font-size="11.5" font-weight="700" letter-spacing="1.3">TARGET ROAS TIER</text>
+      <text x="22" y="96" fill="#FFFFFF" font-family="sans-serif" font-size="46" font-weight="900" letter-spacing="-0.8">620%</text>
+      <text x="22" y="132" fill="#10B981" font-family="monospace" font-size="11.5" font-weight="700">Brand Exclusions + High-LTV Geo +25%</text>
+    </g>
 
-            <rect x="256" y="0" width="115" height="50" rx="6" fill="#1E1D1B" stroke="#10B981" />
-            <text x="268" y="18" fill="#10B981" font-family="monospace" font-size="8" font-weight="700">ROAS TARGET</text>
-            <text x="268" y="36" fill="#10B981" font-family="sans-serif" font-size="12" font-weight="800">620% tROAS</text>
-          </g>
+    <!-- 3 Empirical Benchmark Bars -->
+    <g transform="translate(32, 266)">
+      
+        <g transform="translate(0, 0)">
+          <text x="0" y="0" fill="#A9A69F" font-family="sans-serif" font-size="11" font-weight="600">High-Margin Hero Group</text>
+          <text x="356" y="0" fill="#10B981" font-family="monospace" font-size="10.8" font-weight="700" text-anchor="end">620% tROAS</text>
+          <rect x="0" y="10" width="356" height="8" rx="4" fill="#232220" />
+          <rect x="0" y="10" width="328" height="8" rx="4" fill="#10B981" />
         </g>
 
-        <!-- Search Intent & Exclusion Rules -->
-        <g transform="translate(30, 210)">
-          <rect x="0" y="0" width="410" height="150" rx="12" fill="#141413" stroke="#2A2927" />
-          <text x="18" y="28" fill="#F5F2EC" font-family="sans-serif" font-size="12" font-weight="700">Conversion Value Rules &amp; Negative Filtering</text>
-          
-          <g transform="translate(18, 48)">
-            <rect x="0" y="0" width="374" height="34" rx="6" fill="#1E1D1B" />
-            <text x="14" y="22" fill="#ED463B" font-family="monospace" font-size="10" font-weight="700">RULE A:</text>
-            <text x="70" y="22" fill="#F5F2EC" font-family="monospace" font-size="10">Brand Cannibalization Exclusions (Active)</text>
-
-            <rect x="0" y="44" width="374" height="34" rx="6" fill="#1E1D1B" />
-            <text x="14" y="66" fill="#10B981" font-family="monospace" font-size="10" font-weight="700">RULE B:</text>
-            <text x="70" y="66" fill="#F5F2EC" font-family="monospace" font-size="10">High-LTV Geo Lift Multiplier (+25%)</text>
-          </g>
+        <g transform="translate(0, 52)">
+          <text x="0" y="0" fill="#A9A69F" font-family="sans-serif" font-size="11" font-weight="600">High-LTV Geo Lift Rule</text>
+          <text x="356" y="0" fill="#3B82F6" font-family="monospace" font-size="10.8" font-weight="700" text-anchor="end">+25% Multiplier</text>
+          <rect x="0" y="10" width="356" height="8" rx="4" fill="#232220" />
+          <rect x="0" y="10" width="278" height="8" rx="4" fill="#3B82F6" />
         </g>
 
-        <!-- Bottom Tag -->
-        <g transform="translate(30, 395)">
-          <text x="0" y="18" fill="#8C887F" font-family="monospace" font-size="10">Google Ads API v18 · Smart Bidding Architecture Verified</text>
+        <g transform="translate(0, 104)">
+          <text x="0" y="0" fill="#A9A69F" font-family="sans-serif" font-size="11" font-weight="600">Brand Exclusion Filter</text>
+          <text x="356" y="0" fill="#ED463B" font-family="monospace" font-size="10.8" font-weight="700" text-anchor="end">Zero Overlap</text>
+          <rect x="0" y="10" width="356" height="8" rx="4" fill="#232220" />
+          <rect x="0" y="10" width="313" height="8" rx="4" fill="#ED463B" />
         </g>
-      </g>
-    
+    </g>
+
+    <line x1="26" y1="436" x2="394" y2="436" stroke="#252422" stroke-width="1" />
+    <text x="28" y="464" fill="#726F69" font-family="monospace" font-size="11" font-weight="600">2026 EMPIRICAL BENCHMARK • VEDANTVERSE</text>
+  </g>
 </svg>
