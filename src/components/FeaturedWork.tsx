@@ -13,7 +13,9 @@ export default function FeaturedWork() {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [activeFeaturedId, setActiveFeaturedId] = useState<string>('cutistic');
 
-  const validClients = CLIENTS_DATA.filter((c) => c.slug !== 'travelkitsr' && c.slug !== 'daakiyawala');
+  const validClients = CLIENTS_DATA.filter(
+    (c) => c.slug !== 'daakiyawala' && c.slug !== 'itd-growthlabs'
+  );
 
   // Featured flagship options
   const flagshipClients = [

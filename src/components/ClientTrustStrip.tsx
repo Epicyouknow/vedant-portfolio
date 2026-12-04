@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { CLIENTS_DATA } from '../data/clientsData';
 
-// All 20 verified brand partners in clean presentation order
+// 19 verified client brand partners (excluding employer ITD Growth Labs from client wall)
 const MARQUEE_CLIENTS = [
   'pannest',
   'we3scs',
@@ -12,7 +12,6 @@ const MARQUEE_CLIENTS = [
   'parcel-solution',
   'skyhorse',
   'itd-software',
-  'itd-growthlabs',
   'bhavani-courier',
   'jdic',
   'sobo-logistics',

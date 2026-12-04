@@ -4,7 +4,7 @@
   "name": "Bellissima by Excel",
   "subtitle": "Luxury Real Estate & High-Net-Worth Lead Gen",
   "website": "https://excelgroup.in/bellissima",
-  "industry": "Premium Real Estate Marketing",
+  "industry": "Real Estate",
   "category": "realestate-app",
   "campaign": "High-Net-Worth Buyer Lead Generation & Account Recovery",
   "objective": "High-Net-Worth Lead Gen",
@@ -29,7 +29,7 @@
     "Deployed high-aesthetic 1:1 square feed ads and 2048x1072 retargeting banners across Meta feeds and Google Display networks.",
     "Engineered a two-step lead verification form requiring budget verification and possession timelines, filtering out unqualified inquiries before sales outreach."
   ],
-  "result": "Restored Google account health to 100%, reduced Cost Per Lead by 42% (reaching ₹802 target CPL), and generated 140 qualified buyer site visit consultations.",
+  "result": "Restored Google account health to 100%, reduced Cost Per Lead by 40.6% (from ₹1,350 to ₹802 across 268 leads), and generated 140 qualified buyer consultations (₹1,536 cost per qualified lead) with a 48% show-up rate.",
   "logo": "/clients/Bellissima logo.png",
   "status": "PUBLISHED",
   "verificationStatus": "VERIFIED",
@@ -111,12 +111,13 @@
     "leads": 268,
     "qualifiedLeads": 140,
     "cpl": 802,
+    "costPerQualifiedLead": 1536,
     "conversionRate": 5.2,
     "impressions": 312000
   },
   "beforeAfterComparisons": [
     {
-      "metricName": "Cost Per Qualified Lead (CPL)",
+      "metricName": "Cost Per Lead (CPL)",
       "beforeValue": 1350,
       "afterValue": 802,
       "unit": "₹",
@@ -184,7 +185,7 @@
     "primaryText": "Spacious layouts, panoramic skyline views, and bespoke interior craftsmanship in prime Mumbai. Private viewing appointments now open for qualified buyers. Request your exclusive walkthrough brochure today.",
     "ctaText": "Book Private Tour",
     "displayUrl": "excelgroup.in/bellissima-exclusive",
-    "hookRate": "42% CPL Reduction",
+    "hookRate": "40.6% CPL Reduction",
     "format": "Cinematic Architectural Reel & Verified Lead Form"
   },
   "timeline": [
@@ -215,7 +216,7 @@
     }
   ],
   "keyLearnings": [
-    "Video ads showing actual sample flat finishes achieved a 42% lower cost per verified lead compared to architectural 3D computer renders.",
+    "Video ads showing actual sample flat finishes achieved a lower cost per verified consultation compared to architectural 3D computer renders.",
     "Adding two mandatory qualification questions reduced total lead volume by 15% but increased verified site visit show-up rates by 3.4x.",
     "Excluding rental and affordable housing negative keywords immediately eliminated ₹35,000+ in monthly wasted ad spend.",
     "Sub-5 minute sales response time to Facebook Lead Form submissions increased consultation attendance to 48%."

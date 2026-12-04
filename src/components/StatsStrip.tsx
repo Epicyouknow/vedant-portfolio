@@ -11,7 +11,7 @@ interface StatsStripProps {
 export default function StatsStrip({ className = '' }: StatsStripProps) {
   const stats = [
     {
-      value: portfolioData.stats.experience || '3+',
+      value: portfolioData.stats.experience || '2+',
       label: 'YEARS EXPERIENCE',
       isRed: true,
       sublabel: 'Performance & Media Buying',

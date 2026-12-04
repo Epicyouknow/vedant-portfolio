@@ -149,7 +149,7 @@ export default function Hero() {
 
         </div>
 
-        {/* Core Stats Bar (3+ Years Experience | ₹50L+ Ad Budget | 7+ Ad Platforms | 100+ Campaigns) */}
+        {/* Core Stats Bar (2+ Years Experience | ₹50L+ Ad Budget | 7+ Ad Platforms | 100+ Campaigns) */}
         <div className="mt-14 md:mt-20 pt-10 border-t border-[var(--border-subtle)]">
           <StatsStrip className="!px-0" />
         </div>

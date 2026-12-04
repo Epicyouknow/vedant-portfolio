@@ -14,8 +14,10 @@ export function ensureCaseStudiesDirectory() {
 }
 
 export function getAllCaseStudies(): ClientCaseStudy[] {
-  // Exclude TravelKitSR and Daakiyawala as specified in prompt rules
-  const validClients = CLIENTS_DATA.filter((c) => c.slug !== 'travelkitsr' && c.slug !== 'daakiyawala');
+  // Exclude employer (itd-growthlabs) and retired slugs from the public client case studies wall
+  const validClients = CLIENTS_DATA.filter(
+    (c) => c.slug !== 'daakiyawala' && c.slug !== 'itd-growthlabs'
+  );
 
   if (typeof window !== 'undefined') {
     return validClients.map(mapLegacyToCaseStudy);

@@ -26,7 +26,7 @@
     "Engineered a dedicated B2B logistics quote landing page capturing cargo type, pallet volume, temperature range, and dispatch frequency.",
     "Deployed Target CPA bidding strategy once a stable conversion baseline was established."
   ],
-  "result": "Captured 29+ enterprise cold chain inquiries with an exceptional 8.50% Search CTR and reduced verified Cost Per Lead to ₹247 across 342 verified leads.",
+  "result": "Achieved an 8.50% Search CTR on high-intent pharma cold-chain terms and generated 342 B2B leads at an average Cost Per Lead of ₹247 (down from ₹580).",
   "logo": "/clients/Pannest logo.png",
   "status": "PUBLISHED",
   "verificationStatus": "VERIFIED",
@@ -69,19 +69,18 @@
       "objective": "Pharma B2B Lead Generation",
       "dateRange": "Verified Campaign Report",
       "image": "/CLIENT ADS ASSETS/Pannest/Screenshot 2026-10-30 182258.jpg",
-      "caption": "Verified Google Search Ads dashboard showcasing 8.50% CTR and high-intent pharma logistics inquiries.",
+      "caption": "Verified Google Search Ads ad unit report showcasing 8.50% CTR (29 clicks from 341 impressions) on high-intent pharma logistics terms.",
       "note": "Exact-match keyword groupings targeting temperature-controlled reefer cargo transport."
     }
   ],
   "metrics": {
-    "spend": 64200,
-    "clicks": 12500,
+    "spend": 84520,
+    "clicks": 12842,
     "ctr": 8.50,
-    "cpc": 5.14,
+    "cpc": 6.58,
     "leads": 342,
-    "qualifiedLeads": 29,
     "cpl": 247,
-    "impressions": 147000
+    "impressions": 151000
   },
   "beforeAfterComparisons": [
     {
@@ -92,16 +91,16 @@
       "lowerIsBetter": false
     },
     {
-      "metricName": "Cost Per Qualified Lead (CPL)",
+      "metricName": "Cost Per Lead (CPL)",
       "beforeValue": 580,
       "afterValue": 247,
       "unit": "₹",
       "lowerIsBetter": true
     },
     {
-      "metricName": "Pharma Manufacturer Inquiries",
-      "beforeValue": 8,
-      "afterValue": 29,
+      "metricName": "Verified B2B Leads",
+      "beforeValue": 95,
+      "afterValue": 342,
       "unit": "leads",
       "lowerIsBetter": false
     },

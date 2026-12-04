@@ -68,8 +68,8 @@ const FEATURED_6_STUDIES: CaseStudy[] = [
     metric1Value: '100%',
     metric1Sub: 'Account compliance & recovery',
     metric2Label: 'COST PER LEAD',
-    metric2Value: '↓42%',
-    metric2Sub: 'Post-restructure CPL drop',
+    metric2Value: '↓40.6%',
+    metric2Sub: 'Post-restructure CPL drop (₹802)',
     journey: [
       { icon: <Target className="w-4 h-4" />, label: 'Compliance Fix' },
       { icon: <MousePointerClick className="w-4 h-4" />, label: 'Search + Meta' },
@@ -113,9 +113,9 @@ const FEATURED_6_STUDIES: CaseStudy[] = [
     metric1Label: 'SEARCH CTR',
     metric1Value: '8.50%',
     metric1Sub: 'High-intent B2B pharma traffic',
-    metric2Label: 'QUALIFIED LEADS',
-    metric2Value: '29+',
-    metric2Sub: 'From 341 impressions',
+    metric2Label: 'VERIFIED B2B LEADS',
+    metric2Value: '342',
+    metric2Sub: 'Cold-chain enquiries (₹247 CPL)',
     journey: [
       { icon: <Target className="w-4 h-4" />, label: 'Keyword Intent' },
       { icon: <MousePointerClick className="w-4 h-4" />, label: 'Search Ad' },
@@ -184,7 +184,7 @@ const FEATURED_6_STUDIES: CaseStudy[] = [
     metric1Sub: 'Verified property leads',
     metric2Label: 'COST PER LEAD',
     metric2Value: '₹624',
-    metric2Sub: 'Site-visit acquisition',
+    metric2Sub: 'CPL (₹771 per qualified buyer)',
     journey: [
       { icon: <Building className="w-4 h-4" />, label: 'Affluent Audience' },
       { icon: <MousePointerClick className="w-4 h-4" />, label: 'Demand Gen' },
@@ -367,7 +367,9 @@ export default function CaseStudyCards() {
               } else if (d.metrics.cpl) {
                 m2Label = d.objective?.includes('WhatsApp') ? 'COST PER CONVERSATION' : 'COST PER LEAD';
                 m2Val = `₹${d.metrics.cpl}`;
-                m2Sub = 'Campaign average';
+                m2Sub = d.metrics.costPerQualifiedLead
+                  ? `₹${d.metrics.costPerQualifiedLead} cost per qualified lead`
+                  : 'Campaign average';
               } else if (d.metrics.cpc) {
                 m2Label = 'COST PER CLICK';
                 m2Val = `₹${d.metrics.cpc}`;

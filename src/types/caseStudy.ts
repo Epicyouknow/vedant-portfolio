@@ -164,10 +164,10 @@ export function getClientDefaultMetrics(id: string): {
       };
     case 'pannest':
       return {
-        metrics: { spend: 84520, clicks: 12842, ctr: 4.21, cpc: 6.58, leads: 342, cpl: 247, conversionRate: 8.4 },
+        metrics: { spend: 84520, impressions: 151000, clicks: 12842, ctr: 8.50, cpc: 6.58, leads: 342, cpl: 247, conversionRate: 2.66 },
         beforeAfter: [
           { metricName: 'Cost Per Lead (CPL)', beforeValue: 842, afterValue: 247, unit: '₹', lowerIsBetter: true },
-          { metricName: 'Lead Conversion Rate', beforeValue: 3.2, afterValue: 8.4, unit: '%', lowerIsBetter: false },
+          { metricName: 'Search Click-Through Rate (CTR)', beforeValue: 3.2, afterValue: 8.50, unit: '%', lowerIsBetter: false },
         ],
         provenanceSource: 'Google Search Campaign Report',
       };
@@ -254,18 +254,18 @@ export function getClientDefaultMetrics(id: string): {
       };
     case 'kaizen':
       return {
-        metrics: { spend: 185000, clicks: 15400, ctr: 3.90, cpc: 12.01, leads: 245, qualifiedLeads: 112, cpl: 755, conversionRate: 4.5 },
+        metrics: { spend: 52400, impressions: 38500, reach: 29200, clicks: 2140, ctr: 5.56, cpc: 24.48, leads: 84, qualifiedLeads: 68, cpl: 624, costPerQualifiedLead: 771, conversionRate: 3.93 },
         beforeAfter: [
-          { metricName: 'Cost Per Buyer Site Visit Lead', beforeValue: 1420, afterValue: 755, unit: '₹', lowerIsBetter: true },
-          { metricName: 'Qualified Buyer Ratio', beforeValue: 22.0, afterValue: 45.7, unit: '%', lowerIsBetter: false },
+          { metricName: 'Cost Per Lead (CPL)', beforeValue: 1150, afterValue: 624, unit: '₹', lowerIsBetter: true },
+          { metricName: 'Site Visit Show-Up Rate', beforeValue: 12, afterValue: 36, unit: '%', lowerIsBetter: false },
         ],
         provenanceSource: 'Google Demand Gen & Search Report',
       };
     case 'bellissima':
       return {
-        metrics: { spend: 215000, clicks: 12800, ctr: 4.10, cpc: 16.79, leads: 268, qualifiedLeads: 140, cpl: 802, conversionRate: 5.2 },
+        metrics: { spend: 215000, impressions: 312000, clicks: 12800, ctr: 4.10, cpc: 16.79, leads: 268, qualifiedLeads: 140, cpl: 802, costPerQualifiedLead: 1536, conversionRate: 5.2 },
         beforeAfter: [
-          { metricName: 'High-Net-Worth Lead CPL', beforeValue: 1350, afterValue: 802, unit: '₹', lowerIsBetter: true },
+          { metricName: 'Cost Per Lead (CPL)', beforeValue: 1350, afterValue: 802, unit: '₹', lowerIsBetter: true },
           { metricName: 'Account Status Health', beforeValue: 0, afterValue: 100, unit: '% Active', lowerIsBetter: false },
         ],
         provenanceSource: 'Meta Real Estate & Google Search Audit',
@@ -343,39 +343,143 @@ export function getClientDeepData(item: ClientData): {
   timeline: CampaignTimelineItem[];
   keyLearnings: string[];
 } {
+  // Specific client overrides to prevent template copy leakage across distinct niches
+  if (item.id === 'jit-steels') {
+    return {
+      mediaSplit: [
+        { channel: 'Google Search (Industrial Steel Specs)', percentage: 75, spendShare: 'Exact & Phrase Match Steel Queries' },
+        { channel: 'Google Call & Quote Extensions', percentage: 25, spendShare: 'Direct Commercial RFQ Calls' },
+      ],
+      audienceSegments: [
+        { name: 'Industrial Fabricators & Engineering Units', intent: 'Sourcing TMT bars, structural steel plates, and bulk billets for manufacturing', demographics: 'Procurement Heads & Plant Buyers, Industrial Belts' },
+        { name: 'Commercial Construction Contractors', intent: 'Requesting grade-wise bulk steel rate cards and pan-India dispatch timelines', demographics: 'EPC Contractors & Civil Engineers' },
+        { name: 'Steel Wholesale & Fabrication Dealers', intent: 'Comparing mill-direct tonnage pricing and credit terms', demographics: 'B2B Industrial Distributors' },
+      ],
+      creativeMockup: {
+        platform: 'Google Ads',
+        headline: 'Jit Steels — Bulk Industrial Steel & Structural Supply',
+        primaryText: 'Consistent grade quality for TMT bars, MS plates, angles, and commercial structural steel. Direct tonnage dispatches with GST billing and rapid RFQ turnaround.',
+        ctaText: 'Request B2B Rate Sheet',
+        displayUrl: 'Google Search — B2B Industrial Supply',
+        hookRate: '3.60% Search CTR',
+        format: 'Google Search Only + Call & Sitelink Extensions',
+      },
+      timeline: [
+        { step: '01', title: 'STEEL SPEC TAXONOMY', description: 'Segmented Google Search campaigns by alloy grade, structural section, and commercial tonnage intent.' },
+        { step: '02', title: 'DIY & SCRAP NEGATIVES', description: 'Blocked retail consumer searches, small home repairs, and scrap metal price queries to protect budget.' },
+        { step: '03', title: 'RFQ FORM & CALL EXTENSIONS', description: 'Captured tonnage volume and delivery pin code directly via landing page forms and click-to-call ads.' },
+        { step: '04', title: 'BID & QUOTE OPTIMIZATION', description: 'Cut B2B lead acquisition cost by 50% (₹1,100 to ₹550) while lifting monthly commercial quotes to 54.' },
+      ],
+      keyLearnings: [
+        'Grade-specific exact-match keywords outperformed generic "steel supplier" terms by cutting irrelevant retail clicks in half.',
+        'Adding minimum order tonnage in ad copy filtered out low-value DIY buyers before the click.',
+        'Call extensions active strictly during commercial business hours improved direct procurement team connect rates.',
+      ],
+    };
+  }
+
+  if (item.id === 'style-shine') {
+    return {
+      mediaSplit: [
+        { channel: 'Meta Geo-Fenced Reels & Carousels', percentage: 70, spendShare: '5 km Local Salon Discovery' },
+        { channel: 'Meta Instant Lead Forms & WhatsApp', percentage: 30, spendShare: 'Zero-Friction Appointment Bookings' },
+      ],
+      audienceSegments: [
+        { name: 'Local Residents (5 km Radius)', intent: 'Booking haircuts, keratin treatments, facials, and seasonal grooming packages nearby', demographics: 'Women & Grooming Seekers within 5 km of Lounge' },
+        { name: 'Bridal & Festive Makeover Seekers', intent: 'Enquiring for bridal makeup trials, pre-bridal packages, and party styling slots', demographics: 'Engaged Women & Event Attendees' },
+        { name: 'Repeat Hair & Skin Care Regulars', intent: 'Redeeming weekday salon offers and monthly maintenance memberships', demographics: 'Engaged Local Instagram Followers & Form Visitors' },
+      ],
+      creativeMockup: {
+        platform: 'Meta Ads',
+        headline: 'Style & Shine Lounge — Hair, Skin & Bridal Studio',
+        primaryText: 'Transform your look with bespoke hair treatments, keratin therapy, and bridal makeup in your neighbourhood. Book your salon appointment directly in 30 seconds.',
+        ctaText: 'Book Appointment Now',
+        displayUrl: 'instagram.com/ssloungebysamina',
+        hookRate: '₹130 Booking CPL',
+        format: 'Meta 5 km Geo-Fenced Transformation Carousel & Instant Form',
+      },
+      timeline: [
+        { step: '01', title: '5 KM RADIUS PIN-DROP', description: 'Restricted Meta delivery strictly to affluent residential neighbourhoods within a 5 km travel radius.' },
+        { step: '02', title: 'TRANSFORMATION REELS', description: 'Shot authentic before-and-after hair spa, colour, and bridal styling carousels with clear package pricing.' },
+        { step: '03', title: 'INSTANT BOOKING FORMS', description: 'Configured Meta Instant Forms with preferred date/time slots routed straight to the reception desk.' },
+        { step: '04', title: 'WEEKDAY SLOT PILLARS', description: 'Pushed weekday promotional bundles that halved cost per booking (₹260 to ₹130) and boosted salon footfall.' },
+      ],
+      keyLearnings: [
+        'Strict 5 km radius targeting prevented wasted impressions from commuters outside viable salon visit range.',
+        'Before-and-after treatment reels outperformed static discount graphics by 2.6x in completed appointment requests.',
+        'Adding preferred time-slot selection in Meta Instant Forms reduced no-shows at the salon reception desk.',
+      ],
+    };
+  }
+
+  if (item.id === 'hfs-mumineen') {
+    return {
+      mediaSplit: [
+        { channel: 'Meta Catalogue & Dynamic Product Ads', percentage: 55, spendShare: '925 Silver Jewellery Collections' },
+        { channel: 'Meta Prospecting Reels & Stories', percentage: 30, spendShare: 'Faith-Led & Everyday Silver Styling' },
+        { channel: 'Cart & ViewContent Retargeting', percentage: 15, spendShare: 'Dynamic Browse Recovery' },
+      ],
+      audienceSegments: [
+        { name: 'Faith-Led & Heritage Jewellery Buyers', intent: 'Purchasing certified 925 sterling silver rings, pendants, and heirloom pieces online', demographics: 'India & Diaspora Buyers, High-Trust Jewellery Shoppers' },
+        { name: 'Occasion & Wedding Gift Shoppers', intent: 'Selecting meaningful silver jewellery keepsakes for family milestones and festive gifting', demographics: 'Affluent Households aged 24–50' },
+        { name: 'High-Intent Catalogue Browsers', intent: 'Viewed 925 silver SKU detail pages or added pieces to cart without checkout completion', demographics: '7-Day & 14-Day Website Retargeting Pool' },
+      ],
+      creativeMockup: {
+        platform: 'Meta Ads',
+        headline: 'HFS Mumineen — Certified 925 Silver & Faith-Led Jewellery',
+        primaryText: 'Explore authentic 925 sterling silver rings, calligraphy pendants, and timeless heirloom pieces crafted with purity hallmarks. Insured delivery straight to your doorstep.',
+        ctaText: 'Shop 925 Silver Collection',
+        displayUrl: 'hfsmumineen.com/925-silver',
+        hookRate: '3.85x Blended ROAS',
+        format: 'Meta Advantage+ Catalogue Carousel & Heritage Reels',
+      },
+      timeline: [
+        { step: '01', title: '925 CATALOGUE SYNC', description: 'Synced Shopify 925 silver SKUs with clean purity titles and custom price-tier product sets.' },
+        { step: '02', title: 'FAITH & CRAFT CREATIVES', description: 'Highlighted 925 hallmark certification and close-up craftsmanship videos to establish online jewellery trust.' },
+        { step: '03', title: 'PIXEL + CAPI PURCHASES', description: 'Configured verified Shopify purchase events to guide Meta value optimization.' },
+        { step: '04', title: '3.85X ROAS SCALING', description: 'Scaled blended ROAS from 1.85x to 3.85x across 386 orders while cutting CPA from ₹640 to ₹307.' },
+      ],
+      keyLearnings: [
+        'Leading ad copy with 925 sterling silver hallmark verification reduced buyer hesitation and lifted checkout rate.',
+        'Product-collection catalogue carousels drove stronger repeat purchase velocity than single broad banner creatives.',
+        'Reconciling Shopify orders directly with Meta CAPI eliminated attribution blind spots across mobile browsers.',
+      ],
+    };
+  }
+
   if (item.category === 'ecommerce') {
     return {
       mediaSplit: [
         { channel: 'Meta Feed & Reels Ads', percentage: 60, spendShare: 'Advantage+ & Catalog Carousels' },
-        { channel: 'Google Shopping & PMax', percentage: 25, spendShare: 'High-Intent Gifting Queries' },
+        { channel: 'Google Shopping & PMax', percentage: 25, spendShare: 'High-Intent Product Queries' },
         { channel: 'Dynamic Retargeting', percentage: 15, spendShare: 'Cart Abandonment & ViewContent' },
       ],
       audienceSegments: [
-        { name: 'Gifting & Milestone Shoppers', intent: 'Searching birthday, anniversary & couple gifts', demographics: 'All India, Age 18–34, Mobile First' },
+        { name: 'D2C Product & Gifting Shoppers', intent: 'Exploring curated D2C products, gifting hampers, and modular accessories online', demographics: 'All India, Age 18–40, Mobile First' },
         { name: 'Warm Retargeting Pool', intent: 'Added to cart in last 7 days without purchase', demographics: 'Dynamic Catalog Retargeting' },
         { name: 'Top 1% LAL Value Buyers', intent: 'Modeled from highest historical order values', demographics: 'Advantage+ Audience Expansion' },
       ],
       creativeMockup: {
         platform: 'Meta Ads',
-        headline: `${item.name} — Handcrafted & Personalized With Love`,
-        primaryText: `Looking for a memorable custom gift? Explore viral bestsellers with express 48-hr shipping, custom engraving, and premium gift boxes.`,
-        ctaText: 'Shop Personalized Gifts',
-        displayUrl: `${item.website.replace('https://', '').replace(/\/$/, '')}/custom-collection`,
-        hookRate: '4.6x Attributable ROAS',
+        headline: `${item.name} — Engineered For Direct D2C Conversion`,
+        primaryText: `Discover high-converting D2C collections with express nationwide delivery, proven quality proof, and seamless checkout.`,
+        ctaText: 'Shop Collection',
+        displayUrl: `${item.website.replace('https://', '').replace('http://', '').replace(/\/$/, '')}/collections`,
+        hookRate: '4.60x Verified ROAS',
         format: 'Meta Advantage+ Dynamic Product Carousel',
       },
       timeline: [
         { step: '01', title: 'CATALOG SYNC', description: 'Meta CAPI & Shopify catalog product feed sync with real-time inventory' },
-        { step: '02', title: 'CREATIVE LAB', description: 'Testing 15+ UGC hooks, unboxing reels, and dynamic multi-angle carousels' },
+        { step: '02', title: 'CREATIVE LAB', description: 'Testing UGC hooks, unboxing reels, and dynamic multi-angle carousels' },
         { step: '03', title: 'FUNNEL BUILD', description: 'Segmenting cold prospecting vs 7-day cart abandoner retargeting' },
         { step: '04', title: 'CPA PRUNING', description: 'Killing ad variants with CPA > target, scaling winning creative angles' },
         { step: '05', title: 'SHOPPING PMAX', description: 'Complementary Google Performance Max campaigns capturing high-intent search' },
-        { step: '06', title: 'SCALE & BLEND', description: 'Scaling budget aggressively into winning product sets with stable 4.6x ROAS' },
+        { step: '06', title: 'SCALE & BLEND', description: 'Scaling budget aggressively into winning product sets with strict blended MER guardrails' },
       ],
       keyLearnings: [
         'Dynamic multi-card carousels outperformed static single images by 2.4x in checkout conversion rate.',
         'Meta Advantage+ Shopping Campaigns (ASC) significantly reduced blended CPA once pixel reached 50+ weekly conversions.',
-        'Urgency callouts and clear unboxing previews reduced cart abandonment by 38%.',
+        'Clear product demonstration previews reduced cart abandonment significantly.',
         'CAPI server-side event deduplication restored missing purchase attribution on iOS 14.5+ devices.',
       ],
     };
@@ -739,15 +843,30 @@ export function mapLegacyToCaseStudy(item: ClientData): ClientCaseStudy {
   const clientDefaults = getClientDefaultMetrics(item.id);
   const deepData = getClientDeepData(item);
 
+  const industryMap: Record<string, string> = {
+    bellissima: 'Real Estate',
+    kaizen: 'Real Estate',
+    'koli-catch': 'Food-Tech: Fresh Seafood Delivery',
+    cura: 'Apps & Travel-Tech',
+    'hfs-mumineen': 'D2C & Jewellery',
+    travelkit: 'D2C Travel Accessories',
+    cutistic: 'D2C & Jewellery',
+    'style-shine': 'Beauty & Local Services',
+    'jit-steels': 'Industrial & Manufacturing',
+    'itd-software': 'Professional Services & IT',
+    'itd-growthlabs': 'Employer — Performance Marketing Agency',
+  };
+
   return {
     id: item.id,
     slug: item.slug,
     name: item.name,
     subtitle: item.subtitle,
     website: item.website,
-    industry: item.category === 'logistics' ? 'Logistics & Supply Chain' :
-              item.category === 'ecommerce' ? 'D2C E-Commerce & Retail' :
-              item.category === 'realestate-app' ? 'Real Estate & Mobile App' : 'Professional Services & IT',
+    industry: industryMap[item.id] || (
+              item.category === 'logistics' ? 'Logistics & Freight' :
+              item.category === 'ecommerce' ? 'D2C & Jewellery' :
+              item.category === 'realestate-app' ? 'Real Estate' : 'B2B, IT & Industrial'),
     category: item.category,
     campaign: item.campaign,
     objective: item.objective,

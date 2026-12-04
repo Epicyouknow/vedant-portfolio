@@ -430,6 +430,7 @@ export default function ClientCaseStudyView({ study, otherStudies }: ClientCaseS
               {renderMetricCard('CLICK-THROUGH RATE', study.metrics?.ctr, '%')}
               {renderMetricCard('AVERAGE CPC', study.metrics?.cpc, '', true)}
               {renderMetricCard('QUALIFIED LEADS', study.metrics?.qualifiedLeads)}
+              {renderMetricCard('COST PER QUALIFIED LEAD', study.metrics?.costPerQualifiedLead, '', true)}
               {renderMetricCard('TOTAL CONVERSIONS', study.metrics?.conversions)}
               {renderMetricCard('CONVERSION RATE', study.metrics?.conversionRate, '%')}
               {renderMetricCard('RETURN ON AD SPEND', study.metrics?.roas, 'x')}
@@ -582,7 +583,7 @@ export default function ClientCaseStudyView({ study, otherStudies }: ClientCaseS
               </h2>
             </div>
             <span className="text-[10px] text-[var(--text-muted)] font-mono">
-              Simulated High-Intent Ad Execution
+              Representative Ad Copy &amp; Placement Preview
             </span>
           </div>
 
@@ -615,7 +616,7 @@ export default function ClientCaseStudyView({ study, otherStudies }: ClientCaseS
                   {study.creativeMockup?.primaryText || study.challenge}
                 </p>
 
-                {/* Simulated Creative Banner */}
+                {/* Representative Ad Creative Banner */}
                 <div className="relative aspect-[16/9] rounded-2xl bg-gradient-to-br from-[#1c1b1a] to-[#2b2927] text-white p-6 flex flex-col justify-between overflow-hidden shadow-inner">
                   <div className="flex items-center justify-between text-[10px] font-mono text-[#A9A69F]">
                     <span>HIGH-INTENT CREATIVE FORMAT</span>
@@ -650,52 +651,116 @@ export default function ClientCaseStudyView({ study, otherStudies }: ClientCaseS
 
             {/* Campaign Funnel Blueprint */}
             <div className="lg:col-span-5 surface-card rounded-3xl p-6 border border-[var(--border-subtle)] flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <BarChart3 className="w-4 h-4 text-[var(--accent-red)]" />
-                  <h3 className="text-xs font-mono font-bold text-[var(--text-primary)] uppercase tracking-wider">
-                    3-STAGE FUNNEL BLUEPRINT
-                  </h3>
-                </div>
+              {(() => {
+                const isEcom = study.category === 'ecommerce';
+                const isApp = study.slug === 'koli-catch' || study.objective.toLowerCase().includes('app install');
+                const isRealEstate = study.slug === 'bellissima-by-excel' || study.slug === 'bellissima' || study.slug === 'kaizen-realty';
+                const isLocalSalon = study.slug === 'style-and-shine-lounge';
+                const isSearchOnly = study.platforms.every((p) => p.toLowerCase().includes('google'));
 
-                <div className="space-y-3 text-xs font-mono">
-                  <div className="p-3.5 rounded-xl bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)]">
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="font-bold text-[var(--accent-red)]">TOP OF FUNNEL (TOF)</span>
-                      <span className="text-[10px] text-[var(--text-muted)]">Discovery</span>
+                const funnel = isEcom
+                  ? {
+                      tofLabel: 'Discovery & Prospecting',
+                      tofDesc: 'Short-form Reels, product demos, and Advantage+ prospecting reaching new high-intent shoppers.',
+                      mofLabel: 'Consideration & Trust',
+                      mofDesc: 'Unboxing proof, hallmark/craft carousels, and category collection ads overcoming purchase hesitation.',
+                      bofLabel: 'Purchase & Cart Recovery',
+                      bofDesc: 'Dynamic Product Ads (DPA) retargeting ViewContent and 7-day cart abandoners to close orders.',
+                      footnote: 'Shopify Pixel + Server-Side Conversion API active and deduplicated.',
+                    }
+                  : isApp
+                  ? {
+                      tofLabel: 'Reach & Awareness',
+                      tofDesc: 'High-reach video spots on JioHotstar, Meta Reels, and Google UAC placements targeting local households.',
+                      mofLabel: 'Freshness & Trust Proof',
+                      mofDesc: 'Dock-to-door hygiene footage and transparent daily rate cards removing online food ordering doubts.',
+                      bofLabel: 'Install & First Order',
+                      bofDesc: 'Deep-linked app store journeys optimized toward verified installs and first-order activation.',
+                      footnote: 'Google UAC & Meta SDK app event postbacks configured.',
+                    }
+                  : isRealEstate
+                  ? {
+                      tofLabel: 'Affluent Discovery',
+                      tofDesc: 'Pincode geo-fenced architectural Reels and Demand Gen creatives targeting HNW buyer pockets.',
+                      mofLabel: 'Walkthrough & Specs',
+                      mofDesc: 'Sample residence tours, floor plan previews, and exact-match Search capturing active buyers.',
+                      bofLabel: 'Qualified Site Visits',
+                      bofDesc: 'Two-step budget qualification forms and sub-5 minute CRM/WhatsApp scheduling for site visits.',
+                      footnote: 'Two-step lead verification & CRM webhook tracking active.',
+                    }
+                  : isLocalSalon
+                  ? {
+                      tofLabel: '5 km Local Reach',
+                      tofDesc: 'Hyper-local Meta Reels and carousel ads reaching residents within a 5 km commute radius.',
+                      mofLabel: 'Transformation Proof',
+                      mofDesc: 'Before-and-after hair, skin, and bridal studio packages building salon trust locally.',
+                      bofLabel: 'Appointment Booking',
+                      bofDesc: 'Meta Instant Lead Forms with preferred date/time selection routed to the salon reception desk.',
+                      footnote: 'Meta Instant Lead Form + WhatsApp appointment routing active.',
+                    }
+                  : {
+                      tofLabel: 'High-Intent Capture',
+                      tofDesc: 'Exact-match commercial keywords and negative query filtering isolating verified B2B/shipping buyers.',
+                      mofLabel: 'Trust & Compliance',
+                      mofDesc: 'Ad extensions showcasing GDP/compliance standards, lane rates, and clear turnaround SLAs.',
+                      bofLabel: 'Commercial Enquiries',
+                      bofDesc: 'Structured RFQ forms, call extensions, and direct WhatsApp dispatch callbacks for immediate quotes.',
+                      footnote: isSearchOnly
+                        ? 'Google Ads conversion tracking & GA4 form/call telemetry active.'
+                        : 'Cross-channel GA4, form lead, and WhatsApp conversation tracking active.',
+                    };
+
+                return (
+                  <>
+                    <div>
+                      <div className="flex items-center gap-2 mb-4">
+                        <BarChart3 className="w-4 h-4 text-[var(--accent-red)]" />
+                        <h3 className="text-xs font-mono font-bold text-[var(--text-primary)] uppercase tracking-wider">
+                          3-STAGE FUNNEL BLUEPRINT
+                        </h3>
+                      </div>
+
+                      <div className="space-y-3 text-xs font-mono">
+                        <div className="p-3.5 rounded-xl bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)]">
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="font-bold text-[var(--accent-red)]">TOP OF FUNNEL (TOF)</span>
+                            <span className="text-[10px] text-[var(--text-muted)]">{funnel.tofLabel}</span>
+                          </div>
+                          <p className="text-[11px] text-[var(--text-secondary)] font-sans">
+                            {funnel.tofDesc}
+                          </p>
+                        </div>
+
+                        <div className="p-3.5 rounded-xl bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)]">
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="font-bold text-[var(--text-primary)]">MIDDLE OF FUNNEL (MOF)</span>
+                            <span className="text-[10px] text-[var(--text-muted)]">{funnel.mofLabel}</span>
+                          </div>
+                          <p className="text-[11px] text-[var(--text-secondary)] font-sans">
+                            {funnel.mofDesc}
+                          </p>
+                        </div>
+
+                        <div className="p-3.5 rounded-xl bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)]">
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="font-bold text-emerald-600 dark:text-emerald-400">BOTTOM OF FUNNEL (BOF)</span>
+                            <span className="text-[10px] text-[var(--text-muted)]">{funnel.bofLabel}</span>
+                          </div>
+                          <p className="text-[11px] text-[var(--text-secondary)] font-sans">
+                            {funnel.bofDesc}
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                    <p className="text-[11px] text-[var(--text-secondary)] font-sans">
-                      Targeting high-intent search queries &amp; custom intent audiences seeking immediate solutions.
-                    </p>
-                  </div>
 
-                  <div className="p-3.5 rounded-xl bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)]">
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="font-bold text-[var(--text-primary)]">MIDDLE OF FUNNEL (MOF)</span>
-                      <span className="text-[10px] text-[var(--text-muted)]">Consideration</span>
+                    {/* Verified Status Footnote */}
+                    <div className="mt-4 p-3 rounded-xl bg-[var(--tag-bg)] border border-[var(--border-subtle)] text-[10px] font-mono text-[var(--text-muted)] flex items-center gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                      <span>{funnel.footnote}</span>
                     </div>
-                    <p className="text-[11px] text-[var(--text-secondary)] font-sans">
-                      Social proof ad angles, client testimonials, and case evidence building trust before conversion.
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 rounded-xl bg-[var(--bg-card-subtle)] border border-[var(--border-subtle)]">
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400">BOTTOM OF FUNNEL (BOF)</span>
-                      <span className="text-[10px] text-[var(--text-muted)]">Conversion</span>
-                    </div>
-                    <p className="text-[11px] text-[var(--text-secondary)] font-sans">
-                      Optimized 1-click lead forms, cart recovery retargeting, and direct phone / WhatsApp callbacks.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Verified Status Footnote */}
-              <div className="mt-4 p-3 rounded-xl bg-[var(--tag-bg)] border border-[var(--border-subtle)] text-[10px] font-mono text-[var(--text-muted)] flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                <span>Pixel &amp; Server-Side Conversion API active and deduplicated.</span>
-              </div>
+                  </>
+                );
+              })()}
             </div>
 
           </div>

@@ -24,7 +24,7 @@ const industriesData: IndustryCard[] = [
   {
     id: 'logistics',
     title: 'Logistics Command Center',
-    subtitle: '15+ Brands Managed',
+    subtitle: '9 Brands Managed',
     emoji: '🚚',
     tags: ['Google Search', 'Meta Lead Gen', 'Call Campaigns', 'Retargeting'],
     description: 'Generated Qualified B2B & B2C Leads',
@@ -58,7 +58,7 @@ const industriesData: IndustryCard[] = [
       'Creative testing matrix (video vs catalogs)'
     ],
     metrics: [
-      { label: 'Average Campaign ROAS', value: '4.85x' },
+      { label: 'Blended ROAS', value: '3.85x–4.60x' },
       { label: 'Average Order Value Lift', value: '+22%' }
     ],
     matchPercentage: 96,
@@ -68,7 +68,7 @@ const industriesData: IndustryCard[] = [
   {
     id: 'd2c',
     title: 'D2C Growth Lab',
-    subtitle: '10+ Brands Managed',
+    subtitle: '3 Brands Managed',
     emoji: '🛍️',
     tags: ['Meta Sales', 'Google Search', 'PMax'],
     description: 'Customer Acquisition Funnels, Revenue Growth',

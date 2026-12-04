@@ -277,7 +277,7 @@ export default function EditorialStatement() {
             {/* Supporting bio */}
             <div className="space-y-4">
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-lg">
-                Based in Mumbai. 3+ years running full-funnel performance across Meta Ads, Google Search, DV360, and CM360. I&apos;ve managed ₹50L+ in ad budgets and built systems that turn spend into measurable growth — for D2C brands, B2B companies, and everything in between.
+                Based in Mumbai. 2+ years running full-funnel performance across Meta Ads, Google Search, DV360, and CM360. I&apos;ve managed ₹50L+ in ad budgets and built systems that turn spend into measurable growth — for D2C brands, B2B companies, and everything in between.
               </p>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-lg">
                 I care deeply about the work, take ownership of outcomes, and believe the best results come from thinking clearly before acting fast.

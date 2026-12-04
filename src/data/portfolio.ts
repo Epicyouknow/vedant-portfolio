@@ -139,7 +139,7 @@ export const portfolioData: PortfolioData = {
     about: "I am a high-impact Performance Marketing Executive and Media Planner based in Mumbai. I specialize in designing and executing cross-channel media strategies, managing significant budgets, and engineering data pipelines that turn clicks into measurable growth."
   },
   stats: {
-    experience: "3+",
+    experience: "2+",
     adSpend: "₹50L+",
     platforms: "7+",
     campaigns: "100+"
@@ -259,8 +259,8 @@ export const portfolioData: PortfolioData = {
       year: "May 2026 - Present",
       role: "Performance Marketing Executive (Paid Ads)",
       company: "ITD GrowthLabs",
-      period: "Present · 4 mos (Full-time)",
-      description: "Managing 15+ Logistics, D2C, and E-commerce brands across multiple industries.",
+      period: "Present · 7 mos (Full-time)",
+      description: "Managing multi-industry Logistics, D2C, Real Estate, Food-Tech, and Travel-Tech brands across paid acquisition channels.",
       points: [
         "Experienced in planning, executing, and optimizing campaigns across Google Ads, Meta Ads, LinkedIn Ads, Amazon Ads, Flipkart Ads, Zepto Ads, Blinkit Ads, Swiggy Instamart Ads, JioHotstar Self-Serve, and other biddable media platforms.",
         "Skilled in lead generation, performance marketing, conversion tracking, GTM, GA4, media planning, campaign automation, and ROI optimization.",
@@ -535,7 +535,7 @@ export const portfolioData: PortfolioData = {
   aiKnowledge: [
     {
       questionKeywords: [["who", "vedant"], ["about", "profile"], ["introduce", "yourself"]],
-      answer: "Vedant Tiwari is a results-driven Performance Marketing Executive, Media Planner, and Growth Strategist based in Mumbai, India. With 1.5+ years of experience and over ₹15L+ in managed ad spend across 7+ platforms, he specializes in turning data into business growth."
+      answer: "Vedant Tiwari is a results-driven Performance Marketing Executive, Media Planner, and Growth Strategist based in Mumbai, India. With 2+ years of experience (since Aug 2024) and over ₹50L+ in managed ad spend across 7+ platforms, he specializes in turning data into business growth."
     },
     {
       questionKeywords: [["skills", "technologies"], ["ad", "platforms"], ["tools", "tech"]],
@@ -543,7 +543,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       questionKeywords: [["experience", "career"], ["work", "jobs"], ["history", "timeline"]],
-      answer: "Vedant's career journey consists of: (1) Performance Marketing Executive: Managing full-funnel digital campaigns (₹15L+ spends); (2) Jr. Performance Marketing Executive: Campaign structuring and automated Looker dashboards; (3) Digital Marketing Intern: Copywriting and organic search layouts; (4) Freelance Web Developer: Optimizing high-converting landing pages."
+      answer: "Vedant's career journey since Aug 2024 consists of: (1) Performance Marketing Executive at ITD GrowthLabs (May 2026–Present); (2) Jr. Performance Marketing Executive at Mobligent Media (Apr 2025–Apr 2026); (3) Digital Marketing Intern at Mobligent Media (Oct 2024–Apr 2025); (4) Freelance Performance Marketer at Rishaan Media & Brand Buddies (Aug 2024–Oct 2024)."
     },
     {
       questionKeywords: [["contact", "email"], ["hire", "recruit"], ["phone", "reach", "linkedin"]],

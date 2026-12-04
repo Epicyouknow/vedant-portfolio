@@ -810,8 +810,8 @@ export function generateCoverSvg(params: CoverGeneratorParams): string {
           </g>
           <g transform="translate(215, 0)">
             <rect x="0" y="0" width="195" height="110" rx="12" fill="${isCream ? '#F7F5F0' : '#141413'}" stroke="${accentRed}" stroke-width="1.5" />
-            <text x="20" y="32" fill="${accentRed}" font-family="monospace" font-size="10" font-weight="700">AVERAGE ROAS LIFT</text>
-            <text x="20" y="68" fill="${textPrimary}" font-family="sans-serif" font-size="28" font-weight="900">4.85x</text>
+            <text x="20" y="32" fill="${accentRed}" font-family="monospace" font-size="10" font-weight="700">VERIFIED D2C ROAS</text>
+            <text x="20" y="68" fill="${textPrimary}" font-family="sans-serif" font-size="28" font-weight="900">4.60x</text>
             <text x="20" y="92" fill="${accentEmerald}" font-family="monospace" font-size="10">Blended Benchmark</text>
           </g>
         </g>

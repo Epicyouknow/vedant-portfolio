@@ -70,6 +70,32 @@ function MarkdownRenderer({ content }: { content: string }) {
       continue;
     }
 
+    // Markdown Image: ![alt](src)
+    const imgMatch = line.trim().match(/^!\[(.*?)\]\((.*?)\)$/);
+    if (imgMatch) {
+      const [, altText, imgSrc] = imgMatch;
+      blocks.push(
+        <figure
+          key={`img-${i}`}
+          className="my-8 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-xs"
+        >
+          <img
+            src={imgSrc}
+            alt={altText}
+            loading="lazy"
+            className="w-full h-auto object-cover"
+          />
+          {altText && (
+            <figcaption className="px-4 py-2.5 text-[11px] font-mono text-[var(--text-muted)] border-t border-[var(--border-subtle)] bg-[var(--bg-card-subtle)]">
+              {altText}
+            </figcaption>
+          )}
+        </figure>
+      );
+      i++;
+      continue;
+    }
+
     // Horizontal Rule
     if (line.trim() === '---' || line.trim() === '***') {
       blocks.push(

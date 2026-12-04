@@ -4,7 +4,7 @@
   "name": "Kaizen Realty",
   "subtitle": "Real Estate & Property Marketing",
   "website": "https://www.kaizenrealty.co/",
-  "industry": "Premium Real Estate Marketing",
+  "industry": "Real Estate",
   "category": "realestate-app",
   "campaign": "Demand Gen & Property Buyer Acquisition",
   "objective": "Lead Generation & Site Visits",
@@ -27,7 +27,7 @@
     "Integrated a two-step lead verification form capturing verified budget ranges and expected move-in timelines.",
     "Configured instant WhatsApp and CRM alerts enabling property advisors to contact hot inquiries within 5 minutes of submission."
   ],
-  "result": "Generated 84 verified property buyer consultations, reduced Cost Per Qualified Lead by 45.7% (to ₹624), and tripled site visit attendance from 12% to 36%.",
+  "result": "Generated 84 buyer consultations (68 qualified), reduced Cost Per Lead by 45.7% (from ₹1,150 to ₹624 CPL; ₹771 cost per qualified lead), and tripled site visit attendance from 12% to 36%.",
   "logo": "/clients/Kaizen arc logo.png",
   "status": "PUBLISHED",
   "verificationStatus": "VERIFIED",
@@ -43,7 +43,8 @@
     "conversionRate": 3.93,
     "cpl": 624,
     "leads": 84,
-    "qualifiedLeads": 68
+    "qualifiedLeads": 68,
+    "costPerQualifiedLead": 771
   },
   "strategies": [
     {
@@ -82,7 +83,7 @@
   ],
   "beforeAfterComparisons": [
     {
-      "metricName": "Cost Per Qualified Lead",
+      "metricName": "Cost Per Lead (CPL)",
       "beforeValue": 1150,
       "afterValue": 624,
       "unit": "₹",

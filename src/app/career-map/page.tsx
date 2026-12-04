@@ -7,7 +7,10 @@ import ContactAndFooter from '../../components/ContactAndFooter';
 export const metadata: Metadata = {
   title: 'Interactive Career Transit Map | VedantVerse — Vedant Tiwari',
   description:
-    'An interactive transit journey through Vedant Tiwari’s performance marketing career from freelance media buying to scaling 15+ logistics, D2C, and e-commerce brands.',
+    'An interactive transit journey through Vedant Tiwari’s performance marketing career since August 2024 — from freelance media buying to scaling logistics, D2C, real estate, and app brands.',
+  alternates: {
+    canonical: 'https://vedantverse.in/career-map',
+  },
 };
 
 export default function CareerMapPage() {

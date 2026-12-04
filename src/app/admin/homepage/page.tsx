@@ -163,7 +163,7 @@ export default function HomepageEditorPage() {
                   {heroHeading}
                 </h1>
                 <p className="text-xs text-[#77736D] leading-relaxed max-w-lg">
-                  Based in Mumbai. 3+ years running full-funnel performance across Meta Ads, Google Search, DV360, and CM360. Managed ₹50L+ in media spend.
+                  Based in Mumbai. 2+ years running full-funnel performance across Meta Ads, Google Search, DV360, and CM360. Managed ₹50L+ in media spend.
                 </p>
                 <div className="flex items-center gap-3 pt-3">
                   <span className="px-5 py-2.5 rounded-full bg-[#D94035] text-white text-xs font-bold">
