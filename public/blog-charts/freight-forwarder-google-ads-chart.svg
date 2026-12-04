@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" width="1000" height="450">
-  <rect width="1000" height="450" rx="20" fill="#151514" />
-  <rect x="2" y="2" width="996" height="446" rx="18" fill="none" stroke="#2D2C29" stroke-width="1.5" />
-  <text x="80" y="52" fill="#ED463B" font-family="monospace" font-size="13" font-weight="700" letter-spacing="1.5">VEDANTVERSE CLIENT BENCHMARK CHART</text>
-  <text x="80" y="82" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="800">Freight Search Efficiency: Route-Segmented vs Broad Terms</text>
-  <line x1="80" y1="98" x2="920" y2="98" stroke="#2B2A27" stroke-width="1" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 453" width="1000" height="453">
+  <rect width="1000" height="453" rx="20" fill="#151514" />
+  <rect x="2" y="2" width="996" height="449" rx="18" fill="none" stroke="#2D2C29" stroke-width="1.5" />
+  <text x="64" y="50" fill="#ED463B" font-family="monospace" font-size="12.5" font-weight="700" letter-spacing="1.5">VEDANTVERSE CLIENT BENCHMARK CHART</text>
+  <text x="64" y="80" fill="#FFFFFF" font-family="sans-serif" font-size="21" font-weight="800">Freight Search Efficiency: Segmented vs Broad Terms</text>
+  <line x1="64" y1="98" x2="936" y2="98" stroke="#2B2A27" stroke-width="1" />
   
-  <g transform="translate(80, 120)">
-    <text x="0" y="0" fill="#F7F5F0" font-family="sans-serif" font-size="18" font-weight="700">WE3SCS Commercial Search CTR</text>
-    <text x="840" y="0" fill="#ED463B" font-family="monospace" font-size="17" font-weight="700" text-anchor="end">7.57% CTR (₹320 CPL)</text>
-    <rect x="0" y="16" width="840" height="24" rx="12" fill="#22211F" />
-    <rect x="0" y="16" width="638" height="24" rx="12" fill="#ED463B" />
+  <g transform="translate(64, 128)">
+    <text x="0" y="0" fill="#F7F5F0" font-family="sans-serif" font-size="16" font-weight="700">WE3SCS Commercial Search CTR</text>
+    <text x="872" y="0" fill="#ED463B" font-family="monospace" font-size="15.5" font-weight="700" text-anchor="end">7.57% CTR (₹320 CPL)</text>
+    <rect x="0" y="16" width="872" height="22" rx="11" fill="#22211F" />
+    <rect x="0" y="16" width="663" height="22" rx="11" fill="#ED463B" />
   </g>
 
-  <g transform="translate(80, 215)">
-    <text x="0" y="0" fill="#F7F5F0" font-family="sans-serif" font-size="18" font-weight="700">Skyhorse B2B High-Intent Share</text>
-    <text x="840" y="0" fill="#10B981" font-family="monospace" font-size="17" font-weight="700" text-anchor="end">58% Qualified (₹482 CPL)</text>
-    <rect x="0" y="16" width="840" height="24" rx="12" fill="#22211F" />
-    <rect x="0" y="16" width="487" height="24" rx="12" fill="#10B981" />
+  <g transform="translate(64, 222)">
+    <text x="0" y="0" fill="#F7F5F0" font-family="sans-serif" font-size="16" font-weight="700">Skyhorse B2B High-Intent Share</text>
+    <text x="872" y="0" fill="#10B981" font-family="monospace" font-size="15.5" font-weight="700" text-anchor="end">58% Qualified (₹482)</text>
+    <rect x="0" y="16" width="872" height="22" rx="11" fill="#22211F" />
+    <rect x="0" y="16" width="506" height="22" rx="11" fill="#10B981" />
   </g>
 
-  <g transform="translate(80, 310)">
-    <text x="0" y="0" fill="#F7F5F0" font-family="sans-serif" font-size="18" font-weight="700">Unfiltered Broad Freight Keywords</text>
-    <text x="840" y="0" fill="#726F69" font-family="monospace" font-size="17" font-weight="700" text-anchor="end">2.10% CTR (High Waste)</text>
-    <rect x="0" y="16" width="840" height="24" rx="12" fill="#22211F" />
-    <rect x="0" y="16" width="185" height="24" rx="12" fill="#726F69" />
+  <g transform="translate(64, 316)">
+    <text x="0" y="0" fill="#F7F5F0" font-family="sans-serif" font-size="16" font-weight="700">Unfiltered Broad Freight Terms</text>
+    <text x="872" y="0" fill="#726F69" font-family="monospace" font-size="15.5" font-weight="700" text-anchor="end">2.10% CTR (Wasted)</text>
+    <rect x="0" y="16" width="872" height="22" rx="11" fill="#22211F" />
+    <rect x="0" y="16" width="192" height="22" rx="11" fill="#726F69" />
   </g>
 </svg>
