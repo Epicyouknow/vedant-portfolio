@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 453" width="1000" height="453">
+  <rect width="1000" height="453" rx="20" fill="#151514" />
+  <rect x="2" y="2" width="996" height="449" rx="18" fill="none" stroke="#2D2C29" stroke-width="1.5" />
+  <text x="64" y="50" fill="#ED463B" font-family="monospace" font-size="12.5" font-weight="700" letter-spacing="1.5">VEDANTVERSE PERFORMANCE BENCHMARK</text>
+  <text x="64" y="80" fill="#FFFFFF" font-family="sans-serif" font-size="21" font-weight="800">NMC Ethical Advertising Compliance Matrix for Clinics</text>
+  <line x1="64" y1="98" x2="936" y2="98" stroke="#2B2A27" stroke-width="1" />
+  <g transform="translate(64, 128)">
+    <text x="0" y="0" fill="#F7F5F0" font-family="sans-serif" font-size="16" font-weight="700">Before/After &amp; Reviews</text>
+    <text x="872" y="0" fill="#ED463B" font-family="monospace" font-size="15.5" font-weight="700" text-anchor="end">NMC Clause 8.1 Violation</text>
+    <rect x="0" y="16" width="872" height="22" rx="11" fill="#22211F" />
+    <rect x="0" y="16" width="131" height="22" rx="11" fill="#ED463B" />
+  </g>
+  <g transform="translate(64, 222)">
+    <text x="0" y="0" fill="#F7F5F0" font-family="sans-serif" font-size="16" font-weight="700">Discount / Freebie Hooks</text>
+    <text x="872" y="0" fill="#F59E0B" font-family="monospace" font-size="15.5" font-weight="700" text-anchor="end">Rejected / Ethics Risk</text>
+    <rect x="0" y="16" width="872" height="22" rx="11" fill="#22211F" />
+    <rect x="0" y="16" width="192" height="22" rx="11" fill="#F59E0B" />
+  </g>
+  <g transform="translate(64, 316)">
+    <text x="0" y="0" fill="#F7F5F0" font-family="sans-serif" font-size="16" font-weight="700">Doctor Education + SMR ID</text>
+    <text x="872" y="0" fill="#10B981" font-family="monospace" font-size="15.5" font-weight="700" text-anchor="end">Compliant Trust &amp; Bookings</text>
+    <rect x="0" y="16" width="872" height="22" rx="11" fill="#22211F" />
+    <rect x="0" y="16" width="785" height="22" rx="11" fill="#10B981" />
+  </g>
+</svg>
