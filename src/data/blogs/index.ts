@@ -1,13 +1,17 @@
 import airFreightLeadGen from './air-freight-lead-generation.json';
+import advantagePlusLeads from './advantage-plus-leads-campaign-india.json';
 import appUserAcquisition from './app-user-acquisition-cpi-optimization-jiohotstar.json';
 import b2bLogistics from './b2b-logistics-cpl-reduction-search-intent.json';
+import coachingLeadOffers from './coaching-lead-generation-offers.json';
 import coldChainLogistics from './cold-chain-logistics-marketing.json';
 import creativeTesting from './creative-testing-framework-20.json';
 import curaScaling from './how-we-scaled-cura-meta-ads-cost-per-result.json';
 import d2cShopify from './d2c-shopify-capi-meta-pixel-tracking.json';
+import dpdpLeadGen from './dpdp-act-lead-generation-india.json';
 import freightForwarderGoogleAds from './freight-forwarder-google-ads.json';
 import ga4Tracking from './ga4-gtm-tracking-guide.json';
 import giftingBrandAdStrategy from './gifting-brand-ad-strategy.json';
+import googleAdsDietitians from './google-ads-for-dietitians.json';
 import googleVerification from './google-ads-account-suspension-advertiser-verification-guide.json';
 import googlePmax from './google-ads-performance-max-guide.json';
 import industrialGoogleAds from './industrial-google-ads-india.json';
@@ -15,11 +19,20 @@ import internationalCourierGoogleAds from './international-courier-google-ads.js
 import itServicesGoogleAds from './it-services-google-ads.json';
 import jewelleryMetaAdsIndia from './jewellery-meta-ads-india.json';
 import localBusinessFacebookAds from './local-business-facebook-ads.json';
+import lookerStudioLeadReport from './looker-studio-lead-report.json';
 import manageMultipleAdAccounts from './manage-multiple-ad-accounts.json';
 import metaAdsVsGoogleAds from './meta-ads-vs-google-ads-d2c-india.json';
+import metaAdsCostIndia from './meta-ads-cost-in-india.json';
+import metaAdsDoctorsClinics from './meta-ads-for-doctors-clinics.json';
+import metaAdsGymCoachDietitianLeads from './meta-ads-gym-coach-dietitian-leads.json';
+import metaAndromedaCreative from './meta-andromeda-creative-strategy.json';
 import metaAttribution from './meta-ads-attribution-2026.json';
 import metaAdvantage from './meta-advantage-plus-explained.json';
+import metaFakeLeadsVerify from './meta-lead-ads-fake-leads-verification.json';
+import metaOfflineCapi from './meta-offline-conversions-crm-capi.json';
+import metaPartnershipAds from './meta-partnership-ads-india.json';
 import pmaxEcommerce from './performance-max-ecommerce-strategy.json';
+import q5MetaAdsIndia from './q5-meta-ads-india.json';
 import quickCommerceAdsIndia from './quick-commerce-ads-india.json';
 import realEstateInstagramAds from './real-estate-instagram-ads.json';
 import realEstateLeads from './real-estate-demand-gen-high-net-worth-buyer-leads.json';
@@ -30,19 +43,6 @@ import searchAds2026 from './search-ads-in-2026.json';
 import seasonalCourier from './seasonal-festive-courier-ad-creative-matrix.json';
 import travelAccessoriesInstagramAds from './travel-accessories-instagram-ads.json';
 import travelTechMarketing from './travel-tech-performance-marketing-ai-itinerary-apps.json';
-import advantagePlusLeads from './advantage-plus-leads-campaign-india.json';
-import coachingLeadGenOffers from './coaching-lead-generation-offers.json';
-import dpdpActLeadGen from './dpdp-act-lead-generation-india.json';
-import googleAdsDietitians from './google-ads-for-dietitians.json';
-import lookerStudioLeadReport from './looker-studio-lead-report.json';
-import metaAdsCostIndia from './meta-ads-cost-in-india.json';
-import metaAdsDoctorsClinics from './meta-ads-for-doctors-clinics.json';
-import metaAdsGymCoachDietitian from './meta-ads-gym-coach-dietitian-leads.json';
-import metaAndromedaCreative from './meta-andromeda-creative-strategy.json';
-import metaLeadAdsFakeLeads from './meta-lead-ads-fake-leads-verification.json';
-import metaOfflineConversions from './meta-offline-conversions-crm-capi.json';
-import metaPartnershipAds from './meta-partnership-ads-india.json';
-import q5MetaAdsIndia from './q5-meta-ads-india.json';
 import whatsappLeadQualification from './whatsapp-lead-qualification.json';
 
 export interface Author {
@@ -108,16 +108,16 @@ const STATIC_BLOGS: BlogPost[] = [
   metaAdvantage as BlogPost,
   creativeTesting as BlogPost,
   advantagePlusLeads as BlogPost,
-  coachingLeadGenOffers as BlogPost,
-  dpdpActLeadGen as BlogPost,
+  coachingLeadOffers as BlogPost,
+  dpdpLeadGen as BlogPost,
   googleAdsDietitians as BlogPost,
   lookerStudioLeadReport as BlogPost,
   metaAdsCostIndia as BlogPost,
   metaAdsDoctorsClinics as BlogPost,
-  metaAdsGymCoachDietitian as BlogPost,
+  metaAdsGymCoachDietitianLeads as BlogPost,
   metaAndromedaCreative as BlogPost,
-  metaLeadAdsFakeLeads as BlogPost,
-  metaOfflineConversions as BlogPost,
+  metaFakeLeadsVerify as BlogPost,
+  metaOfflineCapi as BlogPost,
   metaPartnershipAds as BlogPost,
   q5MetaAdsIndia as BlogPost,
   whatsappLeadQualification as BlogPost,
@@ -154,4 +154,3 @@ export function getFeaturedBlog(): BlogPost | null {
     coverImage: featured.coverImage || `/covers/${featured.slug}.svg`,
   };
 }
-
