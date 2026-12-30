@@ -7,6 +7,21 @@ import { BlogPost } from '../../data/blogs';
 import Navbar from '../../components/Navbar';
 import ContactAndFooter from '../../components/ContactAndFooter';
 
+function formatBlogDate(isoDate: string): string {
+  const date = new Date(isoDate);
+  if (Number.isNaN(date.getTime())) return isoDate;
+  return date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
+function formatReadTime(value: string): string {
+  const match = value?.match(/(\d+)/);
+  return match ? `${match[1]} min read` : value;
+}
+
 export default function BlogLandingClient({
   initialBlogs,
   initialFeatured,
@@ -104,10 +119,9 @@ export default function BlogLandingClient({
         {/* Articles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredBlogs.map((blog) => (
-            <Link
+            <article
               key={blog.slug}
-              href={`/blog/${blog.slug}`}
-              className="surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:border-[var(--border-strong)] transition-all duration-300 group cursor-pointer"
+              className="surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:border-[var(--border-strong)] transition-all duration-300 group"
             >
               <div>
                 {/* 16:9 Editorial Cover Thumbnail */}
@@ -115,6 +129,8 @@ export default function BlogLandingClient({
                   <img
                     src={blog.coverImage || `/covers/${blog.slug}.svg`}
                     alt={blog.title}
+                    width={640}
+                    height={360}
                     className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-300"
                     loading="lazy"
                   />
@@ -122,11 +138,13 @@ export default function BlogLandingClient({
 
                 <div className="flex items-center justify-between text-[10px] font-mono font-bold tracking-wider uppercase mb-3">
                   <span className="text-[var(--accent-red)]">{blog.category}</span>
-                  <span className="text-[var(--text-muted)]">{blog.readingTime}</span>
+                  <span className="text-[var(--text-muted)]">{formatReadTime(blog.readingTime)}</span>
                 </div>
 
                 <h2 className="text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-red)] transition-colors leading-snug mb-3">
-                  {blog.title}
+                  <Link href={`/blog/${blog.slug}`} className="hover:underline">
+                    {blog.title}
+                  </Link>
                 </h2>
 
                 <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-3 mb-6">
@@ -134,17 +152,19 @@ export default function BlogLandingClient({
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-semibold text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors">
+              <div className="pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
                 <div className="flex items-center gap-2">
                   <Calendar className="w-3.5 h-3.5" />
-                  <span className="text-[11px] font-mono">{blog.publishDate}</span>
+                  <time dateTime={blog.publishDate} className="text-[11px] font-mono">
+                    {formatBlogDate(blog.publishDate)}
+                  </time>
                 </div>
-                <div className="flex items-center gap-1 text-[var(--accent-red)]">
+                <span className="inline-flex items-center gap-1 text-[var(--accent-red)]" aria-hidden="true">
                   <span>Read article</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                </div>
+                </span>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
 

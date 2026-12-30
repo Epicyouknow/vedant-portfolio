@@ -9,30 +9,18 @@ import { TextMaskReveal, FadeUpStagger, FadeUpItem, SlideScene } from './motion/
 export default function BlogSection() {
   const allBlogs = getAllBlogs();
 
+  // Sort newest posts first by publishDate
+  const newestPosts = [...allBlogs]
+    .sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime())
+    .slice(0, 3);
+
   // Primary featured post
-  const featuredPost = allBlogs.find(b => b.slug === 'creative-testing-framework-20') || allBlogs[0];
-  
-  // Supporting posts
-  const supportingPosts = [
-    {
-      category: 'PAID MEDIA',
-      readTime: '28 MIN READ',
-      title: 'Why better reporting starts before the campaign launches',
-      slug: 'google-ads-performance-max-guide',
-    },
-    {
-      category: 'CREATIVE STRATEGY',
-      readTime: '16 MIN READ',
-      title: 'The creative testing system that protects your learning',
-      slug: 'creative-testing-framework-20',
-    },
-    {
-      category: 'GROWTH NOTES',
-      readTime: '12 MIN READ',
-      title: 'What "scaling" should actually mean for your brand',
-      slug: 'b2b-logistics-cpl-reduction-search-intent',
-    },
-  ];
+  const featuredPost = allBlogs.find(b => b.slug === 'creative-testing-framework-20') || newestPosts[0];
+
+  const formatReadTime = (val: string) => {
+    const m = val?.match(/(\d+)/);
+    return m ? `${m[1]} min read` : val;
+  };
 
   return (
     <SlideScene id="blog-section" className="py-24 md:py-32 border-t border-[var(--border-subtle)] bg-[var(--bg-base)]">
@@ -42,7 +30,7 @@ export default function BlogSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16">
           <div className="lg:col-span-7">
             <div className="text-[11px] md:text-xs font-semibold tracking-[0.24em] uppercase text-[var(--text-muted)] mb-4">
-              — FIELD NOTES
+              — LATEST FROM THE BLOG
             </div>
             <div className="mb-2">
               <TextMaskReveal delay={0.1}>
@@ -120,30 +108,35 @@ export default function BlogSection() {
 
           </div>
 
-          {/* Right Column: 3 Supporting Article Cards Staggered */}
+          {/* Right Column: 3 Newest Blog Posts Staggered */}
           <FadeUpStagger delay={0.2} stagger={0.12} className="lg:col-span-5 flex flex-col gap-6">
-            {supportingPosts.map((post, idx) => (
-              <FadeUpItem key={idx}>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="surface-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:border-[var(--border-strong)] transition-all duration-300 group cursor-pointer block h-full"
-                >
+            {newestPosts.map((post) => (
+              <FadeUpItem key={post.slug}>
+                <article className="surface-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xs hover:border-[var(--border-strong)] transition-all duration-300 group h-full">
                   <div>
                     <div className="flex items-center justify-between text-[10px] font-mono font-bold tracking-wider uppercase mb-3">
                       <span className="text-[var(--accent-red)]">{post.category}</span>
-                      <span className="text-[var(--text-muted)]">{post.readTime}</span>
+                      <span className="text-[var(--text-muted)]">{formatReadTime(post.readingTime)}</span>
                     </div>
 
                     <h4 className="text-lg sm:text-xl font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-red)] transition-colors leading-snug">
-                      {post.title}
+                      <Link href={`/blog/${post.slug}`} className="hover:underline">
+                        {post.title}
+                      </Link>
                     </h4>
                   </div>
 
-                  <div className="pt-4 mt-6 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-semibold text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors">
-                    <span>Read field note</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 text-[var(--accent-red)]" />
+                  <div className="pt-4 mt-6 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
+                    <time dateTime={post.publishDate}>
+                      {new Date(post.publishDate).toLocaleDateString('en-GB', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      })}
+                    </time>
+                    <ArrowRight className="w-4 h-4 text-[var(--accent-red)]" aria-hidden="true" />
                   </div>
-                </Link>
+                </article>
               </FadeUpItem>
             ))}
           </FadeUpStagger>

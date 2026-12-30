@@ -311,8 +311,32 @@ export default function ArticleViewClient({ blog, allBlogs }: { blog: BlogPost; 
   }, []);
 
   const relatedPosts = useMemo(() => {
-    return allBlogs.filter((b) => b.slug !== blog.slug).slice(0, 3);
+    const sameCategory = allBlogs.filter(
+      (b) => b.slug !== blog.slug && b.category === blog.category
+    );
+    if (sameCategory.length >= 3) {
+      return sameCategory.slice(0, 3);
+    }
+    const others = allBlogs.filter(
+      (b) => b.slug !== blog.slug && b.category !== blog.category
+    );
+    return [...sameCategory, ...others].slice(0, 3);
   }, [allBlogs, blog]);
+
+  const formattedDate = useMemo(() => {
+    const d = new Date(blog.publishDate);
+    if (Number.isNaN(d.getTime())) return blog.publishDate;
+    return d.toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+  }, [blog.publishDate]);
+
+  const formattedReadTime = useMemo(() => {
+    const m = blog.readingTime?.match(/(\d+)/);
+    return m ? `${m[1]} min read` : blog.readingTime;
+  }, [blog.readingTime]);
 
   return (
     <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] transition-colors duration-200 flex flex-col justify-between">
@@ -342,9 +366,9 @@ export default function ArticleViewClient({ blog, allBlogs }: { blog: BlogPost; 
           <div className="flex items-center gap-3 text-xs font-mono font-bold tracking-wider uppercase mb-4">
             <span className="text-[var(--accent-red)]">{blog.category}</span>
             <span className="text-[var(--text-muted)]">•</span>
-            <span className="text-[var(--text-muted)]">{blog.readingTime}</span>
+            <span className="text-[var(--text-muted)]">{formattedReadTime}</span>
             <span className="text-[var(--text-muted)]">•</span>
-            <span className="text-[var(--text-muted)]">{blog.publishDate}</span>
+            <time dateTime={blog.publishDate} className="text-[var(--text-muted)]">{formattedDate}</time>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.15] mb-6">
@@ -410,30 +434,35 @@ export default function ArticleViewClient({ blog, allBlogs }: { blog: BlogPost; 
         {/* Related Articles */}
         {relatedPosts.length > 0 && (
           <div className="pt-12 border-t border-[var(--border-subtle)] mb-12">
-            <div className="text-[11px] font-mono font-bold tracking-widest uppercase text-[var(--text-muted)] mb-6">
-              RELATED FIELD NOTES
-            </div>
+            <h2 className="text-[11px] font-mono font-bold tracking-widest uppercase text-[var(--text-muted)] mb-6">
+              RELATED POSTS
+            </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {relatedPosts.map((rel) => (
-                <Link
-                  key={rel.slug}
-                  href={`/blog/${rel.slug}`}
-                  className="surface-card rounded-xl p-5 flex flex-col justify-between shadow-xs hover:border-[var(--border-strong)] transition-all group cursor-pointer"
-                >
-                  <div>
-                    <span className="text-[9px] font-mono font-bold text-[var(--accent-red)] uppercase block mb-2">
-                      {rel.category}
-                    </span>
-                    <h4 className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-red)] transition-colors leading-snug">
-                      {rel.title}
-                    </h4>
-                  </div>
-                  <div className="pt-4 mt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-                    <span>{rel.readingTime}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[var(--accent-red)]" />
-                  </div>
-                </Link>
-              ))}
+              {relatedPosts.map((rel) => {
+                const relReadMatch = rel.readingTime?.match(/(\d+)/);
+                const relReadTime = relReadMatch ? `${relReadMatch[1]} min read` : rel.readingTime;
+                return (
+                  <article
+                    key={rel.slug}
+                    className="surface-card rounded-xl p-5 flex flex-col justify-between shadow-xs hover:border-[var(--border-strong)] transition-all group"
+                  >
+                    <div>
+                      <span className="text-[9px] font-mono font-bold text-[var(--accent-red)] uppercase block mb-2">
+                        {rel.category}
+                      </span>
+                      <h3 className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-red)] transition-colors leading-snug">
+                        <Link href={`/blog/${rel.slug}`} className="hover:underline">
+                          {rel.title}
+                        </Link>
+                      </h3>
+                    </div>
+                    <div className="pt-4 mt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                      <span>{relReadTime}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[var(--accent-red)]" aria-hidden="true" />
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         )}
