@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/requireAdmin';
 import { hasGoogleRefreshToken } from '@/lib/googleTokenStore';
 import { getGscPerformance, getGa4Performance } from '@/lib/googleAnalyticsApi';
 
@@ -33,6 +34,9 @@ function formatDateLabel(isoString: string): string {
 }
 
 export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   const url = new URL(req.url);
   const rangeParam = url.searchParams.get('range') || 'Last 30 Days';
   const { startDate, endDate, days } = calculateDates(rangeParam);
