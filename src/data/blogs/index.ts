@@ -30,6 +30,20 @@ import searchAds2026 from './search-ads-in-2026.json';
 import seasonalCourier from './seasonal-festive-courier-ad-creative-matrix.json';
 import travelAccessoriesInstagramAds from './travel-accessories-instagram-ads.json';
 import travelTechMarketing from './travel-tech-performance-marketing-ai-itinerary-apps.json';
+import advantagePlusLeads from './advantage-plus-leads-campaign-india.json';
+import coachingLeadGenOffers from './coaching-lead-generation-offers.json';
+import dpdpActLeadGen from './dpdp-act-lead-generation-india.json';
+import googleAdsDietitians from './google-ads-for-dietitians.json';
+import lookerStudioLeadReport from './looker-studio-lead-report.json';
+import metaAdsCostIndia from './meta-ads-cost-in-india.json';
+import metaAdsDoctorsClinics from './meta-ads-for-doctors-clinics.json';
+import metaAdsGymCoachDietitian from './meta-ads-gym-coach-dietitian-leads.json';
+import metaAndromedaCreative from './meta-andromeda-creative-strategy.json';
+import metaLeadAdsFakeLeads from './meta-lead-ads-fake-leads-verification.json';
+import metaOfflineConversions from './meta-offline-conversions-crm-capi.json';
+import metaPartnershipAds from './meta-partnership-ads-india.json';
+import q5MetaAdsIndia from './q5-meta-ads-india.json';
+import whatsappLeadQualification from './whatsapp-lead-qualification.json';
 
 export interface Author {
   name: string;
@@ -93,6 +107,20 @@ const STATIC_BLOGS: BlogPost[] = [
   searchAds2026 as BlogPost,
   metaAdvantage as BlogPost,
   creativeTesting as BlogPost,
+  advantagePlusLeads as BlogPost,
+  coachingLeadGenOffers as BlogPost,
+  dpdpActLeadGen as BlogPost,
+  googleAdsDietitians as BlogPost,
+  lookerStudioLeadReport as BlogPost,
+  metaAdsCostIndia as BlogPost,
+  metaAdsDoctorsClinics as BlogPost,
+  metaAdsGymCoachDietitian as BlogPost,
+  metaAndromedaCreative as BlogPost,
+  metaLeadAdsFakeLeads as BlogPost,
+  metaOfflineConversions as BlogPost,
+  metaPartnershipAds as BlogPost,
+  q5MetaAdsIndia as BlogPost,
+  whatsappLeadQualification as BlogPost,
 ];
 
 export { STATIC_BLOGS };
