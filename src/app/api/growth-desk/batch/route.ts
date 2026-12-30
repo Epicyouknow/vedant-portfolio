@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { requireAdmin } from '@/lib/requireAdmin';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
@@ -37,6 +38,9 @@ function getWritableBlogsDir(): string {
 }
 
 export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   try {
     const batches = getEditorialBatches();
     return NextResponse.json({ success: true, batches });
@@ -46,6 +50,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   try {
     const body = await req.json();
     const { action, batchId, contentId, revisionNotes, notes } = body;

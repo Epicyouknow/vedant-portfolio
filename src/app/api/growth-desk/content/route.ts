@@ -3,6 +3,7 @@ import path from 'path';
 import os from 'os';
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
+import { requireAdmin } from '@/lib/requireAdmin';
 import {
   getContentDraftsAsync,
   saveContentDraftsAsync,
@@ -39,6 +40,9 @@ function getWritableBlogsDir(): string {
 }
 
 export async function GET(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
@@ -60,6 +64,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = await requireAdmin(req);
+  if (!auth.authorized) return auth.response;
+
   try {
     const body = await req.json();
     const { action, id, title, slug, content, category, tags, outline, seoMeta, faq, internalLinks } = body;
