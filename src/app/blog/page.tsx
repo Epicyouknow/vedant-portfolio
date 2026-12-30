@@ -3,8 +3,7 @@ import { Metadata } from 'next';
 import { getServerBlogs, getServerFeaturedBlog } from '../../lib/serverBlogs';
 import BlogLandingClient from './BlogLandingClient';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 3600;
 
 const BLOG_TITLE = 'Performance Marketing Blog | Meta & Google Ads | VedantVerse';
 const BLOG_DESCRIPTION =

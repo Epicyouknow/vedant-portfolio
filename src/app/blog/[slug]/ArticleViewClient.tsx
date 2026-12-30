@@ -85,6 +85,8 @@ function MarkdownRenderer({ content, slug }: { content: string; slug: string }) 
           <img
             src={imgSrc}
             alt={altText}
+            width={1200}
+            height={675}
             loading="lazy"
             className="w-full h-auto object-cover"
           />
@@ -406,6 +408,8 @@ export default function ArticleViewClient({ blog, allBlogs }: { blog: BlogPost; 
           <img
             src={blog.coverImage || `/covers/${blog.slug}.svg`}
             alt={blog.title}
+            width={1280}
+            height={720}
             className="w-full h-full object-cover"
             loading="eager"
           />

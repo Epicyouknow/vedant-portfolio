@@ -10,6 +10,8 @@ interface PageProps {
 }
 
 // Generate static params for Next.js build optimization (ISR/SSG)
+export const revalidate = 3600;
+
 export async function generateStaticParams() {
   const blogs = getServerBlogs();
   return blogs.map((blog) => ({
