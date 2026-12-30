@@ -82,7 +82,7 @@ export async function GET(req: NextRequest) {
           : [
               {
                 title: 'Meta Ads Attribution & CAPI Guide 2026',
-                slug: 'meta-ads-attribution-2025',
+                slug: 'meta-ads-attribution-2026',
                 clicks: gsc.clicks,
                 impressions: gsc.impressions,
                 ctr: `${(gsc.ctr * 100).toFixed(1)}%`,

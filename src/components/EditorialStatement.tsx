@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { trackEvent as trackGaEvent } from '@/lib/ga';
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
 import { Mail } from 'lucide-react';
 import { SlideScene } from './motion/MotionSystem';
@@ -217,7 +218,10 @@ export default function EditorialStatement() {
                   <div className="pt-3 mt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-mono">
                     <a
                       href="mailto:contactvedantverse@gmail.com"
-                      onClick={(e) => e.stopPropagation()}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        trackGaEvent('click_email');
+                      }}
                       className="inline-flex items-center gap-1.5 text-[var(--accent-red)] font-bold hover:underline"
                     >
                       <Mail className="w-3.5 h-3.5" />

@@ -4,7 +4,7 @@
     "assignmentId": "asg-1",
     "researchId": "res-1",
     "title": "Meta Ads Attribution in 2025: What Changed and How to Adapt",
-    "slug": "meta-ads-attribution-2025",
+    "slug": "meta-ads-attribution-2026",
     "status": "Published",
     "wordCount": 4200,
     "readingTime": "9 min read",
@@ -79,8 +79,8 @@
       }
     ],
     "socialSnippets": {
-      "linkedin": "Meta Ads attribution changed fundamentally in 2025. Here is our technical breakdown of CAPI deduplication, Event Match Quality, and attribution window calibration for performance teams: https://vedantverse.in/blog/meta-ads-attribution-2025",
-      "twitter": "Still relying solely on client-side Meta Pixels? You could be losing 30%+ of purchase signals. Our complete 2025 attribution manual is live: https://vedantverse.in/blog/meta-ads-attribution-2025"
+      "linkedin": "Meta Ads attribution changed fundamentally in 2025. Here is our technical breakdown of CAPI deduplication, Event Match Quality, and attribution window calibration for performance teams: https://vedantverse.in/blog/meta-ads-attribution-2026",
+      "twitter": "Still relying solely on client-side Meta Pixels? You could be losing 30%+ of purchase signals. Our complete 2025 attribution manual is live: https://vedantverse.in/blog/meta-ads-attribution-2026"
     },
     "audit": {
       "overallScore": 92,
@@ -135,7 +135,7 @@
     "suggestedPublishDate": "2025-01-24",
     "createdAt": "2025-01-18T10:00:00Z",
     "updatedAt": "2026-11-06T07:36:12.689Z",
-    "publishedSlug": "meta-ads-attribution-2025"
+    "publishedSlug": "meta-ads-attribution-2026"
   },
   {
     "id": "cnt-2",
@@ -196,7 +196,7 @@
     "internalLinks": [
       {
         "text": "Meta Ads Attribution Guide",
-        "url": "/blog/meta-ads-attribution-2025",
+        "url": "/blog/meta-ads-attribution-2026",
         "reason": "Cross-channel tracking context"
       }
     ],
@@ -316,7 +316,7 @@
     "internalLinks": [
       {
         "text": "Meta Ads Attribution Guide",
-        "url": "/blog/meta-ads-attribution-2025",
+        "url": "/blog/meta-ads-attribution-2026",
         "reason": "Cross-platform comparison"
       }
     ],

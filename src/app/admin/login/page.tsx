@@ -243,6 +243,7 @@ export default function AdminLoginPage() {
           localStorage.setItem('vedant_admin_user', user.name || 'Vedant Tiwari');
           localStorage.setItem('vedant_admin_role', user.role || 'Owner');
           localStorage.setItem('vedant_admin_email', user.email);
+          localStorage.setItem('vv_internal', '1');
         } catch (e) {}
 
         router.push('/admin/dashboard');
@@ -275,6 +276,10 @@ export default function AdminLoginPage() {
         setTimeout(() => inputRefs[0].current?.focus(), 50);
         return;
       }
+
+      try {
+        localStorage.setItem('vv_internal', '1');
+      } catch (e) {}
 
       await playSuccessAnimationAndLogin(data.user);
     } catch {

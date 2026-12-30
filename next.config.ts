@@ -49,43 +49,13 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
-        source: '/blog',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
-          },
-          {
-            key: 'CDN-Cache-Control',
-            value: 'no-store',
-          },
-          {
-            key: 'Vercel-CDN-Cache-Control',
-            value: 'no-store',
-          },
-        ],
-      },
-      {
-        source: '/blog/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
-          },
-          {
-            key: 'CDN-Cache-Control',
-            value: 'no-store',
-          },
-          {
-            key: 'Vercel-CDN-Cache-Control',
-            value: 'no-store',
-          },
-        ],
-      },
-      {
         source: '/admin/:path*',
         headers: [
           {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+          {
             key: 'Cache-Control',
             value: 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
           },
@@ -96,6 +66,15 @@ const nextConfig: NextConfig = {
           {
             key: 'Vercel-CDN-Cache-Control',
             value: 'no-store',
+          },
+        ],
+      },
+      {
+        source: '/api/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
           },
         ],
       },
@@ -117,6 +96,16 @@ const nextConfig: NextConfig = {
         source: '/consultation',
         destination: '/performance-marketing',
         permanent: false,
+      },
+      {
+        source: '/clients/cutistic',
+        destination: '/clients/cutistic-gifts',
+        permanent: true,
+      },
+      {
+        source: '/blog/meta-ads-attribution-2025',
+        destination: '/blog/meta-ads-attribution-2026',
+        permanent: true,
       },
     ];
   },

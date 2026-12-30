@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, Send, CheckCircle2, AlertCircle, ArrowUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAnalytics } from '../hooks/useAnalytics';
+import { trackEvent as trackGaEvent } from '../lib/ga';
 import { SlideScene, TextMaskReveal, FadeUpStagger, FadeUpItem, EASING } from './motion/MotionSystem';
 
 export default function ContactAndFooter() {
@@ -60,6 +61,7 @@ export default function ContactAndFooter() {
       if (res.ok) {
         setStatus('success');
         trackEvent('form_submit_success', { budget: formData.budget });
+        trackGaEvent('generate_lead', { form: 'contact' });
         setFormData({ name: '', email: '', phone: '', budget: '', message: '' });
       } else {
         const data = await res.json();
@@ -113,7 +115,12 @@ export default function ContactAndFooter() {
         <FadeUpStagger delay={0.3} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
           <FadeUpItem>
             <button
-              onClick={() => setShowForm(!showForm)}
+              onClick={() => {
+                if (!showForm) {
+                  trackGaEvent('click_cta', { label: "Let's Talk" });
+                }
+                setShowForm(!showForm);
+              }}
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full text-sm font-semibold tracking-wide bg-[#F7F5F0] text-[#171716] hover:bg-[#EAE6DC] transition-all duration-200 cursor-pointer shadow-lg group"
             >
               <span>{showForm ? 'Hide Form' : "Let's Talk"}</span>
@@ -124,6 +131,7 @@ export default function ContactAndFooter() {
           <FadeUpItem>
             <a
               href="mailto:contactvedantverse@gmail.com"
+              onClick={() => trackGaEvent('click_email')}
               className="inline-flex items-center gap-2 px-6 py-4 rounded-full text-sm font-medium tracking-wide bg-transparent text-[#F7F5F0] border border-[#383734] hover:border-white transition-all duration-200 cursor-pointer"
             >
               <span>Direct Email</span>
@@ -331,6 +339,7 @@ export default function ContactAndFooter() {
               <li>
                 <a
                   href="mailto:contactvedantverse@gmail.com"
+                  onClick={() => trackGaEvent('click_email')}
                   className="hover:text-white transition-colors"
                 >
                   Email: contactvedantverse@gmail.com
@@ -351,6 +360,7 @@ export default function ContactAndFooter() {
                   href="/Vedant_Tiwari_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackGaEvent('resume_download')}
                   className="hover:text-white transition-colors"
                 >
                   Resume: Download PDF

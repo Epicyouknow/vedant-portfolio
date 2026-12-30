@@ -9,6 +9,7 @@ import {
   recordPopupDismissal,
   recordPopupSubmission,
 } from '../lib/popupState';
+import { trackEvent as trackGaEvent } from '../lib/ga';
 
 const GROWTH_OBJECTIVES = [
   'Lead Generation',
@@ -158,6 +159,7 @@ export default function LeadPopup() {
 
       setSubmitted(true);
       recordPopupSubmission();
+      trackGaEvent('generate_lead', { form: 'contact' });
 
       if (typeof window !== 'undefined' && (window as any).dataLayer) {
         (window as any).dataLayer.push({

@@ -25,9 +25,9 @@ export default function ClientCaseStudyShowcase() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedRecord, setSelectedRecord] = useState<ClientData | null>(null);
 
-  // Filter out TravelKitSR and Daakiyawala as per prompt specifications
+  // Filter out TravelKitSR, Daakiyawala, and employer ITD Growth Labs
   const validClients = CLIENTS_DATA.filter(
-    (c) => c.slug !== 'travelkitsr' && c.slug !== 'daakiyawala'
+    (c) => c.slug !== 'travelkitsr' && c.slug !== 'daakiyawala' && c.slug !== 'itd-growthlabs'
   );
 
   const filteredRecords = validClients.filter((item) => {

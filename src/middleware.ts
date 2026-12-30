@@ -61,6 +61,13 @@ async function verifyEdgeToken(token: string, secret: string): Promise<boolean> 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if ((pathname.startsWith('/clients/') || pathname.startsWith('/blog/')) && pathname.includes('&')) {
+    const cleanPath = pathname.slice(0, pathname.indexOf('&'));
+    if (cleanPath && cleanPath !== pathname) {
+      return NextResponse.redirect(new URL(cleanPath, request.url), 301);
+    }
+  }
+
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     const sessionCookie = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
     const secret = process.env.ADMIN_AUTH_SECRET || '';
@@ -88,5 +95,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin', '/admin/:path*'],
+  matcher: ['/admin', '/admin/:path*', '/clients/:path*', '/blog/:path*'],
 };

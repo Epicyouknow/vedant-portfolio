@@ -26,7 +26,7 @@ import metaAdsCostIndia from './meta-ads-cost-in-india.json';
 import metaAdsDoctorsClinics from './meta-ads-for-doctors-clinics.json';
 import metaAdsGymCoachDietitianLeads from './meta-ads-gym-coach-dietitian-leads.json';
 import metaAndromedaCreative from './meta-andromeda-creative-strategy.json';
-import metaAttribution from './meta-ads-attribution-2025.json';
+import metaAttribution from './meta-ads-attribution-2026.json';
 import metaAdvantage from './meta-advantage-plus-explained.json';
 import metaFakeLeadsVerify from './meta-lead-ads-fake-leads-verification.json';
 import metaOfflineCapi from './meta-offline-conversions-crm-capi.json';
@@ -107,20 +107,20 @@ const STATIC_BLOGS: BlogPost[] = [
   searchAds2026 as BlogPost,
   metaAdvantage as BlogPost,
   creativeTesting as BlogPost,
-  metaAdsGymCoachDietitianLeads as BlogPost,
   advantagePlusLeads as BlogPost,
-  metaFakeLeadsVerify as BlogPost,
-  metaAndromedaCreative as BlogPost,
-  q5MetaAdsIndia as BlogPost,
-  metaOfflineCapi as BlogPost,
   coachingLeadOffers as BlogPost,
-  googleAdsDietitians as BlogPost,
-  metaAdsDoctorsClinics as BlogPost,
-  whatsappLeadQualification as BlogPost,
-  metaPartnershipAds as BlogPost,
-  lookerStudioLeadReport as BlogPost,
   dpdpLeadGen as BlogPost,
+  googleAdsDietitians as BlogPost,
+  lookerStudioLeadReport as BlogPost,
   metaAdsCostIndia as BlogPost,
+  metaAdsDoctorsClinics as BlogPost,
+  metaAdsGymCoachDietitianLeads as BlogPost,
+  metaAndromedaCreative as BlogPost,
+  metaFakeLeadsVerify as BlogPost,
+  metaOfflineCapi as BlogPost,
+  metaPartnershipAds as BlogPost,
+  q5MetaAdsIndia as BlogPost,
+  whatsappLeadQualification as BlogPost,
 ];
 
 export { STATIC_BLOGS };
@@ -154,4 +154,3 @@ export function getFeaturedBlog(): BlogPost | null {
     coverImage: featured.coverImage || `/covers/${featured.slug}.svg`,
   };
 }
-

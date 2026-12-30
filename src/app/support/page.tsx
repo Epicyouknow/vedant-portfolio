@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { trackEvent as trackGaEvent } from '@/lib/ga';
 import Link from 'next/link';
 import { ArrowLeft, MessageSquare, Mail, Phone, Clock, HelpCircle, Send } from 'lucide-react';
 import Navbar from '../../components/Navbar';
@@ -58,7 +59,7 @@ export default function ContactSupport() {
               <a
                 href="mailto:contactvedantverse@gmail.com"
                 className="text-xs font-mono font-bold text-[var(--text-primary)] hover:text-[#ED463B] transition-colors"
-              >
+               onClick={() => trackGaEvent('click_email')} >
                 contactvedantverse@gmail.com
               </a>
             </div>

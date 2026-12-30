@@ -1,4 +1,5 @@
 'use client';
+import { trackEvent as trackGaEvent } from '@/lib/ga';
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -279,7 +280,7 @@ export default function ClientCaseStudyView({ study, otherStudies }: ClientCaseS
             <a
               href={`mailto:contactvedantverse@gmail.com?subject=Growth%20Inquiry%20-%20${encodeURIComponent(study.name)}`}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[var(--text-primary)] text-xs font-medium hover:border-[var(--accent-red)] transition-colors"
-            >
+             onClick={() => trackGaEvent('click_email')} >
               <Mail className="w-3.5 h-3.5 text-[var(--accent-red)]" />
               <span className="hidden sm:inline">Inquire About This Campaign</span>
               <span className="sm:hidden">Email</span>
@@ -1034,7 +1035,7 @@ export default function ClientCaseStudyView({ study, otherStudies }: ClientCaseS
             <a
               href={`mailto:contactvedantverse@gmail.com?subject=Growth%20Inquiry%20similar%20to%20${encodeURIComponent(study.name)}`}
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#191919] hover:bg-[#2E2D2B] dark:bg-[#F7F5F0] dark:text-[#191919] text-[#FFFDF9] text-xs font-semibold uppercase tracking-wider transition-all shadow-md cursor-pointer"
-            >
+             onClick={() => trackGaEvent('click_email')} >
               <Mail className="w-4 h-4 text-[var(--accent-red)]" />
               <span>Email: contactvedantverse@gmail.com</span>
             </a>

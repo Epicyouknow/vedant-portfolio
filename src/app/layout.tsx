@@ -162,15 +162,6 @@ export default function RootLayout({
       className={`${geistSans.variable} ${outfit.variable} h-full antialiased`}
     >
       <head>
-        {/* Google Tag Manager */}
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5RS9HGXB" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`,
-          }}
-        />
         {/* Meta Pixel Base Code (Initialises fbq and fires PageView) */}
         {metaPixelId && (
           <>

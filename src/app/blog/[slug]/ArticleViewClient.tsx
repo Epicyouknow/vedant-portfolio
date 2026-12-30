@@ -7,9 +7,10 @@ import { ArrowLeft, Clock, Calendar, Share2, ArrowRight } from 'lucide-react';
 import { BlogPost } from '../../../data/blogs';
 import Navbar from '../../../components/Navbar';
 import ContactAndFooter from '../../../components/ContactAndFooter';
+import { trackEvent } from '../../../lib/ga';
 
 // Inline markdown formatter (bold, code, links)
-function renderInline(text: string) {
+function renderInline(text: string, blogSlug?: string) {
   // Regex to match **bold**, `code`, [link](url)
   const regex = /(\*\*.*?\*\*|`.*?`|\[.*?\]\(.*?\))/g;
   const parts = text.split(regex);
@@ -38,12 +39,14 @@ function renderInline(text: string) {
       if (match) {
         const [, linkText, url] = match;
         const isExternal = url.startsWith('http');
+        const isCta = url.includes('#contact') || url.includes('/performance-marketing');
         return (
           <a
             key={i}
             href={url}
             target={isExternal ? '_blank' : undefined}
             rel={isExternal ? 'noopener noreferrer' : undefined}
+            onClick={isCta && blogSlug ? () => trackEvent('blog_cta_click', { slug: blogSlug }) : undefined}
             className="text-[var(--accent-red)] hover:underline font-semibold"
           >
             {linkText}
@@ -56,7 +59,7 @@ function renderInline(text: string) {
 }
 
 // Block-level custom Markdown Parser with full table, list, and formatting support
-function MarkdownRenderer({ content }: { content: string }) {
+function MarkdownRenderer({ content, slug }: { content: string; slug: string }) {
   const lines = content.split('\n');
   const blocks: React.ReactNode[] = [];
   let i = 0;
@@ -82,6 +85,8 @@ function MarkdownRenderer({ content }: { content: string }) {
           <img
             src={imgSrc}
             alt={altText}
+            width={1200}
+            height={675}
             loading="lazy"
             className="w-full h-auto object-cover"
           />
@@ -156,7 +161,7 @@ function MarkdownRenderer({ content }: { content: string }) {
                 <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-card-subtle)] text-[var(--text-primary)]">
                   {headerRow.map((col, cIdx) => (
                     <th key={cIdx} className="py-3 px-4 font-bold uppercase tracking-wider text-[11px]">
-                      {renderInline(col)}
+                      {renderInline(col, slug)}
                     </th>
                   ))}
                 </tr>
@@ -166,7 +171,7 @@ function MarkdownRenderer({ content }: { content: string }) {
                   <tr key={rIdx} className="hover:bg-[var(--bg-card-subtle)] transition-colors">
                     {row.map((cell, cIdx) => (
                       <td key={cIdx} className="py-3 px-4">
-                        {renderInline(cell)}
+                        {renderInline(cell, slug)}
                       </td>
                     ))}
                   </tr>
@@ -236,7 +241,7 @@ function MarkdownRenderer({ content }: { content: string }) {
           key={`quote-${i}`}
           className="border-l-3 border-[var(--accent-red)] bg-[var(--bg-card)] px-6 py-4 rounded-r-2xl italic text-[var(--text-primary)] my-4 text-sm sm:text-base leading-relaxed"
         >
-          {renderInline(line.replace('> ', '').trim())}
+          {renderInline(line.replace('> ', '').trim(), slug)}
         </blockquote>
       );
       i++;
@@ -254,7 +259,7 @@ function MarkdownRenderer({ content }: { content: string }) {
         <ul key={`ul-${i}`} className="space-y-2 my-4 ml-6 list-disc text-[var(--text-secondary)]">
           {listItems.map((item, idx) => (
             <li key={idx} className="leading-relaxed">
-              {renderInline(item)}
+              {renderInline(item, slug)}
             </li>
           ))}
         </ul>
@@ -273,7 +278,7 @@ function MarkdownRenderer({ content }: { content: string }) {
         <ol key={`ol-${i}`} className="space-y-2 my-4 ml-6 list-decimal text-[var(--text-secondary)]">
           {listItems.map((item, idx) => (
             <li key={idx} className="leading-relaxed">
-              {renderInline(item)}
+              {renderInline(item, slug)}
             </li>
           ))}
         </ol>
@@ -284,7 +289,7 @@ function MarkdownRenderer({ content }: { content: string }) {
     // Paragraph
     blocks.push(
       <p key={`p-${i}`} className="text-[var(--text-secondary)] leading-relaxed text-base">
-        {renderInline(line.trim())}
+        {renderInline(line.trim(), slug)}
       </p>
     );
     i++;
@@ -293,7 +298,20 @@ function MarkdownRenderer({ content }: { content: string }) {
   return <div className="space-y-6 font-sans text-base">{blocks}</div>;
 }
 
-export default function ArticleViewClient({ blog, allBlogs }: { blog: BlogPost; allBlogs: BlogPost[] }) {
+export interface RelatedPostSummary {
+  slug: string;
+  title: string;
+  category: string;
+  readingTime: string;
+}
+
+export default function ArticleViewClient({
+  blog,
+  relatedPosts,
+}: {
+  blog: BlogPost;
+  relatedPosts: RelatedPostSummary[];
+}) {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -307,9 +325,20 @@ export default function ArticleViewClient({ blog, allBlogs }: { blog: BlogPost; 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const relatedPosts = useMemo(() => {
-    return allBlogs.filter((b) => b.slug !== blog.slug).slice(0, 3);
-  }, [allBlogs, blog]);
+  const formattedDate = useMemo(() => {
+    const d = new Date(blog.publishDate);
+    if (Number.isNaN(d.getTime())) return blog.publishDate;
+    return d.toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+  }, [blog.publishDate]);
+
+  const formattedReadTime = useMemo(() => {
+    const m = blog.readingTime?.match(/(\d+)/);
+    return m ? `${m[1]} min read` : blog.readingTime;
+  }, [blog.readingTime]);
 
   return (
     <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] transition-colors duration-200 flex flex-col justify-between">
@@ -339,9 +368,9 @@ export default function ArticleViewClient({ blog, allBlogs }: { blog: BlogPost; 
           <div className="flex items-center gap-3 text-xs font-mono font-bold tracking-wider uppercase mb-4">
             <span className="text-[var(--accent-red)]">{blog.category}</span>
             <span className="text-[var(--text-muted)]">•</span>
-            <span className="text-[var(--text-muted)]">{blog.readingTime}</span>
+            <span className="text-[var(--text-muted)]">{formattedReadTime}</span>
             <span className="text-[var(--text-muted)]">•</span>
-            <span className="text-[var(--text-muted)]">{blog.publishDate}</span>
+            <time dateTime={blog.publishDate} className="text-[var(--text-muted)]">{formattedDate}</time>
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.15] mb-6">
@@ -379,6 +408,8 @@ export default function ArticleViewClient({ blog, allBlogs }: { blog: BlogPost; 
           <img
             src={blog.coverImage || `/covers/${blog.slug}.svg`}
             alt={blog.title}
+            width={1280}
+            height={720}
             className="w-full h-full object-cover"
             loading="eager"
           />
@@ -386,7 +417,7 @@ export default function ArticleViewClient({ blog, allBlogs }: { blog: BlogPost; 
 
         {/* Article Body Content */}
         <article className="mb-20">
-          <MarkdownRenderer content={blog.content} />
+          <MarkdownRenderer content={blog.content} slug={blog.slug} />
         </article>
 
         {/* Tags */}
@@ -407,30 +438,35 @@ export default function ArticleViewClient({ blog, allBlogs }: { blog: BlogPost; 
         {/* Related Articles */}
         {relatedPosts.length > 0 && (
           <div className="pt-12 border-t border-[var(--border-subtle)] mb-12">
-            <div className="text-[11px] font-mono font-bold tracking-widest uppercase text-[var(--text-muted)] mb-6">
-              RELATED FIELD NOTES
-            </div>
+            <h2 className="text-[11px] font-mono font-bold tracking-widest uppercase text-[var(--text-muted)] mb-6">
+              RELATED POSTS
+            </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {relatedPosts.map((rel) => (
-                <Link
-                  key={rel.slug}
-                  href={`/blog/${rel.slug}`}
-                  className="surface-card rounded-xl p-5 flex flex-col justify-between shadow-xs hover:border-[var(--border-strong)] transition-all group cursor-pointer"
-                >
-                  <div>
-                    <span className="text-[9px] font-mono font-bold text-[var(--accent-red)] uppercase block mb-2">
-                      {rel.category}
-                    </span>
-                    <h4 className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-red)] transition-colors leading-snug">
-                      {rel.title}
-                    </h4>
-                  </div>
-                  <div className="pt-4 mt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-                    <span>{rel.readingTime}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[var(--accent-red)]" />
-                  </div>
-                </Link>
-              ))}
+              {relatedPosts.map((rel) => {
+                const relReadMatch = rel.readingTime?.match(/(\d+)/);
+                const relReadTime = relReadMatch ? `${relReadMatch[1]} min read` : rel.readingTime;
+                return (
+                  <article
+                    key={rel.slug}
+                    className="surface-card rounded-xl p-5 flex flex-col justify-between shadow-xs hover:border-[var(--border-strong)] transition-all group"
+                  >
+                    <div>
+                      <span className="text-[9px] font-mono font-bold text-[var(--accent-red)] uppercase block mb-2">
+                        {rel.category}
+                      </span>
+                      <h3 className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-red)] transition-colors leading-snug">
+                        <Link href={`/blog/${rel.slug}`} className="hover:underline">
+                          {rel.title}
+                        </Link>
+                      </h3>
+                    </div>
+                    <div className="pt-4 mt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                      <span>{relReadTime}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[var(--accent-red)]" aria-hidden="true" />
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         )}

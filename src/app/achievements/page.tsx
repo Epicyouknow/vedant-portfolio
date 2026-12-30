@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: 'Unlocked Achievements & Certifications | VedantVerse — Vedant Tiwari',
   description:
     'Verified credentials and platform certifications in Google Search Ads, GA4, DV360, CM360, Amazon DSP, and Reddit Advertising held by Vedant Tiwari.',
+  alternates: {
+    canonical: 'https://vedantverse.in/achievements',
+  },
 };
 
 export default function AchievementsPage() {

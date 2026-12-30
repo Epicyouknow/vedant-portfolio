@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import fs from 'fs';
 import path from 'path';
 import { recordAuditLog } from '../../../lib/auditLog';
@@ -167,6 +168,13 @@ export async function POST(req: NextRequest) {
       details: `Status set to ${body.status}. Category: ${body.category || 'General'}.`,
     });
 
+    try {
+      revalidatePath('/blog');
+      revalidatePath('/blog/' + body.slug);
+      revalidatePath('/');
+      revalidatePath('/sitemap.xml');
+    } catch {}
+
     return NextResponse.json({ message: 'Article written to catalog', article: body });
   } catch (error: any) {
     return NextResponse.json({ error: 'Failed to save article.' }, { status: 500 });
@@ -209,6 +217,13 @@ export async function DELETE(req: NextRequest) {
         userRole: auth.user.role,
         details: `Article permanently removed from catalog.`,
       });
+
+      try {
+        revalidatePath('/blog');
+        revalidatePath('/blog/' + slugValidation.cleanSlug);
+        revalidatePath('/');
+        revalidatePath('/sitemap.xml');
+      } catch {}
 
       return NextResponse.json({ message: 'Article removed from catalog' });
     }

@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
+import { revalidatePath } from 'next/cache';
 import { redis } from './redis';
 
 // Storage paths
@@ -575,7 +576,7 @@ const SEED_CONTENT: ContentDraft[] = [
     assignmentId: 'asg-1',
     researchId: 'res-1',
     title: 'Meta Ads Attribution in 2025: What Changed and How to Adapt',
-    slug: 'meta-ads-attribution-2025',
+    slug: 'meta-ads-attribution-2026',
     status: 'Drafting',
     wordCount: 4200,
     readingTime: '9 min read',
@@ -661,7 +662,7 @@ const SEED_CONTENT: ContentDraft[] = [
       { question: 'Why does GA4 show fewer purchases than my Shopify dashboard?', answer: 'Discrepancies usually stem from ad blockers, users leaving before the thank-you page finishes loading, or payment gateway redirects that skip the order confirmation DataLayer.' }
     ],
     internalLinks: [
-      { text: 'Meta Ads Attribution Guide', url: '/blog/meta-ads-attribution-2025', reason: 'Cross-channel tracking context' }
+      { text: 'Meta Ads Attribution Guide', url: '/blog/meta-ads-attribution-2026', reason: 'Cross-channel tracking context' }
     ],
     socialSnippets: {
       linkedin: 'Most GA4 setups lose up to 20% of purchase data on checkout redirects. Here is our step-by-step GTM DataLayer and deduplication guide: https://vedantverse.in/blog/ga4-gtm-tracking-guide',
@@ -719,7 +720,7 @@ const SEED_CONTENT: ContentDraft[] = [
       { question: 'Should I add videos to Performance Max asset groups?', answer: 'Yes, but upload your own high-quality 16:9 and 9:16 vertical videos. If you omit video, Google auto-generates low-quality slideshows that degrade brand perception.' }
     ],
     internalLinks: [
-      { text: 'Meta Ads Attribution Guide', url: '/blog/meta-ads-attribution-2025', reason: 'Cross-platform comparison' }
+      { text: 'Meta Ads Attribution Guide', url: '/blog/meta-ads-attribution-2026', reason: 'Cross-platform comparison' }
     ],
     socialSnippets: {
       linkedin: 'Uncontrolled Google Performance Max campaigns often disguise branded search conversions as new customer acquisition. Here is our blueprint for asset group segmentation and negative keyword control: https://vedantverse.in/blog/performance-max-ecommerce-strategy',
@@ -761,7 +762,7 @@ const SEED_BATCHES: EditorialBatch[] = [
       {
         contentId: 'cnt-1',
         title: 'Meta Ads Attribution in 2025: What Changed and How to Adapt',
-        slug: 'meta-ads-attribution-2025',
+        slug: 'meta-ads-attribution-2026',
         tags: ['Meta Ads', '4.2k words'],
         wordCount: 4200,
         status: 'Ready for Approval',
@@ -1092,7 +1093,19 @@ export function saveContentDrafts(drafts: ContentDraft[]): void {
 }
 
 export async function saveContentDraftsAsync(drafts: ContentDraft[]): Promise<void> {
-  return saveStoredDataAsync('content', 'content.json', drafts);
+  await saveStoredDataAsync('content', 'content.json', drafts);
+  try {
+    revalidatePath('/blog');
+    revalidatePath('/');
+    revalidatePath('/sitemap.xml');
+    for (const d of drafts) {
+      if (d.status === 'Published' && d.slug) {
+        revalidatePath('/blog/' + d.slug);
+      }
+    }
+  } catch {
+    // Ignore revalidation errors outside Next.js request lifecycle
+  }
 }
 
 // Weekly Batches

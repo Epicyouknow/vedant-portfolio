@@ -10,11 +10,20 @@ interface PageProps {
 }
 
 // Generate static params for Next.js build optimization (ISR/SSG)
+export const revalidate = 3600;
+
 export async function generateStaticParams() {
   const blogs = getServerBlogs();
   return blogs.map((blog) => ({
     slug: blog.slug,
   }));
+}
+
+function clampTitle(raw: string, maxLen = 60): string {
+  if (!raw || raw.length <= maxLen) return raw;
+  const sliced = raw.slice(0, maxLen);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return (lastSpace > 30 ? sliced.slice(0, lastSpace) : sliced).trim();
 }
 
 // Dynamic SEO metadata generation
@@ -28,18 +37,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const metaTitle = clampTitle(blog.seoMeta?.title || blog.title, 60);
+  const metaDescription = blog.seoMeta?.description || blog.summary;
+  const metaImage = blog.coverImage || '/og-image.png';
+
   return {
-    title: blog.seoMeta.title,
-    description: blog.seoMeta.description,
-    keywords: blog.seoMeta.keywords,
+    title: metaTitle,
+    description: metaDescription,
     alternates: {
       canonical: `https://vedantverse.in/blog/${blog.slug}`,
     },
     openGraph: {
-      title: blog.seoMeta.title,
-      description: blog.seoMeta.description,
+      title: metaTitle,
+      description: metaDescription,
       url: `https://vedantverse.in/blog/${blog.slug}`,
-      images: [{ url: blog.coverImage || '/og-image.png' }],
+      images: [{ url: metaImage }],
       type: 'article',
       publishedTime: blog.publishDate,
       authors: [blog.author?.name || 'Vedant Tiwari'],
@@ -47,9 +59,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: blog.seoMeta.title,
-      description: blog.seoMeta.description,
-      images: [blog.coverImage || '/og-image.png'],
+      title: metaTitle,
+      description: metaDescription,
+      images: [metaImage],
     },
   };
 }
@@ -58,22 +70,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
  * Extracts FAQ question/answer pairs from markdown content (under FAQs heading)
  * so FAQPage structured data reflects all questions in the article.
  */
-function extractFaqsFromContent(content: string, fallbackSummary: string) {
+function extractFaqsFromContent(content: string) {
   const faqSectionMatch = content.split(/^##\s+(?:FAQs|Frequently asked questions)\b/im)[1];
   if (!faqSectionMatch) {
-    return [
-      {
-        '@type': 'Question',
-        name: 'What is the main takeaway of this guide?',
-        acceptedAnswer: { '@type': 'Answer', text: fallbackSummary },
-      },
-    ];
+    return [];
   }
 
   // Stop at the next H2 section (e.g., ## Work with me)
   const faqBody = faqSectionMatch.split(/\n##\s+/)[0] || '';
   const questionBlocks = faqBody.split(/\n###\s+/).slice(1);
-  const parsedFaqs = questionBlocks
+  return questionBlocks
     .map((block) => {
       const [rawQ, ...rest] = block.split('\n');
       const question = rawQ?.trim();
@@ -93,17 +99,7 @@ function extractFaqsFromContent(content: string, fallbackSummary: string) {
         },
       };
     })
-    .filter(Boolean);
-
-  return parsedFaqs.length > 0
-    ? parsedFaqs
-    : [
-        {
-          '@type': 'Question',
-          name: 'What is the main takeaway of this guide?',
-          acceptedAnswer: { '@type': 'Answer', text: fallbackSummary },
-        },
-      ];
+    .filter((item): item is { '@type': string; name: string; acceptedAnswer: { '@type': string; text: string } } => Boolean(item));
 }
 
 export default async function ArticlePage({ params }: PageProps) {
@@ -116,6 +112,21 @@ export default async function ArticlePage({ params }: PageProps) {
   }
 
   const canonicalUrl = `https://vedantverse.in/blog/${blog.slug}`;
+
+  const sameCategory = allBlogs.filter(
+    (b) => b.slug !== blog.slug && b.category === blog.category
+  );
+  const otherPosts = allBlogs.filter(
+    (b) => b.slug !== blog.slug && b.category !== blog.category
+  );
+  const relatedPosts = [...sameCategory, ...otherPosts]
+    .slice(0, 3)
+    .map(({ slug: relSlug, title, category, readingTime }) => ({
+      slug: relSlug,
+      title,
+      category,
+      readingTime,
+    }));
 
   // Inject automated structured schemas inside script tags: Article + FAQPage + BreadcrumbList
   const jsonLd = {
@@ -130,6 +141,7 @@ export default async function ArticlePage({ params }: PageProps) {
       name: blog.author?.name || 'Vedant Tiwari',
       jobTitle: blog.author?.role || 'Senior Performance Marketing Executive',
       url: 'https://vedantverse.in',
+      sameAs: ['https://www.linkedin.com/in/vedant-tiwarii'],
       image: 'https://vedantverse.in/vedant_portrait.png',
     },
     publisher: {
@@ -147,11 +159,15 @@ export default async function ArticlePage({ params }: PageProps) {
     },
   };
 
-  const faqLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: extractFaqsFromContent(blog.content, blog.summary),
-  };
+  const extractedFaqs = extractFaqsFromContent(blog.content);
+  const faqLd =
+    extractedFaqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: extractedFaqs,
+        }
+      : null;
 
   const breadcrumbLd = {
     '@context': 'https://schema.org',
@@ -187,12 +203,14 @@ export default async function ArticlePage({ params }: PageProps) {
           __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
         }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqLd).replace(/</g, '\\u003c'),
-        }}
-      />
+      {faqLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqLd).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -201,7 +219,7 @@ export default async function ArticlePage({ params }: PageProps) {
       />
 
       {/* Render Client-Side Views */}
-      <ArticleViewClient blog={blog} allBlogs={allBlogs} />
+      <ArticleViewClient blog={blog} relatedPosts={relatedPosts} />
     </section>
   );
 }

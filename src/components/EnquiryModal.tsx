@@ -21,6 +21,7 @@ import {
   trackFormError, 
   trackPixelEvent 
 } from '@/lib/tracking';
+import { trackEvent as trackGaEvent } from '@/lib/ga';
 
 export default function EnquiryModal() {
   const router = useRouter();

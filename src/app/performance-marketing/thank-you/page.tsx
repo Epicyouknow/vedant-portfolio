@@ -16,6 +16,7 @@ import LandingNavbar from '@/components/performance-marketing/LandingNavbar';
 import LandingFooter from '@/components/performance-marketing/LandingFooter';
 import { useAnalytics } from '@/hooks/useAnalytics';
 import { trackThankYouView } from '@/lib/tracking';
+import { trackEvent } from '@/lib/ga';
 
 interface LeadData {
   name: string;
@@ -37,6 +38,7 @@ export default function ThankYouPage() {
     if (!hasTrackedThankYou.current) {
       hasTrackedThankYou.current = true;
       trackThankYouView();
+      trackEvent('thank_you_view');
     }
 
     if (typeof window !== 'undefined') {
