@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import os from 'os';
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import {
   getContentDraftsAsync,
   saveContentDraftsAsync,
@@ -191,6 +192,13 @@ export async function POST(req: NextRequest) {
 
       await saveContentDraftsAsync(drafts);
 
+      try {
+        revalidatePath('/blog');
+        revalidatePath('/blog/' + blogSlug);
+        revalidatePath('/');
+        revalidatePath('/sitemap.xml');
+      } catch {}
+
       // Audit Log
       recordAuditLog({
         action: `Published Blog to Live Website: ${blogPayload.title}`,
@@ -311,6 +319,15 @@ export async function POST(req: NextRequest) {
     drafts[index].updatedAt = new Date().toISOString();
 
     await saveContentDraftsAsync(drafts);
+
+    if (drafts[index].status === 'Published' && drafts[index].slug) {
+      try {
+        revalidatePath('/blog');
+        revalidatePath('/blog/' + drafts[index].slug);
+        revalidatePath('/');
+        revalidatePath('/sitemap.xml');
+      } catch {}
+    }
 
     return NextResponse.json({ success: true, draft: drafts[index] });
   } catch (err: any) {

@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
+import { revalidatePath } from 'next/cache';
 import { redis } from './redis';
 
 // Storage paths
@@ -1092,7 +1093,19 @@ export function saveContentDrafts(drafts: ContentDraft[]): void {
 }
 
 export async function saveContentDraftsAsync(drafts: ContentDraft[]): Promise<void> {
-  return saveStoredDataAsync('content', 'content.json', drafts);
+  await saveStoredDataAsync('content', 'content.json', drafts);
+  try {
+    revalidatePath('/blog');
+    revalidatePath('/');
+    revalidatePath('/sitemap.xml');
+    for (const d of drafts) {
+      if (d.status === 'Published' && d.slug) {
+        revalidatePath('/blog/' + d.slug);
+      }
+    }
+  } catch {
+    // Ignore revalidation errors outside Next.js request lifecycle
+  }
 }
 
 // Weekly Batches
