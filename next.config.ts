@@ -86,6 +86,10 @@ const nextConfig: NextConfig = {
         source: '/admin/:path*',
         headers: [
           {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+          {
             key: 'Cache-Control',
             value: 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
           },
@@ -96,6 +100,15 @@ const nextConfig: NextConfig = {
           {
             key: 'Vercel-CDN-Cache-Control',
             value: 'no-store',
+          },
+        ],
+      },
+      {
+        source: '/api/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
           },
         ],
       },

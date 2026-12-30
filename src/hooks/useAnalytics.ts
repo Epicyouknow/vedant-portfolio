@@ -21,7 +21,20 @@ export interface AnalyticsEvent {
 }
 
 export function useAnalytics() {
+  const isOptedOut = () => {
+    if (typeof window === 'undefined') return true;
+    if (window.location.pathname.startsWith('/admin')) return true;
+    try {
+      if (localStorage.getItem('vv_internal') === '1') return true;
+    } catch {
+      // Ignore storage errors
+    }
+    return false;
+  };
+
   const trackEvent = useCallback((eventName: string, metadata?: Record<string, any>) => {
+    if (isOptedOut()) return;
+
     // 1. Send to Meta Pixel & GA4 through unified engine
     trackPixelCustom(eventName, metadata);
 
@@ -48,6 +61,8 @@ export function useAnalytics() {
   }, []);
 
   const trackPageView = useCallback((path: string) => {
+    if (isOptedOut() || path.startsWith('/admin')) return;
+
     if (typeof window !== 'undefined') {
       // Prevent duplicate PageView if already fired on initial page load or route
       if ((window as any).__vv_last_pageview === path) {

@@ -1,13 +1,51 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 
 export default function AnalyticsScripts() {
+  const pathname = usePathname();
+  const [allowTracking, setAllowTracking] = useState(false);
+
   const gaId = process.env.NEXT_PUBLIC_GA_ID || 'G-50KTBS74YJ';
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
 
+  useEffect(() => {
+    if (pathname?.startsWith('/admin')) {
+      setAllowTracking(false);
+      return;
+    }
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('notrack') === '1') {
+        localStorage.setItem('vv_internal', '1');
+        setAllowTracking(false);
+        return;
+      }
+      if (localStorage.getItem('vv_internal') === '1') {
+        setAllowTracking(false);
+        return;
+      }
+    } catch {
+      // Ignore localStorage access errors in restricted contexts
+    }
+
+    setAllowTracking(true);
+  }, [pathname]);
+
+  if (!allowTracking || pathname?.startsWith('/admin')) {
+    return null;
+  }
+
   return (
     <>
+      {/* Google Tag Manager */}
+      <Script
+        src="https://www.googletagmanager.com/gtm.js?id=GTM-5RS9HGXB"
+        strategy="afterInteractive"
+      />
       {gaId && (
         <>
           <Script

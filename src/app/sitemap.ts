@@ -5,12 +5,14 @@ import { getServerBlogs } from '../lib/serverBlogs';
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://vedantverse.in';
 
-  const clientPages: MetadataRoute.Sitemap = getAllCaseStudies().map((client) => ({
-    url: `${baseUrl}/clients/${client.slug}`,
-    lastModified: new Date(client.updatedAt || Date.now()),
-    changeFrequency: 'weekly',
-    priority: 0.8,
-  }));
+  const clientPages: MetadataRoute.Sitemap = getAllCaseStudies()
+    .filter((client) => client.slug !== 'cutistic')
+    .map((client) => ({
+      url: `${baseUrl}/clients/${client.slug}`,
+      lastModified: new Date(client.updatedAt || Date.now()),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    }));
 
   const allBlogs = getServerBlogs();
   const blogPages: MetadataRoute.Sitemap = allBlogs.map((blog) => ({
