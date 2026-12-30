@@ -20,6 +20,7 @@ import {
   trackFormError, 
   trackPixelEvent 
 } from '@/lib/tracking';
+import { trackEvent as trackGaEvent } from '@/lib/ga';
 
 export default function LeadEnquiryForm() {
   const router = useRouter();
@@ -170,18 +171,7 @@ export default function LeadEnquiryForm() {
       }, stableEventId);
 
       // 2. Trigger Google Analytics 4 generate_lead conversion event
-      if (typeof window !== 'undefined' && (window as any).gtag) {
-        try {
-          (window as any).gtag('event', 'generate_lead', {
-            currency: 'INR',
-            service_help: serviceHelp,
-            budget: advertisingBudget,
-            event_id: stableEventId,
-          });
-        } catch (gaErr) {
-          console.warn('GA4 generate_lead warning:', gaErr);
-        }
-      }
+      trackGaEvent('generate_lead', { form: 'consultation' });
 
       // Store in sessionStorage for Thank You page personalization
       if (typeof window !== 'undefined') {

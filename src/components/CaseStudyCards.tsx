@@ -1,4 +1,5 @@
 'use client';
+import { trackEvent as trackGaEvent } from '@/lib/ga';
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
@@ -531,7 +532,7 @@ export default function CaseStudyCards() {
             <a
               href="mailto:contactvedantverse@gmail.com"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[var(--accent-red)] text-white hover:opacity-90 transition-all text-xs font-mono font-bold uppercase tracking-wider shadow-md shadow-[var(--accent-red)]/20"
-            >
+             onClick={() => trackGaEvent('click_email')} >
               <TrendingUp className="w-3.5 h-3.5" />
               <span>BOOK CALL</span>
             </a>

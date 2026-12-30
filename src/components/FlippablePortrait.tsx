@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { trackEvent as trackGaEvent } from '@/lib/ga';
 import Image from 'next/image';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Sparkles, ExternalLink, Mail, CheckCircle2, ArrowRight } from 'lucide-react';
@@ -232,7 +233,10 @@ export default function FlippablePortrait() {
             <div className="pt-4 mt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-mono">
               <a
                 href="mailto:contactvedantverse@gmail.com"
-                onClick={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  trackGaEvent('click_email');
+                }}
                 className="inline-flex items-center gap-1.5 text-[var(--accent-red)] font-bold hover:underline"
               >
                 <Mail className="w-3.5 h-3.5" />

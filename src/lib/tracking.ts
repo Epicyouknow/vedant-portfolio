@@ -1,5 +1,7 @@
 'use client';
 
+import { trackEvent as trackGaEvent } from './ga';
+
 /**
  * ============================================================================
  * VEDANTVERSE UNIFIED TRACKING ARCHITECTURE
@@ -270,6 +272,11 @@ export function trackButtonClick(opts: ButtonTrackingOptions): void {
 
   // Deliver the specific button name directly as the custom event
   trackPixelCustom(eventName, params);
+
+  // GA4 CTA click event
+  if (opts.label) {
+    trackGaEvent('click_cta', { label: opts.label });
+  }
 }
 
 /**
@@ -322,6 +329,15 @@ export function trackContactClick(
 
   // Custom Meta Contact event
   trackPixelCustom('VV_ContactClick', params);
+
+  // GA4 contact event (without personal data)
+  if (channel === 'whatsapp') {
+    trackGaEvent('click_whatsapp', { location: sectionName });
+  } else if (channel === 'email') {
+    trackGaEvent('click_email');
+  } else if (channel === 'phone') {
+    trackGaEvent('click_phone');
+  }
 }
 
 /**

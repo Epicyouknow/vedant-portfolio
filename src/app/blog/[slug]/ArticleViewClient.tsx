@@ -7,9 +7,10 @@ import { ArrowLeft, Clock, Calendar, Share2, ArrowRight } from 'lucide-react';
 import { BlogPost } from '../../../data/blogs';
 import Navbar from '../../../components/Navbar';
 import ContactAndFooter from '../../../components/ContactAndFooter';
+import { trackEvent } from '../../../lib/ga';
 
 // Inline markdown formatter (bold, code, links)
-function renderInline(text: string) {
+function renderInline(text: string, blogSlug?: string) {
   // Regex to match **bold**, `code`, [link](url)
   const regex = /(\*\*.*?\*\*|`.*?`|\[.*?\]\(.*?\))/g;
   const parts = text.split(regex);
@@ -38,12 +39,14 @@ function renderInline(text: string) {
       if (match) {
         const [, linkText, url] = match;
         const isExternal = url.startsWith('http');
+        const isCta = url.includes('#contact') || url.includes('/performance-marketing');
         return (
           <a
             key={i}
             href={url}
             target={isExternal ? '_blank' : undefined}
             rel={isExternal ? 'noopener noreferrer' : undefined}
+            onClick={isCta && blogSlug ? () => trackEvent('blog_cta_click', { slug: blogSlug }) : undefined}
             className="text-[var(--accent-red)] hover:underline font-semibold"
           >
             {linkText}
@@ -56,7 +59,7 @@ function renderInline(text: string) {
 }
 
 // Block-level custom Markdown Parser with full table, list, and formatting support
-function MarkdownRenderer({ content }: { content: string }) {
+function MarkdownRenderer({ content, slug }: { content: string; slug: string }) {
   const lines = content.split('\n');
   const blocks: React.ReactNode[] = [];
   let i = 0;
@@ -156,7 +159,7 @@ function MarkdownRenderer({ content }: { content: string }) {
                 <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-card-subtle)] text-[var(--text-primary)]">
                   {headerRow.map((col, cIdx) => (
                     <th key={cIdx} className="py-3 px-4 font-bold uppercase tracking-wider text-[11px]">
-                      {renderInline(col)}
+                      {renderInline(col, slug)}
                     </th>
                   ))}
                 </tr>
@@ -166,7 +169,7 @@ function MarkdownRenderer({ content }: { content: string }) {
                   <tr key={rIdx} className="hover:bg-[var(--bg-card-subtle)] transition-colors">
                     {row.map((cell, cIdx) => (
                       <td key={cIdx} className="py-3 px-4">
-                        {renderInline(cell)}
+                        {renderInline(cell, slug)}
                       </td>
                     ))}
                   </tr>
@@ -236,7 +239,7 @@ function MarkdownRenderer({ content }: { content: string }) {
           key={`quote-${i}`}
           className="border-l-3 border-[var(--accent-red)] bg-[var(--bg-card)] px-6 py-4 rounded-r-2xl italic text-[var(--text-primary)] my-4 text-sm sm:text-base leading-relaxed"
         >
-          {renderInline(line.replace('> ', '').trim())}
+          {renderInline(line.replace('> ', '').trim(), slug)}
         </blockquote>
       );
       i++;
@@ -254,7 +257,7 @@ function MarkdownRenderer({ content }: { content: string }) {
         <ul key={`ul-${i}`} className="space-y-2 my-4 ml-6 list-disc text-[var(--text-secondary)]">
           {listItems.map((item, idx) => (
             <li key={idx} className="leading-relaxed">
-              {renderInline(item)}
+              {renderInline(item, slug)}
             </li>
           ))}
         </ul>
@@ -273,7 +276,7 @@ function MarkdownRenderer({ content }: { content: string }) {
         <ol key={`ol-${i}`} className="space-y-2 my-4 ml-6 list-decimal text-[var(--text-secondary)]">
           {listItems.map((item, idx) => (
             <li key={idx} className="leading-relaxed">
-              {renderInline(item)}
+              {renderInline(item, slug)}
             </li>
           ))}
         </ol>
@@ -284,7 +287,7 @@ function MarkdownRenderer({ content }: { content: string }) {
     // Paragraph
     blocks.push(
       <p key={`p-${i}`} className="text-[var(--text-secondary)] leading-relaxed text-base">
-        {renderInline(line.trim())}
+        {renderInline(line.trim(), slug)}
       </p>
     );
     i++;
@@ -386,7 +389,7 @@ export default function ArticleViewClient({ blog, allBlogs }: { blog: BlogPost; 
 
         {/* Article Body Content */}
         <article className="mb-20">
-          <MarkdownRenderer content={blog.content} />
+          <MarkdownRenderer content={blog.content} slug={blog.slug} />
         </article>
 
         {/* Tags */}

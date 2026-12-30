@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { trackEvent as trackGaEvent } from '@/lib/ga';
 import Link from 'next/link';
 import { ArrowLeft, ShieldCheck, Mail, Lock, Info, CheckCircle2, Globe, Cookie, Database, FileText } from 'lucide-react';
 import Navbar from '../../components/Navbar';
@@ -205,7 +206,7 @@ export default function PrivacyPolicy() {
                   <a
                     href="mailto:contactvedantverse@gmail.com"
                     className="text-sm font-bold text-[var(--text-primary)] hover:text-[#ED463B] font-mono transition-colors"
-                  >
+                   onClick={() => trackGaEvent('click_email')} >
                     contactvedantverse@gmail.com
                   </a>
                 </div>
@@ -214,7 +215,7 @@ export default function PrivacyPolicy() {
               <a
                 href="mailto:contactvedantverse@gmail.com?subject=Privacy%20Inquiry%20-%20VedantVerse"
                 className="px-4 py-2 rounded-full text-xs font-semibold bg-[#191919] text-white dark:bg-white dark:text-[#191919] hover:bg-[#ED463B] dark:hover:bg-[#ED463B] dark:hover:text-white transition-colors text-center shrink-0"
-              >
+               onClick={() => trackGaEvent('click_email')} >
                 Send Email Notice
               </a>
             </div>

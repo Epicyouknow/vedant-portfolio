@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { trackEvent as trackGaEvent } from '@/lib/ga';
 import Link from 'next/link';
 import { ArrowLeft, Scale, Award, FileText, Globe, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import Navbar from '../../components/Navbar';
@@ -97,7 +98,7 @@ export default function TermsOfService() {
               For legal inquiries, contract clarifications, or licensing permissions, please contact:
             </p>
             <div className="p-4 rounded-xl bg-[var(--tag-bg)] border border-[var(--border-subtle)] text-xs font-mono text-[var(--text-primary)]">
-              Email: <a href="mailto:contactvedantverse@gmail.com" className="text-[#ED463B] hover:underline font-bold">contactvedantverse@gmail.com</a>
+              Email: <a href="mailto:contactvedantverse@gmail.com" className="text-[#ED463B] hover:underline font-bold" onClick={() => trackGaEvent('click_email')} >contactvedantverse@gmail.com</a>
             </div>
           </section>
 

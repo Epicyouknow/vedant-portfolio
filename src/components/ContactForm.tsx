@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, CheckCircle2, AlertCircle, Sparkles } from 'lucide-react';
 import { useAnalytics } from '../hooks/useAnalytics';
+import { trackEvent as trackGaEvent } from '../lib/ga';
 import { getAttributionData, trackPixelEvent, generateEventId } from '@/lib/tracking';
 
 export default function ContactForm() {
@@ -86,6 +87,7 @@ export default function ContactForm() {
           currency: 'INR',
         }, stableEventId);
         trackEvent('form_submit_success', { budget: formData.budget, event_id: stableEventId });
+        trackGaEvent('generate_lead', { form: 'contact' });
         setFormData({ name: '', email: '', phone: '', budget: '', message: '' });
       } else {
         setErrorMessage(data.error || 'Something went wrong. Please try again.');
