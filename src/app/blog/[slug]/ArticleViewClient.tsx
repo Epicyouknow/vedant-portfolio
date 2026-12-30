@@ -298,7 +298,20 @@ function MarkdownRenderer({ content, slug }: { content: string; slug: string }) 
   return <div className="space-y-6 font-sans text-base">{blocks}</div>;
 }
 
-export default function ArticleViewClient({ blog, allBlogs }: { blog: BlogPost; allBlogs: BlogPost[] }) {
+export interface RelatedPostSummary {
+  slug: string;
+  title: string;
+  category: string;
+  readingTime: string;
+}
+
+export default function ArticleViewClient({
+  blog,
+  relatedPosts,
+}: {
+  blog: BlogPost;
+  relatedPosts: RelatedPostSummary[];
+}) {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -311,19 +324,6 @@ export default function ArticleViewClient({ blog, allBlogs }: { blog: BlogPost; 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const relatedPosts = useMemo(() => {
-    const sameCategory = allBlogs.filter(
-      (b) => b.slug !== blog.slug && b.category === blog.category
-    );
-    if (sameCategory.length >= 3) {
-      return sameCategory.slice(0, 3);
-    }
-    const others = allBlogs.filter(
-      (b) => b.slug !== blog.slug && b.category !== blog.category
-    );
-    return [...sameCategory, ...others].slice(0, 3);
-  }, [allBlogs, blog]);
 
   const formattedDate = useMemo(() => {
     const d = new Date(blog.publishDate);

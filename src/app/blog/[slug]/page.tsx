@@ -113,6 +113,21 @@ export default async function ArticlePage({ params }: PageProps) {
 
   const canonicalUrl = `https://vedantverse.in/blog/${blog.slug}`;
 
+  const sameCategory = allBlogs.filter(
+    (b) => b.slug !== blog.slug && b.category === blog.category
+  );
+  const otherPosts = allBlogs.filter(
+    (b) => b.slug !== blog.slug && b.category !== blog.category
+  );
+  const relatedPosts = [...sameCategory, ...otherPosts]
+    .slice(0, 3)
+    .map(({ slug: relSlug, title, category, readingTime }) => ({
+      slug: relSlug,
+      title,
+      category,
+      readingTime,
+    }));
+
   // Inject automated structured schemas inside script tags: Article + FAQPage + BreadcrumbList
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -204,7 +219,7 @@ export default async function ArticlePage({ params }: PageProps) {
       />
 
       {/* Render Client-Side Views */}
-      <ArticleViewClient blog={blog} allBlogs={allBlogs} />
+      <ArticleViewClient blog={blog} relatedPosts={relatedPosts} />
     </section>
   );
 }
