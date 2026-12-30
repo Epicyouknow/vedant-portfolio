@@ -131,6 +131,16 @@ const nextConfig: NextConfig = {
         destination: '/performance-marketing',
         permanent: false,
       },
+      {
+        source: '/clients/cutistic',
+        destination: '/clients/cutistic-gifts',
+        permanent: true,
+      },
+      {
+        source: '/blog/meta-ads-attribution-2025',
+        destination: '/blog/meta-ads-attribution-2026',
+        permanent: true,
+      },
     ];
   },
 };

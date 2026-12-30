@@ -17,7 +17,7 @@ import jewelleryMetaAdsIndia from './jewellery-meta-ads-india.json';
 import localBusinessFacebookAds from './local-business-facebook-ads.json';
 import manageMultipleAdAccounts from './manage-multiple-ad-accounts.json';
 import metaAdsVsGoogleAds from './meta-ads-vs-google-ads-d2c-india.json';
-import metaAttribution from './meta-ads-attribution-2025.json';
+import metaAttribution from './meta-ads-attribution-2026.json';
 import metaAdvantage from './meta-advantage-plus-explained.json';
 import pmaxEcommerce from './performance-max-ecommerce-strategy.json';
 import quickCommerceAdsIndia from './quick-commerce-ads-india.json';

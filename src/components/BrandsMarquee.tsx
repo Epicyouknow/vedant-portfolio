@@ -39,38 +39,54 @@ export default function BrandsMarquee() {
           className="flex items-center gap-5 shrink-0 pr-5"
         >
           {/* Double array loop for continuous seamless ticker effect */}
-          {[...CLIENTS_DATA, ...CLIENTS_DATA].map((brand, idx) => (
-            <Link
-              key={`${brand.id}-${idx}`}
-              href={`/clients/${brand.slug}`}
-              className="group shrink-0 focus:outline-none"
-            >
-              {/* Rounded Rectangular Card matching User Screenshot */}
-              <div className="w-80 px-5 py-4 bg-[#0a0a0c] hover:bg-[#121217] border border-[#1e1e24] group-hover:border-red-600/70 rounded-2xl transition-all duration-300 flex items-center gap-4 shadow-xl group-hover:shadow-[0_0_25px_rgba(255,26,26,0.2)] cursor-pointer relative overflow-hidden">
+          {[...CLIENTS_DATA, ...CLIENTS_DATA].map((brand, idx) => {
+            const isEmployer = brand.slug === 'itd-growthlabs';
+            const cardContent = (
+              <div className={`w-80 px-5 py-4 bg-[#0a0a0c] border border-[#1e1e24] rounded-2xl transition-all duration-300 flex items-center gap-4 shadow-xl relative overflow-hidden ${isEmployer ? '' : 'hover:bg-[#121217] group-hover:border-red-600/70 group-hover:shadow-[0_0_25px_rgba(255,26,26,0.2)] cursor-pointer'}`}>
                 {/* Logo Image Container */}
-                <div className="w-12 h-12 rounded-xl bg-black border border-neutral-800 p-1 flex items-center justify-center overflow-hidden shrink-0 group-hover:border-[#FF1A1A]/70 transition-colors shadow-inner">
+                <div className={`w-12 h-12 rounded-xl bg-black border border-neutral-800 p-1 flex items-center justify-center overflow-hidden shrink-0 transition-colors shadow-inner ${isEmployer ? '' : 'group-hover:border-[#FF1A1A]/70'}`}>
                   <img
                     src={brand.logo}
                     alt={brand.name}
-                    className="w-full h-full object-contain filter drop-shadow-sm group-hover:scale-110 transition-transform duration-300"
+                    className={`w-full h-full object-contain filter drop-shadow-sm transition-transform duration-300 ${isEmployer ? '' : 'group-hover:scale-110'}`}
                   />
                 </div>
 
                 {/* Brand Name & Subtitle */}
                 <div className="flex flex-col flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-sm font-extrabold text-white tracking-wider group-hover:text-[#FF1A1A] transition-colors font-sans uppercase truncate">
+                    <span className={`text-sm font-extrabold text-white tracking-wider transition-colors font-sans uppercase truncate ${isEmployer ? '' : 'group-hover:text-[#FF1A1A]'}`}>
                       {brand.name}
                     </span>
-                    <ExternalLink className="w-3.5 h-3.5 text-neutral-600 group-hover:text-[#FF1A1A] transition-colors shrink-0" />
+                    {!isEmployer && (
+                      <ExternalLink className="w-3.5 h-3.5 text-neutral-600 group-hover:text-[#FF1A1A] transition-colors shrink-0" />
+                    )}
                   </div>
                   <span className="text-[10px] text-neutral-400 font-mono tracking-wide line-clamp-1 mt-0.5">
                     {brand.subtitle}
                   </span>
                 </div>
               </div>
-            </Link>
-          ))}
+            );
+
+            if (isEmployer) {
+              return (
+                <div key={`${brand.id}-${idx}`} className="shrink-0">
+                  {cardContent}
+                </div>
+              );
+            }
+
+            return (
+              <Link
+                key={`${brand.id}-${idx}`}
+                href={`/clients/${brand.slug}`}
+                className="group shrink-0 focus:outline-none"
+              >
+                {cardContent}
+              </Link>
+            );
+          })}
         </motion.div>
       </div>
     </section>
